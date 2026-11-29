@@ -1,7 +1,6 @@
 # Topik Misteri Sejarah
 
 ## Senarai menunggu
-- Kota Gelanggi: kota purba yang dikatakan tersembunyi di hutan Johor
 - Hang Tuah: tokoh sebenar atau legenda?
 - Batu Bersurat Terengganu: catatan tertua tulisan Jawi di Tanah Melayu
 - Tapak arkeologi Lembah Bujang: tamadun lebih tua daripada Melaka
@@ -15,3 +14,4 @@
 
 ## Sudah dibuat
 - Reel 1: Kapal Flor de la Mar: harta Melaka yang tenggelam di Selat Melaka
+- Reel 2: Kota Gelanggi: kota purba yang dikatakan tersembunyi di hutan Johor

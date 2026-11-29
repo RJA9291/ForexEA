@@ -1,11 +1,11 @@
 {
   "workflow": "facebook-reel-misteri-sejarah",
   "ctx": {
-    "reel": 1,
+    "reel": 2,
     "last_post_url": "https://www.facebook.com/reel/1398471038867456"
   },
-  "step": 9,
-  "status": "done",
+  "step": 5,
+  "status": "running",
   "finished_on": "2026-11-29",
   "log": [
     "2026-11-29 12:42 [skrip] done",
@@ -35,6 +35,22 @@
     "2026-11-29 14:00 [lulus] waiting for owner approval",
     "2026-11-29 14:01 [lulus] approved by owner",
     "2026-11-29 14:11 [publish] done {\"last_post_url\": \"https://www.facebook.com/reel/1398471038867456\"}",
-    "2026-11-29 14:11 run finished"
+    "2026-11-29 14:11 run finished",
+    "2026-11-29 18:37 new run started: {\"reel\": 2, \"last_post_url\": \"https://www.facebook.com/reel/1398471038867456\"}",
+    "2026-11-29 18:37 started on owner request",
+    "2026-11-29 18:38 [skrip] done",
+    "2026-11-29 18:38 [make_parts] running",
+    "2026-11-29 18:38 [make_parts] ok",
+    "2026-11-29 18:38 [suara] running",
+    "2026-11-29 18:39 [suara] ok",
+    "2026-11-29 18:40 moved to step [make_parts]",
+    "2026-11-29 18:40 [make_parts] running",
+    "2026-11-29 18:40 [make_parts] ok",
+    "2026-11-29 18:40 [suara] running",
+    "2026-11-29 18:40 [suara] ok",
+    "2026-11-29 21:38 [gambar] done",
+    "2026-11-29 21:38 [semak_gambar] running",
+    "2026-11-29 21:38 [semak_gambar] ok",
+    "2026-11-29 21:38 [compile] running"
   ]
 }
