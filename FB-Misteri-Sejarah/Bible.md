@@ -36,7 +36,9 @@ text, letters, numbers, logos, watermarks or gore. Reply only with the image.
 ## Page & monetisasi
 - Facebook Page "Misteri Sejarah" (jenis Creator), dicipta 2026-11-29 di profil Rahman Brownbeard.
   Uplika: workspace "Misteri Sejarah" `ws_15553fb5d7a72ff4`, akaun `conn_0c5a9d918754cbb5`.
-- Belum ada gambar profil/cover.
+- URL Page: https://www.facebook.com/profile.php?id=61597286660259
+- Gambar profil (lambang kompas + jam pasir, 720x720) dan cover (kapal + candi, tajuk "MISTERI SEJARAH",
+  1640x624) dipasang 2026-11-29. Fail dalam `branding/` (`*-asal.png` = asal dari ChatGPT).
 - Butang "Send a gift" (Facebook Stars) bukan tetapan per post: ia muncul pada semua Reel selepas Stars
   dihidupkan di peringkat Page. Syarat Meta: 500 pengikut selama 30 hari berturut-turut + patuh
   Partner Monetization Policies. Bila layak: Professional dashboard → Monetisation → Stars → Set up.
