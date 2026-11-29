@@ -4,8 +4,15 @@ Arahan tetap untuk scheduled task harian (dan bila pemilik kata "jalankan studio
 
 Folder kerja: `C:\Users\User\OneDrive\Desktop\Bisnes Youtube`. Enjin guna Python sistem (ada PyYAML).
 
+## Workflow harian
+Jalankan kitaran di bawah untuk SETIAP workflow ini, satu demi satu (satu run baru sehari bagi setiap satu):
+1. `youtube-last-shift` — episod YouTube The Last Shift.
+2. `facebook-reel-misteri-sejarah` — Reel Facebook Page "Misteri Sejarah" (BM, suara Edge Osman, 20 gambar
+   9:16 + infografik). Kelulusan pemilik dan muat turun gambar diminta berasingan untuk setiap workflow.
+Jika satu workflow berhenti menunggu pemilik, teruskan ke workflow seterusnya sebelum berhenti.
+
 ## Kitaran
-1. `python studio/engine.py next <workflow>` (workflow lalai: `youtube-last-shift`).
+1. `python studio/engine.py next <workflow>`.
 2. Baca output:
    - **CLAUDE STEP** → buat arahan yang dicetak, kemudian jalankan perintah `done` yang dicetak, dan ulang langkah 1.
    - **WAITING FOR OWNER APPROVAL** → ikut "Bila perlukan pemilik" di bawah (notifikasi + soalan dalam sesi), dan berhenti.

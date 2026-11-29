@@ -1,0 +1,42 @@
+# Misteri Sejarah — Bible (Facebook Page Reel)
+
+Niche dipilih pemilik pada 2026-11-29. Bahasa ikut sasaran penonton: Page ini untuk penonton Nusantara,
+jadi semua Reel dalam Bahasa Melayu (suara Edge TTS `ms-MY-OsmanNeural`), termasuk topik sejarah dunia.
+
+## Format
+- Reel menegak 1080x1920, 50–75 saat (had Facebook Reel 3–90 s), 8–12 scene, kapsyen besar dibakar.
+- Hook dalam 3 saat pertama; satu misteri sahaja setiap Reel; tamat dengan rasa ingin tahu + "Ikuti untuk misteri seterusnya."
+- Nada: pencerita dokumentari yang tenang tetapi mendebarkan. Ayat pendek, BM standard tetapi santai.
+
+## Peraturan fakta
+- Hanya fakta yang tercatat dalam sumber sejarah yang diterima umum; legenda/teori dilabel jelas.
+- Jangan reka nama, tarikh, angka. Sertakan sumber dalam `caption.md` (baris "Sumber:", tidak dipublish).
+- Elak topik politik semasa, agama yang sensitif, dan keganasan grafik (had pengiklan Facebook).
+
+## Kriteria topik
+- Ada "soalan tanpa jawapan" yang jelas (hilang, tidak dapat dijelaskan, rahsia).
+- Boleh divisualkan dengan gambar AI (tempat, objek, era) tanpa wajah tokoh sebenar yang masih hidup.
+- Campuran: kira-kira separuh Nusantara, separuh dunia.
+
+## Gaya gambar
+Cinematic realistic historical illustration, moody lighting, muted earthy colours, light film grain,
+vertical 9:16 portrait composition, main subject in the centre third. No text, no letters, no gore.
+
+## Chat ChatGPT
+URL: https://chatgpt.com/c/6b0bb21d-4710-83ec-8b57-118e3a78d004 (dibuat 2026-11-29; mesej setup sudah dihantar)
+
+### Mesej Setup gambar
+```
+I will send scene prompts for short vertical history-mystery videos, one at a time. For every scene, generate
+ONE image in portrait 9:16 format. Style for all images: cinematic realistic historical illustration, moody
+lighting, muted earthy colours, light film grain, main subject in the centre third of the frame. Never include
+text, letters, numbers, logos, watermarks or gore. Reply only with the image.
+```
+
+## Page & monetisasi
+- Facebook Page "Misteri Sejarah" (jenis Creator), dicipta 2026-11-29 di profil Rahman Brownbeard.
+  Uplika: workspace "Misteri Sejarah" `ws_15553fb5d7a72ff4`, akaun `conn_0c5a9d918754cbb5`.
+- Belum ada gambar profil/cover.
+- Butang "Send a gift" (Facebook Stars) bukan tetapan per post: ia muncul pada semua Reel selepas Stars
+  dihidupkan di peringkat Page. Syarat Meta: 500 pengikut selama 30 hari berturut-turut + patuh
+  Partner Monetization Policies. Bila layak: Professional dashboard → Monetisation → Stars → Set up.

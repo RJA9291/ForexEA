@@ -6,6 +6,17 @@ Usage (from the series folder):
 The config lists scenes in order; each scene starts at <offset> seconds into
 voiceover part <part>. Every scene is cut into 6-9 s "shots" with slow zoom/pan
 moves toward the focus points, so no still image sits unchanged on screen.
+
+Optional config keys (defaults give the original 16:9 episode output):
+  width/height          frame size, e.g. 1080x1920 for a vertical reel
+  fit: "cover"          scale images keeping aspect ratio and crop to the frame
+  shot_seconds          target shot length (default 7.5)
+  caption_font_size, caption_margin_v, caption_words
+  end_card_seconds: 0   no end card; end_title_size, end_subtitle_size
+  scene "offset_frac"   start at this fraction of its part's length (added to "offset")
+  scene "motion"        camera move of its first shot: wide_in, wide_out, pan_lr, pan_rl
+  scene "info"          {"big": "1511", "sub": "..."}: fact card over the image (tools/reel_fx.py)
+  scene "map"           {"title": "...", "points": [{"name": "...", "xy": [fx, fy]}, ...]}: animated route
 """
 import hashlib
 import json
@@ -113,10 +124,39 @@ def ts_srt(t):
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
+def fx_clip(build, i, img, n, sc, kind):
+    """Render an infographic scene (fact card or animated map) with reel_fx.py; needs system python + Pillow."""
+    fx = Path(__file__).with_name("reel_fx.py")
+    if sc.get("map"):
+        m = sc["map"]
+        missing = [p["name"] for p in m["points"] if not p.get("xy")]
+        if missing:
+            sys.exit(f"scene {i + 1}: map points without xy in edit.json: {missing}")
+        pts = ";".join(f"{p['xy'][0]},{p['xy'][1]}:{p['name']}" for p in m["points"])
+        args = ["map", str(img), f"{n / FPS:.4f}", "", "--points", pts, "--title", m.get("title", "")]
+    else:
+        info = sc["info"]
+        args = ["info", str(img), f"{n / FPS:.4f}", "", "--big", info["big"], "--sub", info.get("sub", ""),
+                "--motion", kind if kind in ("wide_in", "wide_out", "pan_lr", "pan_rl") else "wide_in"]
+    key = hashlib.sha1(f"{img}|{img.stat().st_mtime_ns}|{fx.stat().st_mtime_ns}|{W}x{H}|{args}".encode()).hexdigest()[:10]
+    out = build / "clips" / f"s{i + 1:02d}_fx_{key}.mp4"
+    args[3] = str(out)
+    if not out.exists():
+        run(["python", str(fx), *args])
+    return out
+
+
 def main():
+    global W, H
     cfg_path = Path(sys.argv[1]).resolve()
     root = cfg_path.parent
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    W, H = cfg.get("width", W), cfg.get("height", H)
+    shot_target = cfg.get("shot_seconds", SHOT_TARGET_S)
+    if cfg.get("fit") == "cover":
+        scale = f"scale={W * 2}:{H * 2}:flags=lanczos:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},setsar=1"
+    else:
+        scale = f"scale={W * 2}:{H * 2}:flags=lanczos,setsar=1"
     audio_dir, image_dir = root / cfg["audio_dir"], root / cfg["image_dir"]
     build = root / cfg.get("build_dir", "build")
     (build / "clips").mkdir(parents=True, exist_ok=True)
@@ -132,26 +172,33 @@ def main():
     end_card_s = cfg.get("end_card_seconds", 3.0)
 
     scenes = cfg["scenes"]
-    starts = [part_start[s["part"] - 1] + s.get("offset", 0.0) for s in scenes]
+    starts = [part_start[s["part"] - 1] + s.get("offset", 0.0) + s.get("offset_frac", 0.0) * durs[s["part"] - 1]
+              for s in scenes]
     bounds = [round(x * FPS) for x in starts] + [round(audio_end * FPS)]
 
     # ---- video clips ----
     clip_list = []
     for i, sc in enumerate(scenes):
         total = bounds[i + 1] - bounds[i]
-        n_shots = max(1, round(total / (SHOT_TARGET_S * FPS)))
+        n_shots = max(1, round(total / (shot_target * FPS)))
         lens = [total // n_shots] * n_shots
         lens[-1] += total - sum(lens)
         kinds = shot_kinds(n_shots, len(sc.get("focus", [])))
         if n_shots == 1 and sc.get("focus"):
             kinds = ["F0"]
+        if sc.get("motion"):
+            kinds[0] = sc["motion"]
         next_hard = i + 1 < len(scenes) and scenes[i + 1].get("cut") == "hard"
         img = image_dir / sc["image"]
+        if sc.get("info") or sc.get("map"):
+            clip_list.append(fx_clip(build, i, img, total, sc, kinds[0]))
+            print(f"scene {i + 1:02d}: {total / FPS:6.1f}s infographic")
+            continue
         for j, (n, kind) in enumerate(zip(lens, kinds)):
             focus = sc["focus"][int(kind[1:])] if kind.startswith("F") else None
             z, x, y = motion(kind, n, focus)
             vf = [
-                f"scale={W * 2}:{H * 2}:flags=lanczos,setsar=1",
+                scale,
                 f"zoompan=z='{z}':x='{x}':y='{y}':d={n}:s={W}x{H}:fps={FPS}",
             ]
             if j == 0 and i > 0 and sc.get("cut") != "hard":
@@ -171,14 +218,16 @@ def main():
         print(f"scene {i + 1:02d}: {total / FPS:6.1f}s in {n_shots} shots")
 
     # end card
-    end_clip = build / "clips" / "zz_end.mp4"
-    title, sub = cfg.get("end_title", "DAY 2"), cfg.get("end_subtitle", "COMING SOON")
-    run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c=black:s={W}x{H}:r={FPS}:d={end_card_s}",
-         "-vf", f"drawtext=fontfile='{FONT}':text='{title}':fontcolor=0xE02020:fontsize=170:x=(w-tw)/2:y=(h-th)/2-70,"
-                f"drawtext=fontfile='{FONT}':text='{sub}':fontcolor=white:fontsize=70:x=(w-tw)/2:y=(h/2)+90,"
-                f"fade=t=in:st=0:d=0.6,format=yuv420p",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", str(end_clip)])
-    clip_list.append(end_clip)
+    if end_card_s > 0:
+        end_clip = build / "clips" / "zz_end.mp4"
+        title, sub = cfg.get("end_title", "DAY 2"), cfg.get("end_subtitle", "COMING SOON")
+        title_size, sub_size = cfg.get("end_title_size", 170), cfg.get("end_subtitle_size", 70)
+        run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c=black:s={W}x{H}:r={FPS}:d={end_card_s}",
+             "-vf", f"drawtext=fontfile='{FONT}':text='{title}':fontcolor=0xE02020:fontsize={title_size}:x=(w-tw)/2:y=(h-th)/2-70,"
+                    f"drawtext=fontfile='{FONT}':text='{sub}':fontcolor=white:fontsize={sub_size}:x=(w-tw)/2:y=(h/2)+90,"
+                    f"fade=t=in:st=0:d=0.6,format=yuv420p",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", str(end_clip)])
+        clip_list.append(end_clip)
     for stale in (build / "clips").glob("*.mp4"):
         if stale not in clip_list:
             stale.unlink()
@@ -218,7 +267,7 @@ def main():
                 segs.append((acc, acc + seg))
                 acc += seg
         for para, (a, b) in zip(paras, segs):
-            pieces = chunk_words(para.replace("\n", " "))
+            pieces = chunk_words(para.replace("\n", " "), cfg.get("caption_words", 6))
             weights = [len(c) + 2 for c in pieces]
             t0 = part_start[num - 1] + a
             span = b - a
@@ -232,7 +281,8 @@ def main():
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
         "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-        "Style: Cap,Arial Black,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,1,2,80,80,90,1",
+        f"Style: Cap,Arial Black,{cfg.get('caption_font_size', 64)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,"
+        f"0,0,0,0,100,100,0,0,1,5,1,2,80,80,{cfg.get('caption_margin_v', 90)},1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
     srt = []

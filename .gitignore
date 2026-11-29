@@ -13,3 +13,4 @@ tools/kokoro/models/
 studio/test-sandbox/
 __pycache__/
 .claude/settings.local.json
+FB-*/Reel-*/build/

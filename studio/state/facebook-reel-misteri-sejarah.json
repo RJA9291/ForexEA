@@ -1,0 +1,40 @@
+{
+  "workflow": "facebook-reel-misteri-sejarah",
+  "ctx": {
+    "reel": 1,
+    "last_post_url": "https://www.facebook.com/reel/1398471038867456"
+  },
+  "step": 9,
+  "status": "done",
+  "finished_on": "2026-11-29",
+  "log": [
+    "2026-11-29 12:42 [skrip] done",
+    "2026-11-29 12:42 [make_parts] running",
+    "2026-11-29 12:42 [make_parts] ok",
+    "2026-11-29 12:42 [suara] running",
+    "2026-11-29 12:43 [suara] ok",
+    "2026-11-29 13:30 [gambar] done",
+    "2026-11-29 13:30 [semak_gambar] running",
+    "2026-11-29 13:30 [semak_gambar] ok",
+    "2026-11-29 13:30 [compile] running",
+    "2026-11-29 13:32 [compile] ok",
+    "2026-11-29 13:32 [semak_video] running",
+    "2026-11-29 13:32 [semak_video] ok",
+    "2026-11-29 13:32 [lulus] waiting for owner approval",
+    "2026-11-29 13:47 moved to step [compile]",
+    "2026-11-29 13:47 [compile] running",
+    "2026-11-29 13:50 [compile] ok",
+    "2026-11-29 13:50 [semak_video] running",
+    "2026-11-29 13:50 [semak_video] ok",
+    "2026-11-29 13:50 [lulus] waiting for owner approval",
+    "2026-11-29 13:59 moved to step [compile]",
+    "2026-11-29 13:59 [compile] running",
+    "2026-11-29 14:00 [compile] ok",
+    "2026-11-29 14:00 [semak_video] running",
+    "2026-11-29 14:00 [semak_video] ok",
+    "2026-11-29 14:00 [lulus] waiting for owner approval",
+    "2026-11-29 14:01 [lulus] approved by owner",
+    "2026-11-29 14:11 [publish] done {\"last_post_url\": \"https://www.facebook.com/reel/1398471038867456\"}",
+    "2026-11-29 14:11 run finished"
+  ]
+}

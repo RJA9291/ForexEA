@@ -1,0 +1,80 @@
+# Facebook Page Reel, niche "Misteri Sejarah" (Bahasa Melayu): one reel per run, one run per day.
+# Language follows the audience: this Page targets Nusantara viewers, so narration is Malay with
+# Edge TTS. For an English Page, copy this file and swap the `suara` step for
+# tools/kokoro/gen_episode.py (then set part_gap 1.2 in make_parts, Kokoro's fixed gap).
+name: facebook-reel-misteri-sejarah
+root: ..            # relative to studio/ -> the "Bisnes Youtube" folder
+
+vars:
+  niche_dir: FB-Misteri-Sejarah
+  reel_dir: "{niche_dir}/Reel-{reel2}"
+  script: "{reel_dir}/script.md"
+  caption: "{reel_dir}/caption.md"
+  parts: "{reel_dir}/parts.txt"
+  edit_json: "{reel_dir}/edit.json"
+  audio_dir: "{reel_dir}/audio"
+  image_dir: "{reel_dir}/images"
+  video_name: "MisteriSejarah-Reel-{reel2}.mp4"
+  video: "{reel_dir}/{video_name}"
+  venv_py: tools/kokoro/.venv/Scripts/python.exe
+  voice: ms-MY-OsmanNeural
+  voice_rate: "+10%"
+  part_gap: "0.4"
+  uplika_workspace: ws_15553fb5d7a72ff4   # Uplika workspace "Misteri Sejarah"
+  uplika_facebook_account: conn_0c5a9d918754cbb5   # Facebook Page "Misteri Sejarah"
+
+init:
+  reel: 1
+
+on_new_run:
+  increment:
+    reel: 1
+
+steps:
+  - id: skrip
+    type: claude
+    prompt: prompts/fb_reel_skrip.md
+    skip_if_exists: ["{script}", "{caption}"]
+    requires: ["{script}", "{caption}"]
+
+  - id: make_parts
+    type: python
+    run: ["python", "tools/make_reel_parts.py", "{reel_dir}", "{video_name}", "{part_gap}"]
+    skip_if_exists: ["{parts}", "{edit_json}"]
+
+  - id: suara
+    type: python
+    run: ["python", "tools/edge_tts_parts.py", "{parts}", "{audio_dir}", "{voice}", "{voice_rate}", "{part_gap}", "0.3"]
+    skip_if_exists: ["{audio_dir}/full.wav"]
+
+  - id: gambar
+    type: claude
+    prompt: prompts/fb_reel_gambar.md
+    requires: ["{image_dir}/scene01.png"]
+
+  - id: semak_gambar
+    type: check
+    files: ["{edit_json}"]
+    glob: "{image_dir}/scene*.png"
+    count_from_json: ["{edit_json}", "scenes"]
+    on_fail: gambar
+
+  - id: compile
+    type: python
+    run: ["{venv_py}", "tools/build_episode.py", "{edit_json}"]
+    skip_if_exists: ["{video}"]
+
+  - id: semak_video
+    type: python
+    call: check_video
+    args: {src: "{video}", width: 1080, height: 1920, min_s: 3, max_s: 90}
+
+  - id: lulus
+    type: approval
+    instructions: >-
+      Reel {reel} (Misteri Sejarah) siap: {video}. Semak video dan kapsyen ({caption}).
+      Balas "lulus" untuk publish ke Page Facebook sebagai Reel, atau beritahu apa yang perlu dibaiki.
+
+  - id: publish
+    type: claude
+    prompt: prompts/fb_reel_publish.md

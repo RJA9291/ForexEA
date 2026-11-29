@@ -1,0 +1,38 @@
+## Langkah: SKRIP — Reel {reel} Misteri Sejarah (Bahasa Melayu)
+
+1. Baca `{niche_dir}/Bible.md` (gaya, format, peraturan fakta) dan `{niche_dir}/Topics.md`.
+2. Pilih topik pertama dalam "Senarai menunggu" yang belum ada dalam "Sudah dibuat". Jika senarai menunggu
+   tinggal kurang 5, tambah 10 topik baru (campur Nusantara dan dunia) mengikut kriteria dalam Bible.
+3. Tulis `{script}`:
+   - Baris pertama `# Reel {reel}: <topik>`, kemudian `---`.
+   - 8–12 blok `[SCENE: <gambar A> | <gambar B>]`: DUA penerangan visual satu ayat (bahasa Inggeris, gambar
+     menegak) bagi detik yang sama, contohnya pandangan luas kemudian close-up, supaya gambar bertukar
+     setiap ~3.5 saat. Setiap blok diikuti SATU perenggan narasi BM (1–2 ayat pendek).
+   - Jumlah narasi 100–140 patah perkataan (≈45–70 saat dengan suara Osman +10%). Wajib bawah 85 saat.
+   - Scene 1 = hook dalam 3 saat pertama (soalan atau fakta mengejutkan). Scene terakhir = penutup yang
+     menimbulkan rasa ingin tahu + ajakan ringkas ("Ikuti untuk misteri seterusnya.").
+   - Tiada digit dalam narasi: tulis nombor dan tahun dalam perkataan BM ("tahun seribu empat ratus lima puluh tiga").
+   - Fakta: hanya yang tercatat dalam sumber sejarah yang diterima umum. Legenda/teori mesti dilabel
+     ("menurut legenda", "ada yang percaya"). Jangan reka nama, tarikh atau angka.
+   - Tiada gore dalam penerangan scene; tiada wajah tokoh sebenar yang masih hidup.
+   - Infografik (gaya diluluskan pemilik 2026-11-29: dokumentari pendidikan yang bercerita):
+     - 2–4 kad fakta: baris `[INFO: <angka/kata kunci pendek> | <penerangan 2–5 patah perkataan>]` terus
+       selepas baris [SCENE] yang narasinya menyebut fakta itu, contohnya `[INFO: 1511 | Portugis tawan Melaka]`
+       atau `[INFO: 500+ | tahun, masih belum dijumpai]`. Angka boleh guna digit di sini (bukan dalam narasi).
+     - Jika cerita ada pergerakan/lokasi (pelayaran, perang, penghijrahan): satu scene dengan shot `PETA`,
+       contohnya `[SCENE: PETA | <gambar B>]`, diikuti
+       `[PETA: <kawasan dalam bahasa Inggeris, nyatakan susun atur darat/laut> | <TAJUK PENDEK> | <tempat A> > <tempat B>]`.
+       Maks 4 tempat, nama ringkas dalam BM.
+4. Tulis `{caption}` dengan format:
+   ```
+   Title: <tajuk Reel BM, maks 60 aksara>
+   Caption:
+   <2–3 baris hook + ringkasan, BM santai>
+   <1 soalan untuk komen>
+   <3–5 hashtag, contoh #MisteriSejarah #SejarahMelayu #FaktaSejarah>
+   Sumber: <1–2 sumber rujukan ringkas untuk semakan pemilik, tidak dipublish>
+   ```
+5. Pindahkan topik itu ke "Sudah dibuat" dalam `{niche_dir}/Topics.md` dengan nombor Reel {reel}.
+6. Semak sendiri: setiap [SCENE] ada narasi, tiada digit, kiraan perkataan dalam julat.
+
+Selesai: `python studio/engine.py done facebook-reel-misteri-sejarah skrip`

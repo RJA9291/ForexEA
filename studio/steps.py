@@ -30,6 +30,24 @@ def compress_if_large(root, state, src, max_mb=250, crf=23):
     return None
 
 
+def check_video(root, state, src, width, height, min_s, max_s):
+    """Fail unless the video has the given frame size and a length within [min_s, max_s] seconds."""
+    path = root / src
+    if not path.exists():
+        return f"missing {src}"
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=width,height:format=duration", "-of", "default=nw=1", str(path)],
+                       capture_output=True, text=True)
+    info = dict(line.split("=", 1) for line in r.stdout.split() if "=" in line)
+    w, h, dur = int(info.get("width", 0)), int(info.get("height", 0)), float(info.get("duration", 0))
+    print(f"  {path.name}: {w}x{h}, {dur:.1f}s")
+    if (w, h) != (int(width), int(height)):
+        return f"frame is {w}x{h}, expected {width}x{height}"
+    if not float(min_s) <= dur <= float(max_s):
+        return f"length {dur:.1f}s is outside {min_s}-{max_s}s"
+    return None
+
+
 def _publish_date(c):
     tomorrow = dt.date.fromisoformat(c["today"]) + dt.timedelta(days=1)
     last = c.get("last_publish_date")
