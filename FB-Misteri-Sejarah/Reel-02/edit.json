@@ -121,11 +121,7 @@
       "offset_frac": 0.0,
       "hum": false,
       "focus": [],
-      "motion": "wide_in",
-      "info": {
-        "big": "1025",
-        "sub": "serangan Chola ke Srivijaya"
-      }
+      "motion": "wide_in"
     },
     {
       "image": "scene10.png",
@@ -134,7 +130,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_lr",
-      "cut": "hard"
+      "cut": "hard",
+      "info": {
+        "big": "1025",
+        "sub": "serangan Chola ke Srivijaya"
+      }
     },
     {
       "image": "scene11.png",
@@ -176,11 +176,7 @@
       "offset_frac": 0.0,
       "hum": false,
       "focus": [],
-      "motion": "wide_out",
-      "info": {
-        "big": "0",
-        "sub": "bukti rasmi ditemui"
-      }
+      "motion": "wide_out"
     },
     {
       "image": "scene16.png",
@@ -189,7 +185,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_rl",
-      "cut": "hard"
+      "cut": "hard",
+      "info": {
+        "big": "0",
+        "sub": "bukti rasmi ditemui"
+      }
     },
     {
       "image": "scene17.png",
