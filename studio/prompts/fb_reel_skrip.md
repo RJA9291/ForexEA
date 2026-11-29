@@ -19,6 +19,10 @@
      - 2–4 kad fakta: baris `[INFO: <angka/kata kunci pendek> | <penerangan 2–5 patah perkataan>]` terus
        selepas baris [SCENE] yang narasinya menyebut fakta itu, contohnya `[INFO: 1511 | Portugis tawan Melaka]`
        atau `[INFO: 500+ | tahun, masih belum dijumpai]`. Angka boleh guna digit di sini (bukan dalam narasi).
+       Kad mesti tepat dengan detik ia disebut (pemilik tegur 2026-11-29): angka/kata kunci kad WAJIB disebut
+       dalam narasi scene itu. Shot A dipapar pada separuh pertama narasi, shot B separuh kedua; jika fakta
+       disebut di separuh kedua ayat, tambah `| 2` (contoh `[INFO: 1025 | serangan Chola | 2]`), atau susun
+       ayat supaya fakta disebut di awal.
      - Jika cerita ada pergerakan/lokasi (pelayaran, perang, penghijrahan): satu scene dengan shot `PETA`,
        contohnya `[SCENE: PETA | <gambar B>]`, diikuti
        `[PETA: <kawasan dalam bahasa Inggeris, nyatakan susun atur darat/laut> | <TAJUK PENDEK> | <tempat A> > <tempat B>]`.
