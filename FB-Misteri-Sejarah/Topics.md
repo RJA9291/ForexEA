@@ -1,12 +1,26 @@
 # Topik Misteri Sejarah
 
-## Senarai menunggu
-- Roanoke: koloni Inggeris yang lenyap di Amerika
+Keputusan pemilik 2026-11-30: Nusantara SAHAJA. Penonton Nusantara kurang faham topik luar.
+Bila "Senarai menunggu" kosong, JANGAN ambil topik dunia: maklumkan pemilik dahulu (mungkin tukar niche).
+
+## Senarai menunggu (Nusantara)
+- Sriwijaya: empayar laut yang hampir hilang dari ingatan
+- Tasik Chini: legenda kota purba di dasar tasik
+- Mahsuri: sumpahan tujuh keturunan Langkawi
+- Perak Man: rangka manusia 11,000 tahun di Lenggong
+- Gua Niah: jejak manusia purba di Sarawak
+- Langkasuka: kerajaan purba yang hilang di Semenanjung
+- Trowulan: ibu kota Majapahit yang tertimbus
+- Batu Megalit Pengkalan Kempas: misteri batu bertulis Negeri Sembilan
+- Puteri Gunung Ledang: legenda dan tujuh syarat mustahil
+- Borobudur: candi gergasi yang tertimbus abu gunung berapi
+- Sultan Mahmud Mangkat Dijulang: pembunuhan yang mengubah Johor
+
+## Dunia (DITANGGUH: tanya pemilik dahulu)
+- Roanoke: koloni Inggeris yang lenyap di Amerika (skrip & suara siap: _tangguh/Roanoke)
 - Voynich Manuscript: buku yang tiada siapa dapat baca
-- Gunung Padang: piramid purba di Jawa Barat?
 - Kapal Mary Celeste: kapal ditemui tanpa seorang pun anak kapal
 - Makam Qin Shi Huang: kenapa masih belum dibuka
-- Sriwijaya: empayar laut yang hampir hilang dari ingatan
 - Mekanisme Antikythera: "komputer" Greek purba
 
 ## Sudah dibuat
@@ -15,3 +29,4 @@
 - Reel 3: Hang Tuah: tokoh sebenar atau legenda?
 - Reel 4: Batu Bersurat Terengganu: catatan tertua tulisan Jawi di Tanah Melayu
 - Reel 5: Tapak arkeologi Lembah Bujang: tamadun lebih tua daripada Melaka
+- Reel 6: Gunung Padang: piramid purba di Jawa Barat?

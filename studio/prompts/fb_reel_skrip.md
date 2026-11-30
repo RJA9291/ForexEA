@@ -1,8 +1,9 @@
 ## Langkah: SKRIP — Reel {reel} Misteri Sejarah (Bahasa Melayu)
 
 1. Baca `{niche_dir}/Bible.md` (gaya, format, peraturan fakta) dan `{niche_dir}/Topics.md`.
-2. Pilih topik pertama dalam "Senarai menunggu" yang belum ada dalam "Sudah dibuat". Jika senarai menunggu
-   tinggal kurang 5, tambah 10 topik baru (campur Nusantara dan dunia) mengikut kriteria dalam Bible.
+2. Pilih topik pertama dalam "Senarai menunggu (Nusantara)" yang belum ada dalam "Sudah dibuat". Jika tinggal
+   kurang 5, tambah topik NUSANTARA baru mengikut kriteria Bible. JANGAN ambil topik bahagian "Dunia": jika tiada
+   topik Nusantara lagi, `defer` dengan sebab "PEMILIK: topik Nusantara habis" dan tanya pemilik (keputusan 2026-11-30).
 3. Tulis `{script}`:
    - Baris pertama `# Reel {reel}: <topik>`, kemudian `---`.
    - 8–12 blok `[SCENE: <gambar A> | <gambar B>]`: DUA penerangan visual satu ayat (bahasa Inggeris, gambar

@@ -16,7 +16,7 @@ jadi semua Reel dalam Bahasa Melayu (suara Edge TTS `ms-MY-OsmanNeural`), termas
 ## Kriteria topik
 - Ada "soalan tanpa jawapan" yang jelas (hilang, tidak dapat dijelaskan, rahsia).
 - Boleh divisualkan dengan gambar AI (tempat, objek, era) tanpa wajah tokoh sebenar yang masih hidup.
-- Campuran: kira-kira separuh Nusantara, separuh dunia.
+- Nusantara sahaja (keputusan pemilik 2026-11-30). Bila topik Nusantara habis, maklumkan pemilik sebelum guna topik dunia.
 
 ## Gaya gambar
 Cinematic realistic historical illustration, moody lighting, muted earthy colours, light film grain,
