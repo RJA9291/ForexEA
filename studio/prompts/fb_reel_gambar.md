@@ -15,6 +15,10 @@ dalam `{edit_json}`. Output: `{image_dir}/scene01.png`, `scene02.png`, ... (nomb
    - Cara muat turun (sama seperti `prompts/gambar.md`, disahkan 2026-11-28): `find` "Generated image 1" →
      klik butang `Generated image 1` yang TERAKHIR → klik ikon Download di bar atas paparan → Escape.
      JANGAN guna butang "Download file" pada kad fail.
+     Jika ChatGPT beri dua gambar ("Image 1 is better" / "Image 2 is better"), klik "Image 1 is better" dahulu.
+     Untuk gambar daripada siri seperti ini, klik Download akan buka menu: pilih menuitem "Download image",
+     bukan "Download 2 images in this series". Jika tiada fail masuk, semak menu ini dahulu sebelum menganggap
+     Chrome menyekat muat turun (dikenal pasti pemilik 2026-11-29).
    - Pindah fail: `python studio/grab_download.py {image_dir}/sceneNN.png 3`.
    - Lihat gambar (Read): mesti potret/menegak, tiada teks/huruf, tiada gore, subjek di tengah
      (tepi kiri-kanan akan dipotong ke 9:16). Jika rosak, minta jana semula.
