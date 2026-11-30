@@ -1,7 +1,6 @@
 # Topik Misteri Sejarah
 
 ## Senarai menunggu
-- Tapak arkeologi Lembah Bujang: tamadun lebih tua daripada Melaka
 - Roanoke: koloni Inggeris yang lenyap di Amerika
 - Voynich Manuscript: buku yang tiada siapa dapat baca
 - Gunung Padang: piramid purba di Jawa Barat?
@@ -15,3 +14,4 @@
 - Reel 2: Kota Gelanggi: kota purba yang dikatakan tersembunyi di hutan Johor
 - Reel 3: Hang Tuah: tokoh sebenar atau legenda?
 - Reel 4: Batu Bersurat Terengganu: catatan tertua tulisan Jawi di Tanah Melayu
+- Reel 5: Tapak arkeologi Lembah Bujang: tamadun lebih tua daripada Melaka
