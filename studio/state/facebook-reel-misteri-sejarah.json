@@ -2,10 +2,10 @@
   "workflow": "facebook-reel-misteri-sejarah",
   "ctx": {
     "reel": 9,
-    "last_post_url": "https://www.facebook.com/reel/30126278163636242"
+    "last_post_url": "https://www.facebook.com/reel/1541562687820590"
   },
-  "step": 8,
-  "status": "running",
+  "step": 9,
+  "status": "done",
   "finished_on": "2026-11-30",
   "log": [
     "2026-11-29 12:42 [skrip] done",
@@ -181,6 +181,8 @@
     "2026-11-30 13:00 [semak_video] running",
     "2026-11-30 13:00 [semak_video] ok",
     "2026-11-30 13:00 [lulus] waiting for owner approval",
-    "2026-11-30 13:01 [lulus] approved by owner"
+    "2026-11-30 13:01 [lulus] approved by owner",
+    "2026-11-30 13:10 [publish] done {\"last_post_url\": \"https://www.facebook.com/reel/1541562687820590\"}",
+    "2026-11-30 13:10 run finished"
   ]
 }
