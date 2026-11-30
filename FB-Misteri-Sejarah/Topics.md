@@ -4,7 +4,6 @@ Keputusan pemilik 2026-11-30: Nusantara SAHAJA. Penonton Nusantara kurang faham 
 Bila "Senarai menunggu" kosong, JANGAN ambil topik dunia: maklumkan pemilik dahulu (mungkin tukar niche).
 
 ## Senarai menunggu (Nusantara)
-- Sriwijaya: empayar laut yang hampir hilang dari ingatan
 - Tasik Chini: legenda kota purba di dasar tasik
 - Mahsuri: sumpahan tujuh keturunan Langkawi
 - Perak Man: rangka manusia 11,000 tahun di Lenggong
@@ -30,3 +29,4 @@ Bila "Senarai menunggu" kosong, JANGAN ambil topik dunia: maklumkan pemilik dahu
 - Reel 4: Batu Bersurat Terengganu: catatan tertua tulisan Jawi di Tanah Melayu
 - Reel 5: Tapak arkeologi Lembah Bujang: tamadun lebih tua daripada Melaka
 - Reel 6: Gunung Padang: piramid purba di Jawa Barat?
+- Reel 7: Sriwijaya: empayar laut yang hampir hilang dari ingatan

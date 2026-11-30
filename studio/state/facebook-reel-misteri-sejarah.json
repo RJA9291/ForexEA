@@ -1,8 +1,8 @@
 {
   "workflow": "facebook-reel-misteri-sejarah",
   "ctx": {
-    "reel": 6,
-    "last_post_url": "https://www.facebook.com/reel/1927719421724751"
+    "reel": 7,
+    "last_post_url": "https://www.facebook.com/reel/2135442950427823"
   },
   "step": 8,
   "status": "running",
@@ -133,6 +133,22 @@
     "2026-11-30 10:41 [semak_video] running",
     "2026-11-30 10:41 [semak_video] ok",
     "2026-11-30 10:41 [lulus] waiting for owner approval",
-    "2026-11-30 10:41 [lulus] approved by owner"
+    "2026-11-30 10:41 [lulus] approved by owner",
+    "2026-11-30 10:51 [publish] done {\"last_post_url\": \"https://www.facebook.com/reel/2135442950427823\"}",
+    "2026-11-30 10:51 run finished",
+    "2026-11-30 10:51 new run started: {\"reel\": 7, \"last_post_url\": \"https://www.facebook.com/reel/2135442950427823\"}",
+    "2026-11-30 10:51 started on owner request",
+    "2026-11-30 10:51 [skrip] skipped (outputs already exist)",
+    "2026-11-30 10:51 [make_parts] skipped (outputs already exist)",
+    "2026-11-30 10:51 [suara] skipped (outputs already exist)",
+    "2026-11-30 11:18 [gambar] done",
+    "2026-11-30 11:18 [semak_gambar] running",
+    "2026-11-30 11:18 [semak_gambar] ok",
+    "2026-11-30 11:18 [compile] running",
+    "2026-11-30 11:19 [compile] ok",
+    "2026-11-30 11:19 [semak_video] running",
+    "2026-11-30 11:19 [semak_video] ok",
+    "2026-11-30 11:19 [lulus] waiting for owner approval",
+    "2026-11-30 11:20 [lulus] approved by owner"
   ]
 }
