@@ -1,6 +1,6 @@
-Title: Perak Man: Rangka Manusia 11,000 Tahun di Lenggong
+Title: Sultan Mahmud Mangkat Dijulang: Tragedi Seulas Nangka
 Caption:
-Di Gua Gunung Runtuh, Lenggong, ditemui rangka seorang lelaki berusia kira-kira 11,000 tahun. Tangannya cacat sejak lahir, tetapi dia hidup hingga umur 40-an dan dikebumikan dengan penuh teliti.
-Pada pendapat anda, siapakah Perak Man sebenarnya?
-#MisteriSejarah #SejarahNusantara #PerakMan #Lenggong #Arkeologi
-Sumber: Wikipedia, "Perak Man" & "Archaeological Heritage of the Lenggong Valley"; UNESCO World Heritage List no. 1396 (2012); Zuraina Majid (ed.), The Perak Man and Other Prehistoric Skeletons of Malaysia (USM, 2005).
+Tahun 1699, Sultan Mahmud Shah II dibunuh ketika dijulang ke masjid di Kota Tinggi, Johor. Menurut legenda, puncanya seulas nangka. Sejak itu, keturunan Kesultanan Melaka di Johor berakhir.
+Pernah dengar sumpahan orang Bentan di Kota Tinggi?
+#MisteriSejarah #SejarahJohor #KotaTinggi #SejarahMelayu #LegendaMelayu
+Sumber: Wikipedia, "Mahmud Shah II of Johor" & "Sultan Mahmud Mangkat Di Julang Mausoleum" (3 Sept 1699, Megat Sri Rama, sultan terakhir keturunan Melaka); Penang Traveltips (legenda nangka & sumpahan Bentan, cerita rakyat).

@@ -4,13 +4,16 @@ Keputusan pemilik 2026-11-30: Nusantara SAHAJA. Penonton Nusantara kurang faham 
 Bila "Senarai menunggu" kosong, JANGAN ambil topik dunia: maklumkan pemilik dahulu (mungkin tukar niche).
 
 ## Senarai menunggu (Nusantara)
+- Kota Johor Lama: kota diraja yang dimusnahkan Portugis (JOHOR)
+- Batu Pahat: legenda telaga yang dipahat tentera Siam (JOHOR)
+- Puteri Gunung Ledang: legenda dan tujuh syarat mustahil (JOHOR, Gunung Ledang)
+- Sultan Alauddin Riayat Shah: kemangkatan misteri sultan Melaka di Pagoh (JOHOR)
+- Perak Man: rangka manusia 11,000 tahun di Lenggong (skrip siap: _tangguh/PerakMan)
 - Gua Niah: jejak manusia purba di Sarawak
 - Langkasuka: kerajaan purba yang hilang di Semenanjung
 - Trowulan: ibu kota Majapahit yang tertimbus
 - Batu Megalit Pengkalan Kempas: misteri batu bertulis Negeri Sembilan
-- Puteri Gunung Ledang: legenda dan tujuh syarat mustahil
 - Borobudur: candi gergasi yang tertimbus abu gunung berapi
-- Sultan Mahmud Mangkat Dijulang: pembunuhan yang mengubah Johor
 
 ## Dunia (DITANGGUH: tanya pemilik dahulu)
 - Roanoke: koloni Inggeris yang lenyap di Amerika (skrip & suara siap: _tangguh/Roanoke)
@@ -29,4 +32,4 @@ Bila "Senarai menunggu" kosong, JANGAN ambil topik dunia: maklumkan pemilik dahu
 - Reel 7: Sriwijaya: empayar laut yang hampir hilang dari ingatan
 - Reel 8: Tasik Chini: legenda kota purba di dasar tasik
 - Reel 9: Mahsuri: sumpahan tujuh keturunan Langkawi
-- Reel 10: Perak Man: rangka manusia 11,000 tahun di Lenggong
+- Reel 10: Sultan Mahmud Mangkat Dijulang: pembunuhan yang mengubah Johor

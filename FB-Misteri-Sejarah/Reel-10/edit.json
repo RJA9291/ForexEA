@@ -26,11 +26,7 @@
       "offset_frac": 0.0,
       "hum": false,
       "focus": [],
-      "motion": "wide_in",
-      "info": {
-        "big": "11,000",
-        "sub": "tahun usia rangka"
-      }
+      "motion": "wide_in"
     },
     {
       "image": "scene02.png",
@@ -56,7 +52,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_rl",
-      "cut": "hard"
+      "cut": "hard",
+      "info": {
+        "big": "1699",
+        "sub": "Sultan Mahmud dibunuh"
+      }
     },
     {
       "image": "scene05.png",
@@ -90,7 +90,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_rl",
-      "cut": "hard"
+      "cut": "hard",
+      "info": {
+        "big": "SEULAS NANGKA",
+        "sub": "punca tragedi"
+      }
     },
     {
       "image": "scene09.png",
@@ -168,8 +172,8 @@
       "focus": [],
       "motion": "wide_in",
       "info": {
-        "big": "2012",
-        "sub": "Warisan Dunia UNESCO"
+        "big": "TERAKHIR",
+        "sub": "waris Sultan Melaka di Johor"
       }
     },
     {
