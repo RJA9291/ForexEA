@@ -170,11 +170,7 @@
       "offset_frac": 0.0,
       "hum": false,
       "focus": [],
-      "motion": "wide_in",
-      "info": {
-        "big": "TERAKHIR",
-        "sub": "waris Sultan Melaka di Johor"
-      }
+      "motion": "wide_in"
     },
     {
       "image": "scene18.png",
@@ -183,7 +179,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_lr",
-      "cut": "hard"
+      "cut": "hard",
+      "info": {
+        "big": "TERAKHIR",
+        "sub": "waris Sultan Melaka di Johor"
+      }
     },
     {
       "image": "scene19.png",

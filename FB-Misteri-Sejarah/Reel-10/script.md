@@ -28,7 +28,7 @@ Pada hari Jumaat, ketika Sultan dijulang ke masjid, dia menikam Sultan.
 Menurut cerita, Sultan sempat melontar keris dan mencederakan Megat Sri Rama, yang akhirnya turut mati.
 
 [SCENE: An old Malay royal tomb under a wooden shelter with yellow cloth in a quiet village | Old carved gravestones covered in moss beside a jungle path]
-[INFO: TERAKHIR | waris Sultan Melaka di Johor]
+[INFO: TERAKHIR | waris Sultan Melaka di Johor | 2]
 Sultan Mahmud ialah sultan terakhir daripada keturunan Kesultanan Melaka di Johor.
 
 [SCENE: A tropical island across a calm sea at dusk | A misty river at dawn lined with jungle]
