@@ -4,7 +4,6 @@ Keputusan pemilik 2026-11-30: Nusantara SAHAJA. Penonton Nusantara kurang faham 
 Bila "Senarai menunggu" kosong, JANGAN ambil topik dunia: maklumkan pemilik dahulu (mungkin tukar niche).
 
 ## Senarai menunggu (Nusantara)
-- Perak Man: rangka manusia 11,000 tahun di Lenggong
 - Gua Niah: jejak manusia purba di Sarawak
 - Langkasuka: kerajaan purba yang hilang di Semenanjung
 - Trowulan: ibu kota Majapahit yang tertimbus
@@ -30,3 +29,4 @@ Bila "Senarai menunggu" kosong, JANGAN ambil topik dunia: maklumkan pemilik dahu
 - Reel 7: Sriwijaya: empayar laut yang hampir hilang dari ingatan
 - Reel 8: Tasik Chini: legenda kota purba di dasar tasik
 - Reel 9: Mahsuri: sumpahan tujuh keturunan Langkawi
+- Reel 10: Perak Man: rangka manusia 11,000 tahun di Lenggong
