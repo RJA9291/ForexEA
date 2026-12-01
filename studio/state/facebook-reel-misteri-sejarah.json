@@ -1,26 +1,13 @@
 {
   "workflow": "facebook-reel-misteri-sejarah",
   "ctx": {
-    "reel": 11,
-    "last_post_url": "https://www.facebook.com/reel/1541562687820590"
+    "reel": 12,
+    "last_post_url": "https://www.facebook.com/reel/2099142327428102"
   },
-  "step": 8,
+  "step": 5,
   "status": "running",
   "finished_on": "2026-12-01",
   "log": [
-    "2026-11-29 13:50 [compile] ok",
-    "2026-11-29 13:50 [semak_video] running",
-    "2026-11-29 13:50 [semak_video] ok",
-    "2026-11-29 13:50 [lulus] waiting for owner approval",
-    "2026-11-29 13:59 moved to step [compile]",
-    "2026-11-29 13:59 [compile] running",
-    "2026-11-29 14:00 [compile] ok",
-    "2026-11-29 14:00 [semak_video] running",
-    "2026-11-29 14:00 [semak_video] ok",
-    "2026-11-29 14:00 [lulus] waiting for owner approval",
-    "2026-11-29 14:01 [lulus] approved by owner",
-    "2026-11-29 14:11 [publish] done {\"last_post_url\": \"https://www.facebook.com/reel/1398471038867456\"}",
-    "2026-11-29 14:11 run finished",
     "2026-11-29 18:37 new run started: {\"reel\": 2, \"last_post_url\": \"https://www.facebook.com/reel/1398471038867456\"}",
     "2026-11-29 18:37 started on owner request",
     "2026-11-29 18:38 [skrip] done",
@@ -207,6 +194,19 @@
     "2026-12-01 20:43 [semak_video] running",
     "2026-12-01 20:43 [semak_video] ok",
     "2026-12-01 20:43 [lulus] waiting for owner approval",
-    "2026-12-01 20:45 [lulus] approved by owner"
+    "2026-12-01 20:45 [lulus] approved by owner",
+    "2026-12-01 20:53 [publish] done {\"last_post_url\": \"https://www.facebook.com/reel/2099142327428102\"}",
+    "2026-12-01 20:53 run finished",
+    "2026-12-01 20:53 new run started: {\"reel\": 12, \"last_post_url\": \"https://www.facebook.com/reel/2099142327428102\"}",
+    "2026-12-01 20:53 started on owner request",
+    "2026-12-01 20:53 [skrip] done",
+    "2026-12-01 20:53 [make_parts] running",
+    "2026-12-01 20:53 [make_parts] ok",
+    "2026-12-01 20:53 [suara] running",
+    "2026-12-01 20:54 [suara] ok",
+    "2026-12-01 21:42 [gambar] done",
+    "2026-12-01 21:42 [semak_gambar] running",
+    "2026-12-01 21:42 [semak_gambar] ok",
+    "2026-12-01 21:42 [compile] running"
   ]
 }
