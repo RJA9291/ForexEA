@@ -7,7 +7,6 @@ sultan/TMJ, istana, isu semasa). Sejarah Johor sebelum dinasti sekarang (era Joh
 Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja sekarang.
 
 ## Senarai menunggu (Nusantara)
-- Kota Johor Lama: kota diraja yang dimusnahkan Portugis (JOHOR)
 - Batu Pahat: legenda telaga yang dipahat tentera Siam (JOHOR)
 - Puteri Gunung Ledang: legenda dan tujuh syarat mustahil (JOHOR, Gunung Ledang)
 - Sultan Alauddin Riayat Shah: kemangkatan misteri sultan Melaka di Pagoh (JOHOR)
@@ -36,3 +35,4 @@ Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja 
 - Reel 8: Tasik Chini: legenda kota purba di dasar tasik
 - Reel 9: Mahsuri: sumpahan tujuh keturunan Langkawi
 - Reel 10: Sultan Mahmud Mangkat Dijulang: pembunuhan yang mengubah Johor (DITURUNKAN 2026-12-01 atas arahan pemilik: sentuh salasilah Kesultanan Johor. Jangan buat semula.)
+- Reel 11: Kota Johor Lama: ibu kota yang dibakar dua kali
