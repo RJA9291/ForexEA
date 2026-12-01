@@ -16,6 +16,8 @@
    - Fakta: hanya yang tercatat dalam sumber sejarah yang diterima umum. Legenda/teori mesti dilabel
      ("menurut legenda", "ada yang percaya"). Jangan reka nama, tarikh atau angka.
    - Tiada gore dalam penerangan scene; tiada wajah tokoh sebenar yang masih hidup.
+   - Jangan sentuh Kesultanan Johor yang ada sekarang atau keluarga diraja semasa mana-mana negeri (salasilah,
+     kesahihan keturunan, istana, isu semasa). Keputusan pemilik 2026-12-01. Topik yang melanggar: langkau.
    - Infografik (gaya diluluskan pemilik 2026-11-29: dokumentari pendidikan yang bercerita):
      - 2–4 kad fakta: baris `[INFO: <angka/kata kunci pendek> | <penerangan 2–5 patah perkataan>]` terus
        selepas baris [SCENE] yang narasinya menyebut fakta itu, contohnya `[INFO: 1511 | Portugis tawan Melaka]`

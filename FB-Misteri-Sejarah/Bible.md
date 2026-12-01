@@ -12,6 +12,9 @@ jadi semua Reel dalam Bahasa Melayu (suara Edge TTS `ms-MY-OsmanNeural`), termas
 - Hanya fakta yang tercatat dalam sumber sejarah yang diterima umum; legenda/teori dilabel jelas.
 - Jangan reka nama, tarikh, angka. Sertakan sumber dalam `caption.md` (baris "Sumber:", tidak dipublish).
 - Elak topik politik semasa, agama yang sensitif, dan keganasan grafik (had pengiklan Facebook).
+- Jangan sentuh institusi diraja yang ada sekarang, terutamanya Kesultanan Johor (keputusan pemilik 2026-12-01):
+  tiada keluarga diraja semasa, salasilah, kesahihan keturunan atau isu istana. Sejarah sebelum dinasti sekarang
+  boleh, tanpa dikaitkan dengan keluarga diraja sekarang.
 
 ## Kriteria topik
 - Ada "soalan tanpa jawapan" yang jelas (hilang, tidak dapat dijelaskan, rahsia).

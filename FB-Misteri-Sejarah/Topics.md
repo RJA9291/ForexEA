@@ -2,6 +2,9 @@
 
 Keputusan pemilik 2026-11-30: Nusantara SAHAJA. Penonton Nusantara kurang faham topik luar.
 Bila "Senarai menunggu" kosong, JANGAN ambil topik dunia: maklumkan pemilik dahulu (mungkin tukar niche).
+Keputusan pemilik 2026-12-01: JANGAN sentuh Kesultanan Johor yang ada sekarang (keluarga diraja, salasilah,
+sultan/TMJ, istana, isu semasa). Sejarah Johor sebelum dinasti sekarang (era Johor-Riau, sebelum Temenggong
+Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja sekarang.
 
 ## Senarai menunggu (Nusantara)
 - Kota Johor Lama: kota diraja yang dimusnahkan Portugis (JOHOR)
