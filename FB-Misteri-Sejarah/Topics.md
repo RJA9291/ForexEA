@@ -7,15 +7,16 @@ sultan/TMJ, istana, isu semasa). Sejarah Johor sebelum dinasti sekarang (era Joh
 Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja sekarang.
 
 ## Senarai menunggu (Nusantara)
-- Batu Pahat: legenda telaga yang dipahat tentera Siam (JOHOR)
 - Puteri Gunung Ledang: legenda dan tujuh syarat mustahil (JOHOR, Gunung Ledang)
-- Sultan Alauddin Riayat Shah: kemangkatan misteri sultan Melaka di Pagoh (JOHOR)
 - Perak Man: rangka manusia 11,000 tahun di Lenggong (skrip siap: _tangguh/PerakMan)
 - Gua Niah: jejak manusia purba di Sarawak
 - Langkasuka: kerajaan purba yang hilang di Semenanjung
 - Trowulan: ibu kota Majapahit yang tertimbus
 - Batu Megalit Pengkalan Kempas: misteri batu bertulis Negeri Sembilan
 - Borobudur: candi gergasi yang tertimbus abu gunung berapi
+
+## Digugurkan
+- Sultan Alauddin Riayat Shah (Pagoh): digugurkan 2026-12-01, berkait kerabat diraja (arahan pemilik: jangan usik kerabat diraja Johor)
 
 ## Dunia (DITANGGUH: tanya pemilik dahulu)
 - Roanoke: koloni Inggeris yang lenyap di Amerika (skrip & suara siap: _tangguh/Roanoke)
@@ -36,3 +37,4 @@ Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja 
 - Reel 9: Mahsuri: sumpahan tujuh keturunan Langkawi
 - Reel 10: Sultan Mahmud Mangkat Dijulang: pembunuhan yang mengubah Johor (DITURUNKAN 2026-12-01 atas arahan pemilik: sentuh salasilah Kesultanan Johor. Jangan buat semula.)
 - Reel 11: Kota Johor Lama: ibu kota yang dibakar dua kali
+- Reel 12: Batu Pahat: telaga yang memberi nama sebuah bandar
