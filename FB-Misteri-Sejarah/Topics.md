@@ -35,4 +35,4 @@ Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja 
 - Reel 7: Sriwijaya: empayar laut yang hampir hilang dari ingatan
 - Reel 8: Tasik Chini: legenda kota purba di dasar tasik
 - Reel 9: Mahsuri: sumpahan tujuh keturunan Langkawi
-- Reel 10: Sultan Mahmud Mangkat Dijulang: pembunuhan yang mengubah Johor
+- Reel 10: Sultan Mahmud Mangkat Dijulang: pembunuhan yang mengubah Johor (DITURUNKAN 2026-12-01 atas arahan pemilik: sentuh salasilah Kesultanan Johor. Jangan buat semula.)
