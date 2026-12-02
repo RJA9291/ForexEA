@@ -37,4 +37,5 @@ Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja 
 - Reel 9: Mahsuri: sumpahan tujuh keturunan Langkawi
 - Reel 10: Sultan Mahmud Mangkat Dijulang: pembunuhan yang mengubah Johor (DITURUNKAN 2026-12-01 atas arahan pemilik: sentuh salasilah Kesultanan Johor. Jangan buat semula.)
 - Reel 11: Kota Johor Lama: ibu kota yang dibakar dua kali
-- Reel 12: Batu Pahat: telaga yang memberi nama sebuah bandar
+- Reel 12: Batu Pahat: telaga yang memberi nama sebuah bandar (SIAP, BELUM PUBLISH: pemilik tahan 2026-12-02; video di Reel-12/)
+- Reel 13: Kota Gelanggi Bahagian 2: ekspedisi 2005 dan di mana kota sebenar
