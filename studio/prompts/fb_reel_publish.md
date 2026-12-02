@@ -10,5 +10,12 @@ Jika `list_accounts` tidak tunjuk Page itu "active" dengan health "ok":
    dari `{caption}` (TANPA baris "Sumber:"), options.facebook = {{contentType: "reel", title: <Title dari {caption}>}},
    `wait: true`.
 3. Jika status belum siap, `get_post` sehingga ada permalink. Jika gagal, `defer` dengan ralat sebenar dan berhenti.
+4. Masukkan Reel ke playlist tunggal "Misteri Sejarah" (arahan pemilik 2026-12-02: semua video baru masuk satu
+   playlist; jangan cipta playlist lain). Hanya selepas Reel benar-benar tersiar. Dalam Chrome pemilik buka
+   https://www.facebook.com/professional_dashboard/content/playlists/edit/?playlist_id=2087740788572249 →
+   "Add reels" → pilih Reel baru SAHAJA → "Add reels" → semak bilangan Reel bertambah satu dan tajuknya ada.
+   Jika Reel sudah ada dalam playlist, jangan tambah lagi. Jika gagal, jangan publish semula: teruskan `done`
+   dan beritahu pemilik Reel itu belum masuk playlist.
+   Jika post dijadualkan (`scheduledAt`), jangan `done` sebelum ia tersiar dan langkah ini dibuat.
 
 Selesai: `python studio/engine.py done facebook-reel-misteri-sejarah publish --set last_post_url=<permalink>`
