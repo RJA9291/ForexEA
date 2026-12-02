@@ -37,6 +37,7 @@
    <2–3 baris hook + ringkasan, BM santai>
    <1 soalan untuk komen>
    <3–5 hashtag, contoh #MisteriSejarah #SejarahMelayu #FaktaSejarah>
+   Komen: <1 ayat pendek yang kaitkan topik Reel ini dengan kopi, berbeza setiap Reel> Voucher ZUS beli 1 percuma 1: https://s.shopee.com.my/2VtkbnVBcj (Link affiliate: Page ini mungkin menerima komisen jika anda membeli.)
    Sumber: <1–2 sumber rujukan ringkas untuk semakan pemilik, tidak dipublish>
    ```
 5. Pindahkan topik itu ke "Sudah dibuat" dalam `{niche_dir}/Topics.md` dengan nombor Reel {reel}.

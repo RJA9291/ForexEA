@@ -42,6 +42,8 @@ text, letters, numbers, logos, watermarks or gore. Reply only with the image.
 - URL Page: https://www.facebook.com/profile.php?id=61597286660259
 - Satu playlist sahaja: "Misteri Sejarah" (`playlist_id=2087740788572249`). Semua Reel baru masuk ke sini selepas
   tersiar (keputusan pemilik 2026-12-02); langkahnya dalam `studio/prompts/fb_reel_publish.md`.
+- Affiliate: link voucher ZUS https://s.shopee.com.my/2VtkbnVBcj sebagai satu komen pada setiap Reel BARU (keputusan
+  pemilik 2026-12-02). Ayat berbeza setiap kali + label "Link affiliate". Penjual pihak ketiga: semak link masih hidup.
 - Gambar profil (lambang kompas + jam pasir, 720x720) dan cover (kapal + candi, tajuk "MISTERI SEJARAH",
   1640x624) dipasang 2026-11-29. Fail dalam `branding/` (`*-asal.png` = asal dari ChatGPT).
 - Butang "Send a gift" (Facebook Stars) bukan tetapan per post: ia muncul pada semua Reel selepas Stars
