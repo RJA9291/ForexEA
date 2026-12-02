@@ -4,14 +4,10 @@
     "reel": 13,
     "last_post_url": "https://www.facebook.com/reel/2099142327428102"
   },
-  "step": 5,
-  "status": "running",
+  "step": 7,
+  "status": "waiting_approval",
   "finished_on": "2026-12-01",
   "log": [
-    "2026-11-29 21:38 [semak_gambar] ok",
-    "2026-11-29 21:38 [compile] running",
-    "2026-11-29 21:41 [compile] ok",
-    "2026-11-29 21:41 [semak_video] running",
     "2026-11-29 21:41 [semak_video] ok",
     "2026-11-29 21:41 [lulus] waiting for owner approval",
     "2026-11-29 21:45 moved to step [make_parts]",
@@ -207,6 +203,10 @@
     "2026-12-02 09:48 [gambar] done",
     "2026-12-02 09:48 [semak_gambar] running",
     "2026-12-02 09:48 [semak_gambar] ok",
-    "2026-12-02 09:48 [compile] running"
+    "2026-12-02 09:48 [compile] running",
+    "2026-12-02 09:50 [compile] ok",
+    "2026-12-02 09:50 [semak_video] running",
+    "2026-12-02 09:50 [semak_video] ok",
+    "2026-12-02 09:50 [lulus] waiting for owner approval"
   ]
 }
