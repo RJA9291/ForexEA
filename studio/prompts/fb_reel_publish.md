@@ -18,8 +18,9 @@ Jika `list_accounts` tidak tunjuk Page itu "active" dengan health "ok":
    dan beritahu pemilik Reel itu belum masuk playlist.
 5. Hantar komen affiliate (keputusan pemilik 2026-12-02: link ZUS pada setiap Reel baru): `reply` pada post itu
    dengan teks baris "Komen:" dari `{caption}` yang pemilik lulus bersama Reel, `wait: true`. SATU komen setiap
-   Reel: semak `list_replies` dahulu, jangan hantar jika link itu sudah ada. Label "Link affiliate" wajib kekal. Jangan hantar
-   pada Reel lama. Jika baris "Komen:" tiada atau gagal dihantar, teruskan `done` dan beritahu pemilik.
+   Reel: semak `list_replies` dahulu, jangan hantar jika link itu sudah ada. Label "Link affiliate" wajib kekal. Reel 1–9, 11
+   dan 13 sudah ada komen ini. Pemilik mahu komen dipin: menu web tiada Pin (disemak 2026-12-02), jadi minta pemilik
+   pin di aplikasi telefon. JANGAN tekan Delete dalam menu itu. Jika baris "Komen:" tiada atau gagal dihantar, teruskan `done` dan beritahu pemilik.
    Jika post dijadualkan (`scheduledAt`), jangan `done` sebelum ia tersiar dan langkah 4–5 dibuat.
 
 Selesai: `python studio/engine.py done facebook-reel-misteri-sejarah publish --set last_post_url=<permalink>`
