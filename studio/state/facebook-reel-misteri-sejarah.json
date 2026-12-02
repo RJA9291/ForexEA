@@ -2,15 +2,14 @@
   "workflow": "facebook-reel-misteri-sejarah",
   "ctx": {
     "reel": 13,
-    "last_post_url": "https://www.facebook.com/reel/2099142327428102"
+    "last_post_url": "https://www.facebook.com/reel/2099142327428102",
+    "scheduled_post": "post_6d8de50cd5521ed5",
+    "scheduled_at": "2026-12-02T21:00+08:00"
   },
-  "step": 7,
-  "status": "waiting_approval",
-  "finished_on": "2026-12-01",
+  "step": 9,
+  "status": "done",
+  "finished_on": "2026-12-02",
   "log": [
-    "2026-11-29 21:41 [semak_video] ok",
-    "2026-11-29 21:41 [lulus] waiting for owner approval",
-    "2026-11-29 21:45 moved to step [make_parts]",
     "2026-11-29 21:45 [make_parts] running",
     "2026-11-29 21:45 [make_parts] ok",
     "2026-11-29 21:45 [suara] running",
@@ -207,6 +206,9 @@
     "2026-12-02 09:50 [compile] ok",
     "2026-12-02 09:50 [semak_video] running",
     "2026-12-02 09:50 [semak_video] ok",
-    "2026-12-02 09:50 [lulus] waiting for owner approval"
+    "2026-12-02 09:50 [lulus] waiting for owner approval",
+    "2026-12-02 10:03 [lulus] approved by owner",
+    "2026-12-02 10:04 [publish] done {\"scheduled_post\": \"post_6d8de50cd5521ed5\", \"--set\": \"\", \"scheduled_at\": \"2026-12-02T21:00+08:00\"}",
+    "2026-12-02 10:04 run finished"
   ]
 }
