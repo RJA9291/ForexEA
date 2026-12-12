@@ -6,14 +6,10 @@
     "scheduled_post": "post_6d8de50cd5521ed5",
     "scheduled_at": "2026-12-02T21:00+08:00"
   },
-  "step": 3,
-  "status": "waiting_claude",
+  "step": 5,
+  "status": "running",
   "finished_on": "2026-12-02",
   "log": [
-    "2026-11-29 21:53 [lulus] approved by owner",
-    "2026-11-29 22:05 [publish] done {\"last_post_url\": \"https://www.facebook.com/reel/1154537553598625\"}",
-    "2026-11-29 22:05 run finished",
-    "2026-11-29 22:05 new run started: {\"reel\": 3, \"last_post_url\": \"https://www.facebook.com/reel/1154537553598625\"}",
     "2026-11-29 22:05 started on owner request",
     "2026-11-29 22:05 [skrip] skipped (outputs already exist)",
     "2026-11-29 22:05 [make_parts] skipped (outputs already exist)",
@@ -209,6 +205,10 @@
     "2026-12-09 10:57 [gambar] deferred: PEMILIK: izin muat turun gambar Reel 14 dari chatgpt.com (tanya semula 2026-12-09)",
     "2026-12-10 20:33 [gambar] deferred: PEMILIK: izin muat turun gambar Reel 14 dari chatgpt.com (tanya semula 2026-12-10)",
     "2026-12-11 11:54 [gambar] deferred: PEMILIK: izin muat turun gambar Reel 14 dari chatgpt.com (tanya semula 2026-12-11)",
-    "2026-12-12 20:13 [gambar] deferred: PEMILIK: izin muat turun gambar Reel 14 dari chatgpt.com (tanya semula 2026-12-12)"
+    "2026-12-12 20:13 [gambar] deferred: PEMILIK: izin muat turun gambar Reel 14 dari chatgpt.com (tanya semula 2026-12-12)",
+    "2026-12-13 01:10 [gambar] done",
+    "2026-12-13 01:10 [semak_gambar] running",
+    "2026-12-13 01:10 [semak_gambar] ok",
+    "2026-12-13 01:10 [compile] running"
   ]
 }
