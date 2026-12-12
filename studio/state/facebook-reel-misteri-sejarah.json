@@ -10,7 +10,6 @@
   "status": "waiting_claude",
   "finished_on": "2026-12-02",
   "log": [
-    "2026-11-29 21:48 [lulus] waiting for owner approval",
     "2026-11-29 21:53 [lulus] approved by owner",
     "2026-11-29 22:05 [publish] done {\"last_post_url\": \"https://www.facebook.com/reel/1154537553598625\"}",
     "2026-11-29 22:05 run finished",
@@ -209,6 +208,7 @@
     "2026-12-08 10:41 [gambar] deferred: PEMILIK: izin muat turun gambar Reel 14 dari chatgpt.com (tanya semula 2026-12-08)",
     "2026-12-09 10:57 [gambar] deferred: PEMILIK: izin muat turun gambar Reel 14 dari chatgpt.com (tanya semula 2026-12-09)",
     "2026-12-10 20:33 [gambar] deferred: PEMILIK: izin muat turun gambar Reel 14 dari chatgpt.com (tanya semula 2026-12-10)",
-    "2026-12-11 11:54 [gambar] deferred: PEMILIK: izin muat turun gambar Reel 14 dari chatgpt.com (tanya semula 2026-12-11)"
+    "2026-12-11 11:54 [gambar] deferred: PEMILIK: izin muat turun gambar Reel 14 dari chatgpt.com (tanya semula 2026-12-11)",
+    "2026-12-12 20:13 [gambar] deferred: PEMILIK: izin muat turun gambar Reel 14 dari chatgpt.com (tanya semula 2026-12-12)"
   ]
 }
