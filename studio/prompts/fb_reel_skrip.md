@@ -37,9 +37,14 @@
    <2–3 baris hook + ringkasan, BM santai>
    <1 soalan untuk komen>
    <3–5 hashtag, contoh #MisteriSejarah #SejarahMelayu #FaktaSejarah>
-   Komen: <1 ayat pendek yang kaitkan topik Reel ini dengan kopi, berbeza setiap Reel> Voucher ZUS beli 1 percuma 1: https://s.shopee.com.my/2VtkbnVBcj (Link affiliate: Page ini mungkin menerima komisen jika anda membeli.)
+   Komen: 📚 <1 ayat pendek yang kaitkan topik Reel ini dengan buku itu, berbeza setiap Reel> <link buku> (Link affiliate: Page ini mungkin menerima komisen jika anda membeli.)
    Sumber: <1–2 sumber rujukan ringkas untuk semakan pemilik, tidak dipublish>
    ```
+   Link buku (keputusan pemilik 2026-12-13, ganti voucher ZUS): di https://affiliate.shopee.com.my/offer/product_offer
+   (tab baru dalam Chrome pemilik) cari buku sejarah yang BERKAIT dengan topik; pilih yang ada jualan dan komisen lebih
+   tinggi; jangan buku tentang kerabat diraja Johor. Get Link → Advanced → Sub_id1 = `Reel{reel}` → Add to Link → salin link.
+   Jangan buka link itu sendiri (dikira klik). Jika Shopee log keluar atau tiada buku sesuai: tulis `Komen: TIADA` dan
+   beritahu pemilik; jangan guna link ZUS sebagai ganti.
 5. Pindahkan topik itu ke "Sudah dibuat" dalam `{niche_dir}/Topics.md` dengan nombor Reel {reel}.
 6. Semak sendiri: setiap [SCENE] ada narasi, tiada digit, kiraan perkataan dalam julat.
 

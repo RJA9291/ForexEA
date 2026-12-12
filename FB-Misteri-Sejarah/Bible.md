@@ -42,8 +42,9 @@ text, letters, numbers, logos, watermarks or gore. Reply only with the image.
 - URL Page: https://www.facebook.com/profile.php?id=61597286660259
 - Satu playlist sahaja: "Misteri Sejarah" (`playlist_id=2087740788572249`). Semua Reel baru masuk ke sini selepas
   tersiar (keputusan pemilik 2026-12-02); langkahnya dalam `studio/prompts/fb_reel_publish.md`.
-- Affiliate: link voucher ZUS https://s.shopee.com.my/2VtkbnVBcj sebagai satu komen pada setiap Reel (keputusan
-  pemilik 2026-12-02; semua Reel tersiar sudah ada). Pin tidak dapat dibuat (web dan pemilik dah cuba). Ayat berbeza setiap kali + label "Link affiliate". Penjual pihak ketiga: semak link masih hidup.
+- Affiliate (keputusan pemilik 2026-12-13): setiap Reel baru dapat satu komen link BUKU yang berkait topik, dengan Sub_id1
+  `Reel<nombor>` dan label "Link affiliate". Ganti voucher ZUS: 11 Reel lama masih ada komen ZUS, hasilnya 7 klik dan
+  0 pesanan (2–12 Dis). Pin tidak dapat dibuat (web dan pemilik dah cuba). Cara dapat link: `studio/prompts/fb_reel_skrip.md`.
 - Gambar profil (lambang kompas + jam pasir, 720x720) dan cover (kapal + candi, tajuk "MISTERI SEJARAH",
   1640x624) dipasang 2026-11-29. Fail dalam `branding/` (`*-asal.png` = asal dari ChatGPT).
 - Butang "Send a gift" (Facebook Stars) bukan tetapan per post: ia muncul pada semua Reel selepas Stars

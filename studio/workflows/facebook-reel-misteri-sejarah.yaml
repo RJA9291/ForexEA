@@ -72,7 +72,7 @@ steps:
   - id: lulus
     type: approval
     instructions: >-
-      Reel {reel} (Misteri Sejarah) siap: {video}. Semak video, kapsyen dan komen ZUS ({caption}).
+      Reel {reel} (Misteri Sejarah) siap: {video}. Semak video, kapsyen dan komen link buku ({caption}).
       Balas "lulus" untuk publish ke Page Facebook sebagai Reel, atau beritahu apa yang perlu dibaiki.
 
   - id: publish
