@@ -6,14 +6,10 @@
     "scheduled_post": "post_6d8de50cd5521ed5",
     "scheduled_at": "2026-12-02T21:00+08:00"
   },
-  "step": 5,
-  "status": "running",
+  "step": 7,
+  "status": "waiting_approval",
   "finished_on": "2026-12-02",
   "log": [
-    "2026-11-29 22:05 started on owner request",
-    "2026-11-29 22:05 [skrip] skipped (outputs already exist)",
-    "2026-11-29 22:05 [make_parts] skipped (outputs already exist)",
-    "2026-11-29 22:05 [suara] skipped (outputs already exist)",
     "2026-11-29 22:37 [gambar] done",
     "2026-11-29 22:37 [semak_gambar] running",
     "2026-11-29 22:37 [semak_gambar] ok",
@@ -209,6 +205,10 @@
     "2026-12-13 01:10 [gambar] done",
     "2026-12-13 01:10 [semak_gambar] running",
     "2026-12-13 01:10 [semak_gambar] ok",
-    "2026-12-13 01:10 [compile] running"
+    "2026-12-13 01:10 [compile] running",
+    "2026-12-13 01:13 [compile] ok",
+    "2026-12-13 01:13 [semak_video] running",
+    "2026-12-13 01:13 [semak_video] ok",
+    "2026-12-13 01:13 [lulus] waiting for owner approval"
   ]
 }
