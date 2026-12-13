@@ -7,7 +7,6 @@ sultan/TMJ, istana, isu semasa). Sejarah Johor sebelum dinasti sekarang (era Joh
 Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja sekarang.
 
 ## Senarai menunggu (Nusantara)
-- Perak Man: rangka manusia 11,000 tahun di Lenggong (skrip siap: _tangguh/PerakMan)
 - Gua Niah: jejak manusia purba di Sarawak
 - Langkasuka: kerajaan purba yang hilang di Semenanjung
 - Trowulan: ibu kota Majapahit yang tertimbus
@@ -39,3 +38,4 @@ Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja 
 - Reel 12: Batu Pahat: telaga yang memberi nama sebuah bandar (DIJADUAL 2026-12-13 21:00 MYT, Uplika post_6cd6e03d26bb82a4)
 - Reel 13: Kota Gelanggi Bahagian 2: ekspedisi 2005 dan di mana kota sebenar (tersiar 2026-12-02: https://www.facebook.com/reel/1157699987188759)
 - Reel 14: Puteri Gunung Ledang: legenda dan tujuh syarat mustahil (DIJADUAL 2026-12-14 21:00 MYT, Uplika post_0af5a5d33c83e810)
+- Reel 15: Perak Man: rangka manusia 11,000 tahun di Lenggong (belum dijadualkan; dirancang 2026-12-15 21:00 MYT)
