@@ -54,12 +54,12 @@ Image 10. Vertical 9:16 portrait image. A pile of small river snail shells and a
 
 ### Gambar 11
 ```
-Image 11. Vertical 9:16 portrait image. Close-up of ancient skeletal hand bones on soil, one hand noticeably smaller than the other. Keep the main subject in the centre third. No gore, no text, letters or numbers anywhere.
+Image 11. Vertical 9:16 portrait image. A scientist examining old bones under a lamp, seen from behind. Keep the main subject in the centre third. No gore, no text, letters or numbers anywhere.
 ```
 
 ### Gambar 12
 ```
-Image 12. Vertical 9:16 portrait image. A scientist examining old bones under a lamp, seen from behind. Keep the main subject in the centre third. No gore, no text, letters or numbers anywhere.
+Image 12. Vertical 9:16 portrait image. Close-up of ancient skeletal hand bones on soil, one hand noticeably smaller than the other. Keep the main subject in the centre third. No gore, no text, letters or numbers anywhere.
 ```
 
 ### Gambar 13

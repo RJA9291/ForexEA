@@ -18,7 +18,7 @@ Dia dikebumikan dalam posisi meringkuk, seperti bayi dalam kandungan.
 [SCENE: Prehistoric stone tools arranged on cave soil | A pile of small river snail shells and animal bones on cave soil]
 Bersamanya, ada alat batu, cengkerang dan tulang haiwan.
 
-[SCENE: Close-up of ancient skeletal hand bones on soil, one hand noticeably smaller than the other | A scientist examining old bones under a lamp, seen from behind]
+[SCENE: A scientist examining old bones under a lamp, seen from behind | Close-up of ancient skeletal hand bones on soil, one hand noticeably smaller than the other]
 [INFO: TANGAN KIRI | lebih kecil sejak lahir | 2]
 Tetapi ada sesuatu yang luar biasa. Tangan kirinya lebih kecil, akibat kecacatan sejak lahir.
 

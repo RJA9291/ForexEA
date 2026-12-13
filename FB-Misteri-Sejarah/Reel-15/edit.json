@@ -124,7 +124,7 @@
     {
       "image": "scene12.png",
       "part": 6,
-      "offset_frac": 0.5,
+      "offset_frac": 0.41,
       "hum": false,
       "focus": [],
       "motion": "pan_rl",
