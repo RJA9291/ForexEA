@@ -4,6 +4,10 @@ Workspace `{uplika_workspace}`, akaun Facebook Page `{uplika_facebook_account}`.
 Jika `list_accounts` tidak tunjuk Page itu "active" dengan health "ok":
 `defer` dengan sebab "PEMILIK: sambung semula Page Facebook di https://uplika.com/dashboard/connections", tanya pemilik, berhenti.
 
+0. SEMAK DAHULU supaya tidak tersiar dua kali: `list_posts` (workspaceId, limit 20) dan cari tajuk atau kapsyen Reel ini.
+   - Status `scheduled` / `publishing`: JANGAN upload atau publish. Berhenti senyap; jangan `done`.
+   - Status `published`: JANGAN publish semula. Ambil permalink dan terus ke langkah 4.
+   - Tiada: teruskan langkah 1.
 1. Upload `{video}`: `media_presign` (contentType video/mp4, bytes, width 1080, height 1920, durationMs,
    aiGenerated true) → `curl -T "{video}" -H "Content-Type: video/mp4" "<uploadUrl>"` → `media_complete`.
 2. `publish` dengan accountIds [`{uplika_facebook_account}`], mediaIds [id video], content = teks "Caption:"
