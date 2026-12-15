@@ -124,7 +124,7 @@
     {
       "image": "scene12.png",
       "part": 6,
-      "offset_frac": 0.5,
+      "offset_frac": 0.28,
       "hum": false,
       "focus": [],
       "motion": "pan_rl",
@@ -200,7 +200,7 @@
     {
       "image": "scene20.png",
       "part": 10,
-      "offset_frac": 0.5,
+      "offset_frac": 0.36,
       "hum": false,
       "focus": [],
       "motion": "pan_rl",
