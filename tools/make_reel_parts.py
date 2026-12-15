@@ -94,7 +94,7 @@ if not cfg_path.exists():
         "output": output, "part_gap": part_gap,
         "width": 1080, "height": 1920, "fit": "cover", "shot_seconds": 5.0,
         "caption_font_size": 72, "caption_margin_v": 560, "caption_words": 4,
-        "end_title": "IKUTI", "end_subtitle": "UNTUK MISTERI SETERUSNYA", "end_card_seconds": 2.0,
+        "end_title": "FOLLOW", "end_subtitle": "KISAH BARU SETIAP MALAM 9PM", "end_card_seconds": 2.0,
         "end_title_size": 150, "end_subtitle_size": 58,
         "hum_amplitude": 0.0, "burn_captions": True,
         "scenes": [{"image": f"scene{n:02d}.png", "part": part, "offset_frac": round(frac, 3), "hum": False,
