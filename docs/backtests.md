@@ -211,3 +211,50 @@ menjimatkan (0.80 − spread) dalam harga. Slippage dan komisen akaun raw tidak 
 - Spread InstaForex menyumbang sebahagian besar kerugian scalping: SL kecil (30–50 pip) membayar 16–27% daripada SL sebagai spread.
 - Tetapi spread rendah sahaja **tidak cukup**: walaupun pada $0.10, PF hanya 0.85–1.01 (hampir pulang modal, sebelum komisen).
 - Untuk scalping M5 yang menguntungkan, perlu kedua-duanya: broker kos rendah **dan** strategi yang ada edge.
+
+## 2026-12-13 — XauSma200 v1 (trend harian, beli sahaja)
+
+EA: `Experts/XauSma200.mq5`, runner `tester/run_sma200.ps1`. Pegang emas bila tutup D1 semalam di atas SMA200, kosong bila di bawah.
+Saiz: sasaran volatiliti 10% setahun, nilai posisi maksimum 1× ekuiti. Tanpa SL secara default; kill switch 20%.
+Tempoh 2022-01-03 → 2026-12-11, model 1-minute OHLC. Swap long broker: −327, mod "points" (= $3.27 seauns semalam, ~32% setahun
+pada harga $3,730). Tester guna swap semasa untuk seluruh tempoh, jadi beban pada tahun-tahun harga rendah dibesarkan.
+
+| Ujian | Keputusan bersih | Swap | Nota |
+|---|---|---|---|
+| $10,000 | −$465 | −$343 | Hanya 2 trade; 885 hari dilangkau kerana 0.01 lot (5 auns) melebihi saiz sasaran |
+| $100,000 | −$19,899 | −$23,021 | Kill switch aktif 2023-06-29 |
+| $100,000 + SL kecemasan 15% | −$19,899 | −$23,021 | SL tak pernah tercetus |
+| $100,000 tanpa kill switch (diagnostik) | −$51,066 | −$124,538 | 10 trade, max drawdown terapung 52.8% |
+
+### Kesimpulan
+- **Tidak lulus** dengan swap yang dilaporkan broker. Sebelum swap, ujian diagnostik ialah +$73,472: swap memakan semua untung.
+- Nilai −327 belum disahkan. Kalau ia sebenarnya dolar setiap lot (~6% setahun, kadar yang lebih lazim), anggaran kasar ialah
+  +$48,600 untuk ujian diagnostik (swap ÷ 5, saiz posisi tidak dikira semula). Sahkan dengan satu posisi demo 0.01 lot yang
+  dipegang semalaman: swap kira-kira −$16.35 bermaksud "points"; kira-kira −$3.27 bermaksud dolar setiap lot.
+- Tempoh ini ialah pasaran menaik emas yang kuat, jadi hasil sebelum swap pun tidak boleh dianggap biasa.
+
+## 2026-12-13 — London Breakout v1.10: penapis news, had rugi harian, dan tahun 2022–2023
+
+Tetapan sama seperti asas (every tick dari M1, risiko 1%, kill switch dimatikan). Skrip: `tester/run_london_news.ps1`. Kriteria ditetapkan sebelum ujian: penapis hanya dihidupkan jika membantu dalam **kedua-dua** tempoh.
+Utama = 2024-01-02 → 2026-11-20. Luar sampel = 2022–2023 (order pertama Julai 2022, jadi lebih kurang 18 bulan), belum pernah digunakan untuk strategi ini.
+News = NFP, CPI, FOMC; bertindak 30 minit sebelum. Versi asas menghasilkan semula $16,856.98.
+
+| Variasi ($10,000) | Utama: net | Utama: DD | 2022–2023: net | 2022–2023: DD |
+|---|---|---|---|---|
+| Asas | +$6,856.98 | 23.7% | **−$489.48** | 10.9% |
+| News: batal pending sahaja | +$7,283.28 | 21.6% | −$701.98 | 12.9% |
+| News: batal + tutup trade | +$6,076.68 | 21.4% | −$873.28 | 14.1% |
+| News: langkau hari news | +$6,748.43 | 19.5% | −$649.63 | 12.8% |
+| Had rugi harian 3% | +$6,856.98 (tak tercetus) | 23.7% | −$489.48 (tak tercetus) | 10.9% |
+
+| Variasi ($1,000, lot minimum dipaksa) | Utama: net | Utama: DD | 2022–2023: net | 2022–2023: DD |
+|---|---|---|---|---|
+| Asas | +$3,470.43 | 70.7% | −$481.57 | 67.7% |
+| Had rugi harian 3% | −$545.30 | 58.4% | −$630.07 | 67.4% |
+
+### Kesimpulan
+- Tiada penapis news lulus: semuanya mengurangkan DD dalam tempoh utama tetapi menambah rugi dan DD dalam 2022–2023. "Batal pending" hanya menyentuh 9 hari dalam kedua-dua tempoh, jadi bezanya mungkin kebetulan. `InpNewsMode` dan `InpMaxDailyLossPct` kekal mati secara default.
+- Had 3% tak pernah tercetus pada risiko 1% dan satu trade sehari. Pada $1,000 ia memotong trade sebelum SL dan memusnahkan hasil.
+- **Strategi asas rugi dalam tempoh luar sampel** (PF 1.01 pada 2022, 0.88 pada 2023). Status "lulus" sebelum ini bergantung kepada 2024–2026, terutama 2026.
+- Kalendar MT5 memberi semua tarikh pada offset server semasa, jadi waktu musim panas lampau tersasar sejam. `Include/XauNewsTable.mqh` menyimpan UTC; disemak dengan lonjakan harga M15.
+- Laluan live (kalendar MT5 terus) belum diuji; tester hanya menggunakan jadual.

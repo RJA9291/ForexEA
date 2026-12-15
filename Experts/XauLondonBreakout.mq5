@@ -7,16 +7,19 @@
 //+------------------------------------------------------------------+
 #property copyright "RJA9291"
 #property link      "https://github.com/RJA9291/ForexEA"
-#property version   "1.00"
+#property version   "1.10"
 
 #include <Trade/Trade.mqh>
 #include <XauRegime.mqh>
+#include <XauNewsTable.mqh>
 
 input group "Risk"
 input double InpRiskPercent     = 1.0;   // Risk per trade (% of equity)
 input bool   InpAllowMinLot     = true;  // Use broker minimum lot when risk-based size is smaller
 input double InpMaxRiskPercent  = 10.0;  // Hard cap on risk when forced to minimum lot (% of equity)
 input double InpKillSwitchDDPct = 20.0;  // Halt until reset when equity falls this far below its peak
+
+input double InpMaxDailyLossPct = 0.0;   // Close and stop for the day at this loss by this EA (% of balance, 0 = off)
 
 input group "Range (broker server time)"
 input int    InpRangeStartHour  = 3;
@@ -44,6 +47,17 @@ input EscapeMode InpEscapeMode  = ESC_NONE;
 input int    InpTimeStopHours   = 3;
 input double InpTimeStopMinR    = 0.5;
 
+enum NewsMode
+  {
+   NEWS_OFF    = 0,   // Ignore news
+   NEWS_CANCEL = 1,   // Cancel pending orders before the release, keep an open trade
+   NEWS_FLAT   = 2,   // Cancel pending orders and close an open trade before the release
+   NEWS_SKIP   = 3    // No orders at all on a release day
+  };
+input group "News filter (NFP, CPI, FOMC)"
+input NewsMode InpNewsMode      = NEWS_OFF;
+input int    InpNewsBeforeMin   = 30;    // Act this many minutes before the release
+
 input group "General"
 input ulong  InpMagic           = 920201;
 input bool   InpGoldOnly        = true;
@@ -60,6 +74,12 @@ string   dayNote = "";
 double   dayRangeHi = 0, dayRangeLo = 0;   // today's Asian range, for escape rule A/C
 bool     reversedToday = false;
 datetime lastEscapeBar = 0;
+datetime haltDay = 0;       // no new trades for the rest of this day (news or daily loss)
+datetime newsToday[];       // today's releases, server time
+datetime newsLoaded = 0;    // hour for which newsToday was loaded
+bool     newsKnown = false;
+double   dayClosedPnl = 0;
+datetime pnlDay = 0;
 
 //+------------------------------------------------------------------+
 int OnInit()
@@ -70,7 +90,8 @@ int OnInit()
       return INIT_PARAMETERS_INCORRECT;
      }
    if(InpRiskPercent <= 0 || InpMaxRiskPercent < InpRiskPercent || InpTPR <= 0 ||
-      InpRangeStartHour >= InpRangeEndHour || InpRangeEndHour >= InpCloseHour || InpMinRangePct >= InpMaxRangePct)
+      InpRangeStartHour >= InpRangeEndHour || InpRangeEndHour >= InpCloseHour || InpMinRangePct >= InpMaxRangePct ||
+      InpMaxDailyLossPct < 0 || InpNewsBeforeMin < 0)
       return INIT_PARAMETERS_INCORRECT;
 
    trade.SetExpertMagicNumber(InpMagic);
@@ -336,6 +357,142 @@ double LotsForRisk(const double riskDistance, const ENUM_ORDER_TYPE type, const 
   }
 
 //+------------------------------------------------------------------+
+//| The broker's server runs on GMT+2, GMT+3 during EU summer time   |
+//| (last Sunday of March to last Sunday of October, 01:00 UTC).     |
+//+------------------------------------------------------------------+
+datetime LastSunday(const int year, const int month)
+  {
+   datetime d = StringToTime(StringFormat("%04d.%02d.31 01:00", year, month));
+   MqlDateTime dt;
+   TimeToStruct(d, dt);
+   return d - dt.day_of_week * 86400;
+  }
+
+datetime UtcToServer(const datetime utc)
+  {
+   MqlDateTime dt;
+   TimeToStruct(utc, dt);
+   bool summer = utc >= LastSunday(dt.year, 3) && utc < LastSunday(dt.year, 10);
+   return utc + (summer ? 3 : 2) * 3600;
+  }
+
+//+------------------------------------------------------------------+
+//| Today's releases: built-in table in the tester, MT5 calendar     |
+//| live. newsKnown stays false when the calendar cannot be read.    |
+//+------------------------------------------------------------------+
+void LoadNews(const datetime day)
+  {
+   datetime hourNow = TimeCurrent() - TimeCurrent() % 3600;
+   if(hourNow == newsLoaded && newsKnown)
+      return;
+   newsLoaded = hourNow;
+   ArrayResize(newsToday, 0);
+
+   if(MQLInfoInteger(MQL_TESTER))
+     {
+      for(int i = 0; i < ArraySize(NEWS_UTC); i++)
+        {
+         datetime t = UtcToServer(NEWS_UTC[i]);
+         if(t < day || t >= day + 86400) continue;
+         int n = ArraySize(newsToday);
+         ArrayResize(newsToday, n + 1);
+         newsToday[n] = t;
+        }
+      newsKnown = true;
+      return;
+     }
+
+   const ulong ids[] = {840030016, 840030005, 840030007, 840050014};   // NFP, CPI m/m, CPI y/y, Fed rate decision
+   int seen = 0;
+   for(int k = 0; k < ArraySize(ids); k++)
+     {
+      MqlCalendarValue v[];
+      // NFP and CPI are monthly, so an empty 70-day span means the calendar is not available.
+      if(CalendarValueHistoryByEvent(ids[k], v, day - 35 * 86400, day + 35 * 86400) <= 0) continue;
+      seen++;
+      for(int i = 0; i < ArraySize(v); i++)
+        {
+         if(v[i].time < day || v[i].time >= day + 86400) continue;
+         int n = ArraySize(newsToday);
+         ArrayResize(newsToday, n + 1);
+         newsToday[n] = v[i].time;
+        }
+     }
+   newsKnown = seen == ArraySize(ids);
+  }
+
+void CheckNews(const datetime day)
+  {
+   if(InpNewsMode == NEWS_OFF)
+      return;
+   // After the halt, keep going only while a cancel or close still has to be retried.
+   if(haltDay == day && CountPendings() == 0 && (InpNewsMode != NEWS_FLAT || CountPositions() == 0))
+      return;
+   LoadNews(day);
+   for(int i = 0; i < ArraySize(newsToday); i++)
+     {
+      if(TimeCurrent() < newsToday[i] - InpNewsBeforeMin * 60) continue;
+      haltDay = day;
+      if(CountPendings() > 0) { DeletePendings(); Tally("News: pending orders cancelled"); }
+      if(InpNewsMode == NEWS_FLAT && CountPositions() > 0) { CloseAll(); Tally("News: open trade closed"); }
+      dayNote = "News " + TimeToString(newsToday[i], TIME_MINUTES) + " - done for today";
+      return;
+     }
+  }
+
+//+------------------------------------------------------------------+
+//| Daily loss: this EA's closed deals today plus its floating P/L.  |
+//+------------------------------------------------------------------+
+void RefreshClosedPnl(const datetime day)
+  {
+   pnlDay = day;
+   dayClosedPnl = 0;
+   if(!HistorySelect(day, TimeCurrent() + 60))
+      return;
+   for(int i = HistoryDealsTotal() - 1; i >= 0; i--)
+     {
+      ulong d = HistoryDealGetTicket(i);
+      if(d == 0 || (ulong)HistoryDealGetInteger(d, DEAL_MAGIC) != InpMagic || HistoryDealGetString(d, DEAL_SYMBOL) != _Symbol)
+         continue;
+      dayClosedPnl += HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_SWAP) +
+                      HistoryDealGetDouble(d, DEAL_COMMISSION);
+     }
+  }
+
+void OnTrade()
+  {
+   if(InpMaxDailyLossPct > 0)
+      RefreshClosedPnl(iTime(_Symbol, PERIOD_D1, 0));
+  }
+
+void CheckDailyLoss(const datetime day)
+  {
+   if(InpMaxDailyLossPct <= 0)
+      return;
+   if(pnlDay != day)
+      RefreshClosedPnl(day);
+   double floating = 0;
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong t = PositionGetTicket(i);
+      if(t != 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && (ulong)PositionGetInteger(POSITION_MAGIC) == InpMagic)
+         floating += PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
+     }
+   double startBalance = AccountInfoDouble(ACCOUNT_BALANCE) - dayClosedPnl;
+   if(dayClosedPnl + floating > -startBalance * InpMaxDailyLossPct / 100.0)
+      return;
+   if(CountPendings() > 0) DeletePendings();
+   if(CountPositions() > 0) CloseAll();   // retried every tick until the close succeeds
+   if(haltDay != day || dayNote != "Daily loss limit - done for today")
+     {
+      haltDay = day;
+      dayNote = "Daily loss limit - done for today";
+      Tally("Daily loss limit hit");
+      PrintFormat("XauLondonBreakout daily loss limit: %.2f today", dayClosedPnl + floating);
+     }
+  }
+
+//+------------------------------------------------------------------+
 //| Asian range from today's M5 bars between start and end hour.     |
 //+------------------------------------------------------------------+
 bool AsianRange(double &hi, double &lo)
@@ -362,6 +519,14 @@ void PlaceDayOrders()
   {
    datetime day = iTime(_Symbol, PERIOD_D1, 0);
    setupDay = day;
+
+   if(InpNewsMode != NEWS_OFF)
+     {
+      LoadNews(day);
+      if(!newsKnown)             { dayNote = "News calendar unavailable"; Tally(dayNote); return; }
+      if(InpNewsMode == NEWS_SKIP && ArraySize(newsToday) > 0)
+                                 { dayNote = "News day skipped"; Tally(dayNote); return; }
+     }
 
    double hi, lo;
    if(!AsianRange(hi, lo))       { dayNote = "No range data"; Tally(dayNote); return; }
@@ -464,7 +629,7 @@ void CheckEscape()
 
       if(!trade.PositionClose(t)) continue;
       Tally("Escape A: failed breakout exit");
-      if(InpEscapeMode != ESC_REVERSE || reversedToday) continue;
+      if(InpEscapeMode != ESC_REVERSE || reversedToday || haltDay == iTime(_Symbol, PERIOD_D1, 0)) continue;
       reversedToday = true;
       bool ok;
       if(dir > 0)
@@ -523,13 +688,16 @@ void OnTick()
       if(positions > 0) { CloseAll(); Tally("Closed at session end"); }
      }
 
+   CheckNews(day);
+   CheckDailyLoss(day);
    if(hour < InpCloseHour)
       CheckEscape();
    ManagePosition();
 
    if(day != setupDay && hour >= InpRangeEndHour && hour < InpCloseHour)
      {
-      if(KillSwitchActive()) { setupDay = day; dayNote = "KILL SWITCH - halted"; Tally(dayNote); }
+      if(haltDay == day) setupDay = day;
+      else if(KillSwitchActive()) { setupDay = day; dayNote = "KILL SWITCH - halted"; Tally(dayNote); }
       else if(hour == InpRangeEndHour) PlaceDayOrders();
       else setupDay = day;   // EA started after the placement hour: wait for tomorrow
      }
