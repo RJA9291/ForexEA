@@ -2,16 +2,14 @@
   "workflow": "facebook-reel-misteri-sejarah",
   "ctx": {
     "reel": 14,
-    "last_post_url": "https://www.facebook.com/reel/2099142327428102",
+    "last_post_url": "https://www.facebook.com/reel/29305449469081385",
     "scheduled_post": "post_6d8de50cd5521ed5",
     "scheduled_at": "2026-12-02T21:00+08:00"
   },
-  "step": 8,
-  "status": "waiting_claude",
-  "finished_on": "2026-12-02",
+  "step": 9,
+  "status": "done",
+  "finished_on": "2026-12-15",
   "log": [
-    "2026-11-29 22:37 [semak_gambar] ok",
-    "2026-11-29 22:37 [compile] running",
     "2026-11-29 22:40 [compile] ok",
     "2026-11-29 22:40 [semak_video] running",
     "2026-11-29 22:40 [semak_video] ok",
@@ -209,6 +207,8 @@
     "2026-12-13 01:13 [semak_video] ok",
     "2026-12-13 01:13 [lulus] waiting for owner approval",
     "2026-12-13 08:37 [lulus] approved by owner",
-    "2026-12-13 08:40 [publish] deferred: Reel 14 sudah dijadualkan 2026-12-14 21:00 MYT (Uplika post_0af5a5d33c83e810). JANGAN publish semula; selepas tersiar buat langkah 4-5 sahaja, kemudian done"
+    "2026-12-13 08:40 [publish] deferred: Reel 14 sudah dijadualkan 2026-12-14 21:00 MYT (Uplika post_0af5a5d33c83e810). JANGAN publish semula; selepas tersiar buat langkah 4-5 sahaja, kemudian done",
+    "2026-12-15 20:23 [publish] done {\"last_post_url\": \"https://www.facebook.com/reel/29305449469081385\"}",
+    "2026-12-15 20:23 run finished"
   ]
 }
