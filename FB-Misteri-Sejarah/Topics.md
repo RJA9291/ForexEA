@@ -10,7 +10,6 @@ Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja 
 - Gua Niah: jejak manusia purba di Sarawak
 - Langkasuka: kerajaan purba yang hilang di Semenanjung
 - Trowulan: ibu kota Majapahit yang tertimbus
-- Batu Megalit Pengkalan Kempas: misteri batu bertulis Negeri Sembilan
 - Borobudur: candi gergasi yang tertimbus abu gunung berapi
 
 ## Digugurkan
@@ -39,3 +38,4 @@ Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja 
 - Reel 13: Kota Gelanggi Bahagian 2: ekspedisi 2005 dan di mana kota sebenar (tersiar 2026-12-02: https://www.facebook.com/reel/1157699987188759)
 - Reel 14: Puteri Gunung Ledang: legenda dan tujuh syarat mustahil (TERSIAR 2026-12-14 21:01 MYT, https://www.facebook.com/reel/29305449469081385; komen buku + playlist 2026-12-15)
 - Reel 15: Perak Man: rangka manusia 11,000 tahun di Lenggong (TERSIAR 2026-12-15 21:00 MYT, https://www.facebook.com/reel/1150388534448621; komen buku + playlist 2026-12-15)
+- Reel 16: Batu Hidup Pengkalan Kempas: megalit dan nisan dua tulisan (DIJADUALKAN 2026-12-16 21:00 MYT, Uplika post_33064d28444b15b9)
