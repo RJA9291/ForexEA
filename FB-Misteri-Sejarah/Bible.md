@@ -5,7 +5,7 @@ jadi semua Reel dalam Bahasa Melayu (suara Edge TTS `ms-MY-OsmanNeural`), termas
 
 ## Format
 - Reel menegak 1080x1920, 50–75 saat (had Facebook Reel 3–90 s), 8–12 scene, kapsyen besar dibakar.
-- Hook dalam 3 saat pertama; satu misteri sahaja setiap Reel; tamat dengan rasa ingin tahu + "Ikuti untuk misteri seterusnya."
+- Hook dalam 3 saat pertama; satu misteri sahaja setiap Reel; tamat dengan rasa ingin tahu + ajakan follow "Follow Misteri Sejarah untuk kisah baru setiap malam jam sembilan." dan kad `[INFO: FOLLOW | kisah baru setiap malam 9pm | 2]` (mulai Reel 16, keputusan pemilik 2026-12-15).
 - Nada: pencerita dokumentari yang tenang tetapi mendebarkan. Ayat pendek, BM standard tetapi santai.
 
 ## Peraturan fakta

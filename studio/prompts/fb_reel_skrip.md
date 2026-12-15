@@ -11,7 +11,10 @@
      setiap ~3.5 saat. Setiap blok diikuti SATU perenggan narasi BM (1–2 ayat pendek).
    - Jumlah narasi 100–140 patah perkataan (≈45–70 saat dengan suara Osman +10%). Wajib bawah 85 saat.
    - Scene 1 = hook dalam 3 saat pertama (soalan atau fakta mengejutkan). Scene terakhir = penutup yang
-     menimbulkan rasa ingin tahu + ajakan ringkas ("Ikuti untuk misteri seterusnya.").
+     menimbulkan rasa ingin tahu, kemudian ajakan follow (keputusan pemilik 2026-12-15, mulai Reel 16) sebagai
+     ayat terakhir narasi: "Follow Misteri Sejarah untuk kisah baru setiap malam jam sembilan." Terus selepas
+     baris [SCENE] itu letak kad `[INFO: FOLLOW | kisah baru setiap malam 9pm | 2]` (kad ini tidak dikira
+     dalam had 2–4 kad fakta).
    - Tiada digit dalam narasi: tulis nombor dan tahun dalam perkataan BM ("tahun seribu empat ratus lima puluh tiga").
    - Fakta: hanya yang tercatat dalam sumber sejarah yang diterima umum. Legenda/teori mesti dilabel
      ("menurut legenda", "ada yang percaya"). Jangan reka nama, tarikh atau angka.
