@@ -23,10 +23,35 @@
 //| buy on the pullback to the broken level. Mirror for sell. SL     |
 //| beyond the lowest point since the zone touch, 20-80 pips (notes: |
 //| SL 30-50 pips, RR 1:2-1:3). No martingale, no full margin.       |
+//| VWAP set (Drysdale Trading Group reels, 2026-12-16), M5, session |
+//| VWAP from the server day open, weighted by tick volume (spot     |
+//| gold has no real volume):                                        |
+//|   Fade: a bar pokes above the previous hour's high and closes    |
+//|   back below it while above VWAP -> sell, target VWAP.           |
+//|   AVWAP: anchor VWAP at today's latest impulse bar (range >=     |
+//|   2.5 M5 ATR, body >= 70%); buy the first pullback that touches  |
+//|   it and closes back above it in the impulse direction, TP 2R.   |
+//|   Band: in a flat session (VWAP moved < 0.25 sigma in an hour) a |
+//|   bar wicks through the 2-sigma band and closes back inside      |
+//|   with a wick >= half its range -> trade back to VWAP.           |
+//|   VWAP-target trades need at least InpMinRR reward.              |
+//| Multi-timeframe (user's idea, 2026-12-16): trend on D1, H4 and   |
+//| H1 = last closed bar above EMA50 above EMA200 (mirror for down); |
+//| all InpMtfLevels timeframes must agree. M5 entry: a bar dips to  |
+//| the M5 EMA20 and closes back above it as a bullish bar. SL below |
+//| the lowest low of the last 6 M5 bars, TP InpTPR.                 |
+//| SMC order block (2026-12-16), M15: a close above the latest      |
+//| confirmed swing high (fractal 2) is a bullish break of structure.|
+//| Its order block is the last bearish candle at or before the      |
+//| lowest low of the 20 bars leading into the break; zone = that    |
+//| candle's high-low. Buy limit at the zone high, SL below the zone |
+//| low, TP InpTPR. Optional: the leg must leave a fair value gap,   |
+//| and/or H4 trend (close > EMA50 > EMA200) must agree. The order   |
+//| expires after 12 hours or at InpEndHour. Mirror for sells.       |
 //+------------------------------------------------------------------+
 #property copyright "RJA9291"
 #property link      "https://github.com/RJA9291/ForexEA"
-#property version   "1.00"
+#property version   "1.30"
 
 #include <Trade/Trade.mqh>
 #include <XauRegime.mqh>
@@ -37,7 +62,12 @@ enum LabStrategy
    LAB_BBMA_REENTRY = 1,   // BBMA Reentry (H1, with trend)
    LAB_BBMA_EXTREME = 2,   // BBMA Extreme (H1, counter-trend)
    LAB_SR_BOUNCE    = 3,   // Support/Resistance bounce (M15)
-   LAB_TOKMAT       = 4    // Tokmat Shadow Entry (D1/H4 shadow zones, M5 break-2 + pullback)
+   LAB_TOKMAT       = 4,   // Tokmat Shadow Entry (D1/H4 shadow zones, M5 break-2 + pullback)
+   LAB_VWAP_FADE    = 5,   // Failed breakout back to VWAP (M5)
+   LAB_AVWAP_PULL   = 6,   // Anchored VWAP pullback (M5)
+   LAB_VWAP_BAND    = 7,   // VWAP 2-sigma band rejection in a flat session (M5)
+   LAB_MTF_PULLBACK = 8,   // D1/H4/H1 trend agreement, M5 EMA20 pullback entry
+   LAB_SMC_OB       = 9    // SMC order block after a break of structure (M15, limit entry)
   };
 
 input LabStrategy InpStrategy   = LAB_BBMA_REENTRY;
@@ -56,11 +86,17 @@ input double InpTkMinSLPips     = 20;    // Tokmat: SL distance floor (1 pip = 0
 input double InpTkMaxSLPips     = 80;    // Tokmat: skip the setup if the SL would be wider
 input int    InpTkTouchHours    = 12;    // Tokmat: how long a zone touch stays valid
 input ENUM_TIMEFRAMES InpTkTF  = PERIOD_M5; // Tokmat: entry timeframe (notes allow M1 or M5)
+input double InpMinRR           = 1.0;   // VWAP target trades: skip if reward < this many R
+input bool   InpObNeedFvg       = false; // SMC: the impulse leg must leave a fair value gap
+input bool   InpObNeedH4Trend   = false; // SMC: H4 trend must agree with the break
+input int    InpMtfLevels       = 3;     // MTF: 3 = D1+H4+H1 must agree, 1 = H1 only (control)
 input ulong  InpMagic           = 920300;
 
 CTrade     trade;
 CXauRegime regime;
-int hBB, hMa5H, hMa5L, hMa10H, hMa10L, hEma50, hAtrH1;
+int hBB, hMa5H, hMa5L, hMa10H, hMa10L, hEma50, hAtrH1, hAtrM5, hEmaM5;
+int hTf50[3], hTf200[3];
+const ENUM_TIMEFRAMES MTF_TFS[3] = {PERIOD_H1, PERIOD_H4, PERIOD_D1};
 datetime lastBar = 0;
 string   tallyNames[];
 int      tallyCounts[];
@@ -69,6 +105,8 @@ int      tallyCounts[];
 ENUM_TIMEFRAMES SignalTF()
   {
    if(InpStrategy == LAB_TOKMAT) return InpTkTF;
+   if(InpStrategy == LAB_SMC_OB) return PERIOD_M15;
+   if(InpStrategy >= LAB_VWAP_FADE) return PERIOD_M5;   // VWAP set and MTF
    return InpStrategy == LAB_SR_BOUNCE ? PERIOD_M15 : PERIOD_H1;
   }
 string StrategyName()
@@ -76,6 +114,11 @@ string StrategyName()
    if(InpStrategy == LAB_BBMA_REENTRY) return "BBMA_REENTRY";
    if(InpStrategy == LAB_BBMA_EXTREME) return "BBMA_EXTREME";
    if(InpStrategy == LAB_TOKMAT) return "TOKMAT_SHADOW";
+   if(InpStrategy == LAB_VWAP_FADE) return "VWAP_FADE";
+   if(InpStrategy == LAB_AVWAP_PULL) return "AVWAP_PULL";
+   if(InpStrategy == LAB_VWAP_BAND) return "VWAP_BAND";
+   if(InpStrategy == LAB_SMC_OB) return StringFormat("SMC_OB%s%s", InpObNeedFvg ? "_FVG" : "", InpObNeedH4Trend ? "_H4" : "");
+   if(InpStrategy == LAB_MTF_PULLBACK) return InpMtfLevels >= 3 ? "MTF_PULLBACK" : "MTF_H1ONLY";
    return "SR_BOUNCE";
   }
 
@@ -88,8 +131,17 @@ int OnInit()
    hMa10L = iMA(_Symbol, PERIOD_H1, 10, 0, MODE_LWMA, PRICE_LOW);
    hEma50 = iMA(_Symbol, PERIOD_H1, 50, 0, MODE_EMA, PRICE_CLOSE);
    hAtrH1 = iATR(_Symbol, PERIOD_H1, 14);
+   hAtrM5 = iATR(_Symbol, PERIOD_M5, 14);
+   hEmaM5 = iMA(_Symbol, PERIOD_M5, 20, 0, MODE_EMA, PRICE_CLOSE);
+   for(int k = 0; k < 3; k++)
+     {
+      hTf50[k] = iMA(_Symbol, MTF_TFS[k], 50, 0, MODE_EMA, PRICE_CLOSE);
+      hTf200[k] = iMA(_Symbol, MTF_TFS[k], 200, 0, MODE_EMA, PRICE_CLOSE);
+      if(hTf50[k] == INVALID_HANDLE || hTf200[k] == INVALID_HANDLE) return INIT_FAILED;
+     }
+   if(InpMtfLevels < 1 || InpMtfLevels > 3 || hEmaM5 == INVALID_HANDLE) return INIT_FAILED;
    if(hBB == INVALID_HANDLE || hMa5H == INVALID_HANDLE || hMa5L == INVALID_HANDLE || hMa10H == INVALID_HANDLE ||
-      hMa10L == INVALID_HANDLE || hEma50 == INVALID_HANDLE || hAtrH1 == INVALID_HANDLE || !regime.Init(_Symbol))
+      hMa10L == INVALID_HANDLE || hEma50 == INVALID_HANDLE || hAtrH1 == INVALID_HANDLE || hAtrM5 == INVALID_HANDLE || !regime.Init(_Symbol))
       return INIT_FAILED;
    trade.SetExpertMagicNumber(InpMagic);
    trade.SetTypeFillingBySymbol(_Symbol);
@@ -160,7 +212,9 @@ double LotsForRisk(const double riskDistance)
 
 // Market entry with the SL placed beyond `structure`; R is the entry-to-SL distance.
 // minRisk/maxRisk override the ATR-based bounds when positive (price units).
-void Enter(const int dir, const double structure, const string setup, const double minRisk = 0, const double maxRisk = 0)
+// tpPrice > 0 replaces the R-multiple target and must be at least InpMinRR away.
+void Enter(const int dir, const double structure, const string setup, const double minRisk = 0, const double maxRisk = 0,
+           const double tpPrice = 0)
   {
    double atr = Buf(hAtrH1, 0, 1);
    if(atr == EMPTY_VALUE || atr <= 0) return;
@@ -173,7 +227,8 @@ void Enter(const int dir, const double structure, const string setup, const doub
    double lots = LotsForRisk(risk);
    if(lots <= 0) { Tally(setup + ": lot below minimum"); return; }
    int digits = (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS);
-   double tp = NormalizeDouble(entry + dir * risk * InpTPR, digits);
+   if(tpPrice > 0 && (tpPrice - entry) * dir < InpMinRR * risk) { Tally(setup + ": reward too small"); return; }
+   double tp = NormalizeDouble(tpPrice > 0 ? tpPrice : entry + dir * risk * InpTPR, digits);
    sl = NormalizeDouble(sl, digits);
    string comment = StringFormat("LAB %s %s", setup, regime.Classify());
    bool ok = dir > 0 ? trade.Buy(lots, _Symbol, 0, sl, tp, comment) : trade.Sell(lots, _Symbol, 0, sl, tp, comment);
@@ -356,6 +411,213 @@ void TokmatStep(const bool mayEnter)
   }
 
 //+------------------------------------------------------------------+
+//| VWAP strategies on closed M5 bars                                |
+//+------------------------------------------------------------------+
+double vwSum = 0, vwVol = 0, vwSq = 0;
+datetime vwDay = 0;
+double vwHist[];          // session VWAP after each closed bar, newest last
+double vwSigma = 0;
+int    avDir = 0;         // anchored VWAP: 0 none, 1 up impulse, -1 down impulse
+double avSum = 0, avVol = 0, avExtreme = 0;
+int    avBars = 0;
+
+void UpdateVwap()
+  {
+   datetime t1 = iTime(_Symbol, PERIOD_M5, 1);
+   datetime day = t1 - t1 % 86400;
+   if(day != vwDay) { vwDay = day; vwSum = vwVol = vwSq = 0; ArrayResize(vwHist, 0); avDir = 0; }
+   double tp = (iHigh(_Symbol, PERIOD_M5, 1) + iLow(_Symbol, PERIOD_M5, 1) + iClose(_Symbol, PERIOD_M5, 1)) / 3.0;
+   double v = (double)MathMax(1, iVolume(_Symbol, PERIOD_M5, 1));
+   vwSum += tp * v; vwVol += v; vwSq += tp * tp * v;
+   double vw = vwSum / vwVol;
+   vwSigma = MathSqrt(MathMax(0, vwSq / vwVol - vw * vw));
+   int n = ArraySize(vwHist);
+   ArrayResize(vwHist, n + 1);
+   vwHist[n] = vw;
+   if(avDir != 0) { avSum += tp * v; avVol += v; avBars++; }
+  }
+
+double Vwap(const int back) { int n = ArraySize(vwHist); return back < n ? vwHist[n - 1 - back] : EMPTY_VALUE; }
+
+void VwapFade()
+  {
+   if(ArraySize(vwHist) < 14) return;
+   double vw = Vwap(0);
+   double h = iHigh(_Symbol, PERIOD_M5, 1), l = iLow(_Symbol, PERIOD_M5, 1), c = iClose(_Symbol, PERIOD_M5, 1);
+   double hiPrev = iHigh(_Symbol, PERIOD_M5, iHighest(_Symbol, PERIOD_M5, MODE_HIGH, 12, 2));
+   double loPrev = iLow(_Symbol, PERIOD_M5, iLowest(_Symbol, PERIOD_M5, MODE_LOW, 12, 2));
+   if(h > hiPrev && c < hiPrev && c > vw)
+      Enter(-1, h, "VWAP fade", 0, 0, vw);
+   else if(l < loPrev && c > loPrev && c < vw)
+      Enter(1, l, "VWAP fade", 0, 0, vw);
+  }
+
+void AvwapStep(const bool mayEnter)
+  {
+   double o = iOpen(_Symbol, PERIOD_M5, 1), h = iHigh(_Symbol, PERIOD_M5, 1), l = iLow(_Symbol, PERIOD_M5, 1), c = iClose(_Symbol, PERIOD_M5, 1);
+   double atr = Buf(hAtrM5, 0, 2);
+   if(atr == EMPTY_VALUE || atr <= 0) return;
+   // A new impulse bar re-anchors; UpdateVwap has already added it to the session sums only.
+   if(h - l >= 2.5 * atr && MathAbs(c - o) >= 0.7 * (h - l))
+     {
+      double tp = (h + l + c) / 3.0, v = (double)MathMax(1, iVolume(_Symbol, PERIOD_M5, 1));
+      avDir = c > o ? 1 : -1; avSum = tp * v; avVol = v; avBars = 0; avExtreme = avDir > 0 ? l : h;
+      Tally("AVWAP: anchored");
+      return;
+     }
+   if(avDir == 0) return;
+   if(avBars > 48) { avDir = 0; return; }
+   double av = avSum / avVol;
+   if(avBars < 3) return;
+   bool touched = avDir > 0 ? l <= av : h >= av;
+   bool holds = avDir > 0 ? (c > av && c > o) : (c < av && c < o);
+   if(touched && holds)
+     {
+      if(mayEnter) Enter(avDir, avDir > 0 ? MathMin(l, av) : MathMax(h, av), "AVWAP pullback");
+      else Tally("AVWAP: setup outside session/limits");
+      avDir = 0;
+     }
+   else if((c - av) * avDir < 0)
+      avDir = 0;   // closed through the anchored VWAP: the move failed
+  }
+
+void VwapBand()
+  {
+   if(ArraySize(vwHist) < 14 || vwSigma <= 0) return;
+   double vw = Vwap(0);
+   if(MathAbs(vw - Vwap(12)) >= 0.25 * vwSigma) return;
+   double up = vw + 2 * vwSigma, dn = vw - 2 * vwSigma;
+   double o = iOpen(_Symbol, PERIOD_M5, 1), h = iHigh(_Symbol, PERIOD_M5, 1), l = iLow(_Symbol, PERIOD_M5, 1), c = iClose(_Symbol, PERIOD_M5, 1);
+   double range = h - l;
+   if(range <= 0) return;
+   if(h >= up && c < up && h - MathMax(o, c) >= 0.5 * range)
+      Enter(-1, h, "VWAP band", 0, 0, vw);
+   else if(l <= dn && c > dn && MathMin(o, c) - l >= 0.5 * range)
+      Enter(1, l, "VWAP band", 0, 0, vw);
+  }
+
+//+------------------------------------------------------------------+
+//| Multi-timeframe trend + M5 pullback                              |
+//+------------------------------------------------------------------+
+int TfTrend(const int k)
+  {
+   double e50 = Buf(hTf50[k], 0, 1), e200 = Buf(hTf200[k], 0, 1), c = iClose(_Symbol, MTF_TFS[k], 1);
+   if(e50 == EMPTY_VALUE || e200 == EMPTY_VALUE) return 0;
+   if(c > e50 && e50 > e200) return 1;
+   if(c < e50 && e50 < e200) return -1;
+   return 0;
+  }
+
+void MtfPullback()
+  {
+   int dir = TfTrend(0);
+   for(int k = 1; k < InpMtfLevels && dir != 0; k++)
+      if(TfTrend(k) != dir) dir = 0;
+   if(dir == 0) return;
+   double ema = Buf(hEmaM5, 0, 1);
+   if(ema == EMPTY_VALUE) return;
+   double o = iOpen(_Symbol, PERIOD_M5, 1), h = iHigh(_Symbol, PERIOD_M5, 1), l = iLow(_Symbol, PERIOD_M5, 1), c = iClose(_Symbol, PERIOD_M5, 1);
+   if(dir > 0 && l <= ema && c > ema && c > o)
+      Enter(1, iLow(_Symbol, PERIOD_M5, iLowest(_Symbol, PERIOD_M5, MODE_LOW, 6, 1)), "MTF pullback");
+   else if(dir < 0 && h >= ema && c < ema && c < o)
+      Enter(-1, iHigh(_Symbol, PERIOD_M5, iHighest(_Symbol, PERIOD_M5, MODE_HIGH, 6, 1)), "MTF pullback");
+  }
+
+//+------------------------------------------------------------------+
+//| SMC order block                                                  |
+//+------------------------------------------------------------------+
+datetime obLastBreak[2] = {0, 0};   // swing that was last broken, per direction, so one break = one setup
+
+bool HasPending()
+  {
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+     {
+      ulong t = OrderGetTicket(i);
+      if(t != 0 && OrderGetString(ORDER_SYMBOL) == _Symbol && (ulong)OrderGetInteger(ORDER_MAGIC) == InpMagic) return true;
+     }
+   return false;
+  }
+
+void ExpirePendings(const bool force)
+  {
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+     {
+      ulong t = OrderGetTicket(i);
+      if(t == 0 || OrderGetString(ORDER_SYMBOL) != _Symbol || (ulong)OrderGetInteger(ORDER_MAGIC) != InpMagic) continue;
+      if(force || TimeCurrent() - (datetime)OrderGetInteger(ORDER_TIME_SETUP) >= 12 * 3600)
+        { trade.OrderDelete(t); Tally("SMC OB: limit expired unfilled"); }
+     }
+  }
+
+void SmcOrderBlock(const bool mayEnter)
+  {
+   ENUM_TIMEFRAMES tf = PERIOD_M15;
+   double c1 = iClose(_Symbol, tf, 1);
+   for(int k = 0; k < 2; k++)
+     {
+      int dir = k == 0 ? 1 : -1;
+      // Latest confirmed swing (fractal 2 needs two later bars, so it starts at bar 3).
+      int sw = -1;
+      for(int i = 3; i < 100 && sw < 0; i++)
+         if(dir > 0 ? IsFractalHigh(tf, i, 2) : IsFractalLow(tf, i, 2)) sw = i;
+      if(sw < 0) continue;
+      double level = dir > 0 ? iHigh(_Symbol, tf, sw) : iLow(_Symbol, tf, sw);
+      double c2 = iClose(_Symbol, tf, 2);
+      datetime swT = iTime(_Symbol, tf, sw);
+      // Break = first close beyond the swing.
+      if(!((c1 - level) * dir > 0 && (c2 - level) * dir <= 0) || obLastBreak[k] == swT) continue;
+      obLastBreak[k] = swT;
+      Tally("SMC OB: break of structure");
+
+      int ext = dir > 0 ? iLowest(_Symbol, tf, MODE_LOW, 20, 1) : iHighest(_Symbol, tf, MODE_HIGH, 20, 1);
+      int ob = -1;
+      for(int i = ext; i < ext + 6 && ob < 0; i++)
+        {
+         double o = iOpen(_Symbol, tf, i), c = iClose(_Symbol, tf, i);
+         if(dir > 0 ? c < o : c > o) ob = i;
+        }
+      if(ob < 0) { Tally("SMC OB: no opposite candle"); continue; }
+      double zHi = iHigh(_Symbol, tf, ob), zLo = iLow(_Symbol, tf, ob);
+
+      if(InpObNeedFvg)
+        {
+         bool fvg = false;
+         for(int i = ob - 1; i >= 2 && !fvg; i--)   // three-bar gap inside the leg: bar i+1 and bar i-1 do not overlap
+            fvg = dir > 0 ? iLow(_Symbol, tf, i - 1) > iHigh(_Symbol, tf, i + 1) : iHigh(_Symbol, tf, i - 1) < iLow(_Symbol, tf, i + 1);
+         if(!fvg) { Tally("SMC OB: no fair value gap"); continue; }
+        }
+      if(InpObNeedH4Trend)
+        {
+         double e50 = Buf(hTf50[1], 0, 1), e200 = Buf(hTf200[1], 0, 1), h4c = iClose(_Symbol, PERIOD_H4, 1);
+         bool agree = dir > 0 ? (h4c > e50 && e50 > e200) : (h4c < e50 && e50 < e200);
+         if(!agree) { Tally("SMC OB: H4 trend disagrees"); continue; }
+        }
+      if(!mayEnter || HasPending()) { Tally("SMC OB: setup outside session/limits"); continue; }
+
+      double atr = Buf(hAtrH1, 0, 1);
+      if(atr == EMPTY_VALUE || atr <= 0) continue;
+      int digits = (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS);
+      double entry = dir > 0 ? zHi : zLo;
+      double sl = (dir > 0 ? zLo : zHi) - dir * InpSLBufferATR * atr * 0.25;
+      double risk = (entry - sl) * dir;
+      if(risk < InpMinSLATR * atr) { risk = InpMinSLATR * atr; sl = entry - dir * risk; }
+      if(risk > InpMaxSLATR * atr) { Tally("SMC OB: SL too wide"); continue; }
+      double price = dir > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_ASK) : SymbolInfoDouble(_Symbol, SYMBOL_BID);
+      double minGap = SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) * SymbolInfoDouble(_Symbol, SYMBOL_POINT);
+      if((price - entry) * dir <= minGap) { Tally("SMC OB: price already in the zone"); continue; }
+      double lots = LotsForRisk(risk);
+      if(lots <= 0) { Tally("SMC OB: lot below minimum"); continue; }
+      entry = NormalizeDouble(entry, digits);
+      sl = NormalizeDouble(sl, digits);
+      double tp = NormalizeDouble(entry + dir * risk * InpTPR, digits);
+      string comment = StringFormat("LAB SMC OB %s", regime.Classify());
+      bool ok = dir > 0 ? trade.BuyLimit(lots, entry, _Symbol, sl, tp, ORDER_TIME_GTC, 0, comment)
+                        : trade.SellLimit(lots, entry, _Symbol, sl, tp, ORDER_TIME_GTC, 0, comment);
+      Tally(ok ? "SMC OB: limit placed" : "SMC OB: order failed");
+     }
+  }
+
+//+------------------------------------------------------------------+
 void ManageBreakeven()
   {
    if(InpBreakevenR <= 0) return;
@@ -378,6 +640,13 @@ void ManageBreakeven()
 void OnTick()
   {
    ManageBreakeven();
+   if(InpStrategy == LAB_SMC_OB)
+     {
+      MqlDateTime now;
+      TimeToStruct(TimeCurrent(), now);
+      if(HasPosition() || now.hour >= InpEndHour) ExpirePendings(true);   // a fill or the session end cancels the rest
+      else ExpirePendings(false);
+     }
    datetime bar = iTime(_Symbol, SignalTF(), 0);
    if(bar == 0 || bar == lastBar) return;
    lastBar = bar;
@@ -387,10 +656,16 @@ void OnTick()
    bool mayEnter = dt.hour >= InpStartHour && dt.hour < InpEndHour && !HasPosition() &&
                    TradesToday() < InpMaxTradesPerDay && SymbolInfoInteger(_Symbol, SYMBOL_SPREAD) <= InpMaxSpreadPoints;
    if(InpStrategy == LAB_TOKMAT) { TokmatStep(mayEnter); return; }   // zone/structure tracking runs on every bar
+   if(InpStrategy >= LAB_VWAP_FADE && InpStrategy <= LAB_VWAP_BAND) UpdateVwap();
+   if(InpStrategy == LAB_AVWAP_PULL) { AvwapStep(mayEnter); return; }
+   if(InpStrategy == LAB_SMC_OB) { SmcOrderBlock(mayEnter); return; }   // breaks are tracked on every bar
    if(!mayEnter) return;
 
    if(InpStrategy == LAB_BBMA_REENTRY) BbmaReentry();
    else if(InpStrategy == LAB_BBMA_EXTREME) BbmaExtreme();
+   else if(InpStrategy == LAB_VWAP_FADE) VwapFade();
+   else if(InpStrategy == LAB_VWAP_BAND) VwapBand();
+   else if(InpStrategy == LAB_MTF_PULLBACK) MtfPullback();
    else SrBounce();
   }
 //+------------------------------------------------------------------+

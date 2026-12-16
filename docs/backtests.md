@@ -258,3 +258,54 @@ News = NFP, CPI, FOMC; bertindak 30 minit sebelum. Versi asas menghasilkan semul
 - **Strategi asas rugi dalam tempoh luar sampel** (PF 1.01 pada 2022, 0.88 pada 2023). Status "lulus" sebelum ini bergantung kepada 2024–2026, terutama 2026.
 - Kalendar MT5 memberi semua tarikh pada offset server semasa, jadi waktu musim panas lampau tersasar sejam. `Include/XauNewsTable.mqh` menyimpan UTC; disemak dengan lonjakan harga M15.
 - Laluan live (kalendar MT5 terus) belum diuji; tester hanya menggunakan jadual.
+
+## 2026-12-16 — Strategy Lab: tiga teknik VWAP (reel Drysdale Trading Group)
+
+Sumber: tiga reel Facebook yang dikongsi pengguna (reel keempat tidak dapat dibuka). EA `Experts/XauStrategyLab.mq5` v1.10 (strategi 5–7), runner `tester/run_vwap_lab.ps1`. M5, every tick, $10,000, risiko 1%, maks 2 trade sehari, 08:00–21:00 server.
+VWAP sesi bermula 00:00 server dan ditimbang dengan tick volume, kerana emas spot tiada volume sebenar. Reel itu menggunakan niaga hadapan indeks AS.
+Kriteria ditetapkan sebelum ujian: untung dan PF > 1 dalam **kedua-dua** tempoh, sekurang-kurangnya 30 trade setiap tempoh.
+
+| Strategi | Peraturan | 2024-01 → 2026-11 | 2022–2023 |
+|---|---|---|---|
+| Fade breakout gagal | Bar M5 cucuk high/low sejam lepas tetapi tutup balik; TP = VWAP (≥ 1R) | **−$8,535**, PF 0.61/0.60, DD 86.6% | **−$8,830**, PF 0.52/0.60, DD 88.9% |
+| Anchored VWAP pullback | Anchor pada bar impuls (≥ 2.5 ATR M5, badan ≥ 70%); masuk bila pullback sentuh AVWAP dan tutup semula; TP 2R, BE 1R | **−$744**, PF 0.85/1.30/0.71, DD 17.3% | **−$2,887**, PF 0.64/0.67, DD 31.6% |
+| Rejection band VWAP | Sesi mendatar (VWAP gerak < 0.25σ sejam), sumbu ≥ 50% tembus band 2σ dan tutup ke dalam; TP = VWAP (≥ 1R) | **−$7,928**, PF 0.52/0.42, DD 79.7% | **−$6,421**, PF 0.45/0.54, DD 64.7% |
+
+PF disenaraikan mengikut tahun. Trade 2026 sangat sedikit bagi fade dan band kerana ekuiti dah jatuh di bawah saiz lot minimum.
+
+### Kesimpulan
+- Ketiga-tiga strategi **tidak lulus**. Fade dan band kalah teruk (win rate 16–24% walaupun sasaran ≥ 1R): trade kecil M5 dengan spread $0.80 dan SL di hujung sumbu tidak memberi kelebihan pada emas.
+- AVWAP paling hampir (untung hanya 2025) tetapi rugi dalam empat daripada lima tahun.
+- Sebahagian order fade/band ditolak broker kerana TP terlalu dekat (dalam stops level 80 point). Itu trade dengan ganjaran paling kecil, jadi kesimpulannya tidak berubah.
+- Peraturan "anchor", "seimbang" dan "rejection" dalam video bersifat budi bicara; versi mekanikal di atas ialah tafsiran saya. Reel itu juga mempromosikan sistem percuma melalui komen ("Comment VWAP"), jadi carta di dalamnya ialah contoh terpilih.
+
+## 2026-12-16 — Strategy Lab: trend multi-timeframe (D1/H4/H1) + entry M5
+
+Idea pengguna. `XauStrategyLab.mq5` v1.20 strategi 8, runner `tester/run_vwap_lab.ps1`. Tetapan dan kriteria lulus sama seperti ujian VWAP di atas.
+Trend setiap timeframe = bar tertutup terakhir di atas EMA50 di atas EMA200 (sebaliknya untuk turun). Entry M5: bar turun menyentuh EMA20 M5 dan tutup semula di atasnya sebagai bar naik. SL di bawah low terendah 6 bar M5, BE 1R.
+
+| Variasi | 2024-01 → 2026-11 | 2022–2023 |
+|---|---|---|
+| D1 + H4 + H1 sepakat, TP 2R | **−$6,155**, PF 0.58/0.76/0.58, DD 63.6% | **−$5,796**, PF 0.51/0.44, DD 59.2% |
+| D1 + H4 + H1 sepakat, TP 3R | **−$4,686**, PF 0.71/0.87/0.71, DD 52.1% | **−$5,981**, PF 0.56/0.39, DD 61.2% |
+| Kawalan: H1 sahaja, TP 2R | **−$7,905**, PF 0.53/0.63/0.77, DD 79.1% | **−$8,054**, PF 0.60/0.53, DD 80.8% |
+
+### Kesimpulan
+- **Tidak lulus.** Penapis tiga timeframe memang mengurangkan kerugian berbanding H1 sahaja (lebih sedikit trade, PF lebih tinggi), tetapi PF masih jauh di bawah 1 dalam setiap tahun.
+- Masalahnya pada entry M5: pullback ke EMA20 dengan SL di bawah 6 bar terlalu kerap disapu sebelum trend bersambung (win rate 30–45%).
+
+## 2026-12-16 — Strategy Lab: SMC order block
+
+Permintaan pengguna. `XauStrategyLab.mq5` v1.30 strategi 9, runner `tester/run_vwap_lab.ps1`. M15, tetapan dan kriteria lulus sama seperti ujian VWAP.
+Break of structure = penutupan pertama melepasi swing high/low terkini (fractal 2). Order block = candle bertentangan terakhir pada/sebelum titik terendah (atau tertinggi) 20 bar sebelum break; zon = high–low candle itu. Buy/sell limit di hujung dekat zon, SL di luar hujung jauh, TP 2R, BE 1R, order luput selepas 12 jam atau 21:00.
+
+| Variasi | 2024-01 → 2026-11 | 2022–2023 |
+|---|---|---|
+| Order block sahaja | **−$6,268**, PF 0.54/0.78/0.75, DD 64.3% | **−$8,372**, PF 0.33/0.36, DD 84.3% |
+| + mesti ada fair value gap | **−$6,099**, PF 0.50/0.82/0.63, DD 61.9% | **−$8,159**, PF 0.29/0.34, DD 82.2% |
+| + FVG + trend H4 sepakat | **−$4,345**, PF 0.40/0.71/0.67, DD 43.6% | **−$4,921**, PF 0.29/0.50, DD 49.6% |
+
+### Kesimpulan
+- **Tidak lulus.** Win rate 22–44% dengan TP 2R; zon order block sering ditembusi terus.
+- Penapis FVG hampir tiada kesan; penapis H4 hanya mengurangkan bilangan trade, jadi rugi lebih kecil dalam dolar tetapi PF tidak naik.
+- Kelemahan ujian: pembatalan order ditolak semasa pasaran tutup, jadi sebilangan kecil limit (kira-kira 2–3%) terisi di luar 08:00–21:00. Tidak cukup untuk mengubah kesimpulan.

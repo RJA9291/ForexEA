@@ -7,7 +7,7 @@
 //+------------------------------------------------------------------+
 #property copyright "RJA9291"
 #property link      "https://github.com/RJA9291/ForexEA"
-#property version   "1.10"
+#property version   "1.11"
 
 #include <Trade/Trade.mqh>
 #include <XauRegime.mqh>
@@ -62,6 +62,7 @@ input group "General"
 input ulong  InpMagic           = 920201;
 input bool   InpGoldOnly        = true;
 input bool   InpShowStatus      = true;
+input bool   InpAllowRealAccount = false; // Lost money on 2022-2023; demo only unless deliberately overridden
 
 CTrade   trade;
 CXauRegime regime;
@@ -94,6 +95,11 @@ int OnInit()
       InpMaxDailyLossPct < 0 || InpNewsBeforeMin < 0)
       return INIT_PARAMETERS_INCORRECT;
 
+   if(AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_REAL && !InpAllowRealAccount)
+     {
+      Print("XauLondonBreakout: real account refused (InpAllowRealAccount=false)");
+      return INIT_FAILED;
+     }
    trade.SetExpertMagicNumber(InpMagic);
    trade.SetTypeFillingBySymbol(_Symbol);
    trade.SetDeviationInPoints(30);
