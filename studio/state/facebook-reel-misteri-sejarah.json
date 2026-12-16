@@ -1,20 +1,15 @@
 {
   "workflow": "facebook-reel-misteri-sejarah",
   "ctx": {
-    "reel": 14,
+    "reel": 15,
     "last_post_url": "https://www.facebook.com/reel/29305449469081385",
     "scheduled_post": "post_6d8de50cd5521ed5",
     "scheduled_at": "2026-12-02T21:00+08:00"
   },
-  "step": 9,
-  "status": "done",
+  "step": 3,
+  "status": "waiting_claude",
   "finished_on": "2026-12-15",
   "log": [
-    "2026-11-29 22:40 [compile] ok",
-    "2026-11-29 22:40 [semak_video] running",
-    "2026-11-29 22:40 [semak_video] ok",
-    "2026-11-29 22:40 [lulus] waiting for owner approval",
-    "2026-11-29 22:42 [lulus] approved by owner",
     "2026-11-29 22:49 [publish] done {\"last_post_url\": \"https://www.facebook.com/reel/2201040610803369\"}",
     "2026-11-29 22:49 run finished",
     "2026-11-29 22:49 new run started: {\"reel\": 4, \"last_post_url\": \"https://www.facebook.com/reel/2201040610803369\"}",
@@ -209,6 +204,11 @@
     "2026-12-13 08:37 [lulus] approved by owner",
     "2026-12-13 08:40 [publish] deferred: Reel 14 sudah dijadualkan 2026-12-14 21:00 MYT (Uplika post_0af5a5d33c83e810). JANGAN publish semula; selepas tersiar buat langkah 4-5 sahaja, kemudian done",
     "2026-12-15 20:23 [publish] done {\"last_post_url\": \"https://www.facebook.com/reel/29305449469081385\"}",
-    "2026-12-15 20:23 run finished"
+    "2026-12-15 20:23 run finished",
+    "2026-12-16 20:48 new run started: {\"reel\": 15, \"last_post_url\": \"https://www.facebook.com/reel/29305449469081385\", \"scheduled_post\": \"post_6d8de50cd5521ed5\", \"scheduled_at\": \"2026-12-02T21:00+08:00\"}",
+    "2026-12-16 20:48 [skrip] skipped (outputs already exist)",
+    "2026-12-16 20:48 [make_parts] skipped (outputs already exist)",
+    "2026-12-16 20:48 [suara] skipped (outputs already exist)",
+    "2026-12-16 20:48 [gambar] deferred: PEMILIK: izin muat turun 20 gambar Reel 15 dari chatgpt.com (tanya 2026-12-16)"
   ]
 }
