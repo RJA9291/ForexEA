@@ -9,7 +9,7 @@ Kira-kira seratus lima puluh tentera cedera dibunuh di Johor. Mayat mereka tidak
 Tempatnya Parit Sulong, daerah Batu Pahat, di tepi jambatan Sungai Simpang Kiri.
 
 [SCENE: Silhouettes of 1940s soldiers marching along a jungle road at sunset, seen from behind, no flags | Old military bicycles parked beside a rubber plantation road, 1940s, sepia style]
-[INFO: 1942 | Januari, tentera Jepun mara ke selatan]
+[INFO: 1942 | Jepun mara ke selatan]
 Januari seribu sembilan ratus empat puluh dua. Jepun mara ke selatan Tanah Melayu.
 
 [SCENE: Exhausted 1940s Allied soldiers in khaki uniforms retreating along a muddy rubber estate road, seen from behind | Smoke rising above a jungle treeline after a battle, distant, no people]
