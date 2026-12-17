@@ -10,7 +10,6 @@
   "status": "waiting_claude",
   "finished_on": "2026-12-15",
   "log": [
-    "2026-11-29 22:49 [publish] done {\"last_post_url\": \"https://www.facebook.com/reel/2201040610803369\"}",
     "2026-11-29 22:49 run finished",
     "2026-11-29 22:49 new run started: {\"reel\": 4, \"last_post_url\": \"https://www.facebook.com/reel/2201040610803369\"}",
     "2026-11-29 22:49 started on owner request",
@@ -209,6 +208,7 @@
     "2026-12-16 20:48 [skrip] skipped (outputs already exist)",
     "2026-12-16 20:48 [make_parts] skipped (outputs already exist)",
     "2026-12-16 20:48 [suara] skipped (outputs already exist)",
-    "2026-12-16 20:48 [gambar] deferred: PEMILIK: izin muat turun 20 gambar Reel 15 dari chatgpt.com (tanya 2026-12-16)"
+    "2026-12-16 20:48 [gambar] deferred: PEMILIK: izin muat turun 20 gambar Reel 15 dari chatgpt.com (tanya 2026-12-16)",
+    "2026-12-17 10:06 [gambar] deferred: PEMILIK: izin muat turun 20 gambar Reel 15 dari chatgpt.com (tanya semula 2026-12-17)"
   ]
 }
