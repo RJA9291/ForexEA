@@ -1,0 +1,14 @@
+{
+  "voice": "ms-MY-YasminNeural",
+  "rate": "+8%",
+  "scenes": [
+    {"image": "img/red.jpg", "head": "BEG ANAK BERAT SANGAT?", "say": "Mak ayah, beg sekolah anak berat sangat ke?"},
+    {"image": "img/ergo.jpg", "head": "SAKIT BAHU & BONGKOK", "say": "Beg yang berat boleh buat anak sakit bahu, dan badan jadi bongkok."},
+    {"image": "img/main.jpg", "head": "TEEMI PRIME ULITE", "say": "Cuba tengok yang ni. TEEMI Prime U Lite."},
+    {"image": "img/info.jpg", "head": "ORTOPEDIK + ULTRA RINGAN", "say": "Belakang ortopedik, sangat ringan, dan tahan air."},
+    {"image": "img/angle.jpg", "head": "39CM | UMUR 6-9 TAHUN", "say": "Saiz tiga puluh sembilan sentimeter, sesuai untuk umur enam hingga sembilan tahun."},
+    {"image": "img/pink.jpg", "head": "5 WARNA | RATING 5.0", "say": "Ada lima warna, dan rating lima bintang."},
+    {"image": "img/trolley.jpg", "head": "ADA PILIHAN TROLI", "say": "Nak lagi senang? Ada pilihan dengan troli."},
+    {"image": "img/blue.jpg", "head": "LINK DI KOMEN", "say": "Link saya letak kat komen. Order sekarang, sebelum sekolah buka empat Januari!"}
+  ]
+}
