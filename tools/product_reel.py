@@ -59,7 +59,7 @@ def overlay(head, say):
     d.text((W / 2, y0 + bh / 2), head, font=fh, fill=WHITE, anchor="mm")
     fs = ImageFont.truetype(FONT_SUB, 50)
     lines = textwrap.wrap(say, 30)
-    y = 1560
+    y = 1650
     for line in lines:
         d.text((W / 2, y), line, font=fs, fill=YELLOW, anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
         y += 66

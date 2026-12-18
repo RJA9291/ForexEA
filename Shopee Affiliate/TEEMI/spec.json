@@ -1,6 +1,6 @@
 {
   "voice": "ms-MY-YasminNeural",
-  "rate": "+8%",
+  "rate": "+20%",
   "scenes": [
     {"image": "img/red.jpg", "head": "BEG ANAK BERAT SANGAT?", "say": "Mak ayah, beg sekolah anak berat sangat ke?"},
     {"image": "img/ergo.jpg", "head": "SAKIT BAHU & BONGKOK", "say": "Beg yang berat boleh buat anak sakit bahu, dan badan jadi bongkok."},
