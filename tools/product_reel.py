@@ -1,4 +1,6 @@
-"""Vertical 1080x1920 product reel from square product photos, Edge TTS narration and headlines.
+"""Vertical 1080x1920 product reel from product photos, Edge TTS narration and headlines.
+
+Square photos sit full-width on a blurred backdrop; tall (portrait) images fill the frame.
 
   python tools/product_reel.py <spec.json> <out.mp4>
 
@@ -47,6 +49,14 @@ def backdrop(img):
     return Image.blend(bg, Image.new("RGB", (W, H), (0, 0, 0)), 0.45)
 
 
+def full_bleed(img, zoom):
+    """Portrait image cropped to fill the 9:16 frame, zoomed around its centre."""
+    scale = max(W / img.width, H / img.height) * zoom
+    cw, ch = W / scale, H / scale
+    x0, y0 = (img.width - cw) / 2, (img.height - ch) / 2
+    return img.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
+
+
 def overlay(head, say):
     """Static RGBA layer: headline box (top) and narration caption (bottom)."""
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -75,12 +85,16 @@ def render(img_path, head, say, seconds, out):
         ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
          "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(out)],
         stdin=subprocess.PIPE)
+    tall = img.height / img.width > 1.5
     for i in range(n):
         p = i / max(n - 1, 1)
-        size = round(W * (1.0 + 0.06 * p))
-        prod = img.resize((size, size), Image.LANCZOS)
-        frame = bg.copy()
-        frame.paste(prod, ((W - size) // 2, 480 + (W - size) // 2))
+        if tall:
+            frame = full_bleed(img, 1.0 + 0.08 * p)
+        else:
+            size = round(W * (1.0 + 0.06 * p))
+            prod = img.resize((size, size), Image.LANCZOS)
+            frame = bg.copy()
+            frame.paste(prod, ((W - size) // 2, 480 + (W - size) // 2))
         frame = frame.convert("RGBA")
         pop = ease(i / FPS / 0.3)
         if pop < 1:
