@@ -7,7 +7,6 @@ sultan/TMJ, istana, isu semasa). Sejarah Johor sebelum dinasti sekarang (era Joh
 Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja sekarang.
 
 ## Senarai menunggu (Nusantara)
-- Gua Niah: jejak manusia purba di Sarawak
 - Langkasuka: kerajaan purba yang hilang di Semenanjung
 - Trowulan: ibu kota Majapahit yang tertimbus
 - Borobudur: candi gergasi yang tertimbus abu gunung berapi
@@ -40,3 +39,4 @@ Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja 
 - Reel 15: Perak Man: rangka manusia 11,000 tahun di Lenggong (TERSIAR 2026-12-15 21:00 MYT, https://www.facebook.com/reel/1150388534448621; komen buku + playlist 2026-12-15)
 - Reel 16: Batu Hidup Pengkalan Kempas: megalit dan nisan dua tulisan (TERSIAR 2026-12-16 21:00 MYT, https://www.facebook.com/reel/1188370957451463; komen buku + playlist 2026-12-16)
 - Reel 17: Parit Sulong 1942: tentera cedera dibunuh, mayat tak pernah ditemui (TERSIAR 2026-12-17 21:00 MYT, https://www.facebook.com/reel/2115770145725240; komen buku 2026-12-18 + playlist 2026-12-18)
+- Reel 18: Gua Niah: tengkorak 40,000 tahun di Sarawak (DIJADUALKAN 2026-12-19 21:00 MYT, Uplika post_9eb16354a03d35e9)
