@@ -39,4 +39,4 @@ Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja 
 - Reel 14: Puteri Gunung Ledang: legenda dan tujuh syarat mustahil (TERSIAR 2026-12-14 21:01 MYT, https://www.facebook.com/reel/29305449469081385; komen buku + playlist 2026-12-15)
 - Reel 15: Perak Man: rangka manusia 11,000 tahun di Lenggong (TERSIAR 2026-12-15 21:00 MYT, https://www.facebook.com/reel/1150388534448621; komen buku + playlist 2026-12-15)
 - Reel 16: Batu Hidup Pengkalan Kempas: megalit dan nisan dua tulisan (TERSIAR 2026-12-16 21:00 MYT, https://www.facebook.com/reel/1188370957451463; komen buku + playlist 2026-12-16)
-- Reel 17: Parit Sulong 1942: tentera cedera dibunuh, mayat tak pernah ditemui (DIJADUALKAN 2026-12-17 21:00 MYT, Uplika post_903d32f9cbe783dc)
+- Reel 17: Parit Sulong 1942: tentera cedera dibunuh, mayat tak pernah ditemui (TERSIAR 2026-12-17 21:00 MYT, https://www.facebook.com/reel/2115770145725240; komen buku 2026-12-18 + playlist 2026-12-18)
