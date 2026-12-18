@@ -1,0 +1,14 @@
+{
+  "voice": "ms-MY-YasminNeural",
+  "rate": "+20%",
+  "scenes": [
+    {"image": "img/girl.jpg", "head": "ANAK PEREMPUAN MESTI SUKA", "say": "Mak ayah, cari beg sekolah untuk anak perempuan? Yang ni memang budak-budak suka."},
+    {"image": "img/unicorn.jpg", "head": "READY STOCK", "say": "Ready stock, sempat sampai sebelum sekolah buka."},
+    {"image": "img/unicorn2.jpg", "head": "10K+ TERJUAL | RATING 5.0", "say": "Dah lebih sepuluh ribu terjual, rating lima bintang."},
+    {"image": "img/cat.jpg", "head": "BANYAK DESIGN COMEL", "say": "Pilihan design pun banyak, semua comel."},
+    {"image": "img/rainbow.jpg", "head": "PELANGI, UNICORN, KUCING", "say": "Ada pelangi, unicorn, kucing, bintang."},
+    {"image": "img/purple.jpg", "head": "DARI RM93.90", "say": "Harga asal dua ratus ringgit lebih, sekarang dari sembilan puluh tiga ringgit je."},
+    {"image": "img/star.jpg", "head": "SEKOLAH BUKA 4 JAN", "say": "Sekolah buka empat Januari, jangan tunggu last minute."},
+    {"image": "img/black.jpg", "head": "LINK DI KOMEN", "say": "Link saya letak kat komen. Pilih design anak sekarang!"}
+  ]
+}
