@@ -31,7 +31,7 @@
     {
       "image": "scene02.png",
       "part": 1,
-      "offset_frac": 0.5,
+      "offset_frac": 0.28,
       "hum": false,
       "focus": [],
       "motion": "pan_lr",
