@@ -9,7 +9,7 @@ Link: letak di **komen pertama** (FB) / bio (TikTok/IG) dan dalam caption.
 |---|---|---|---|---|---|
 | 1 | TEEMI PRIME ULite Beg Sekolah Ortopedik 6–9 thn | RM102.90 | 9% | RM9.26 | https://s.shopee.com.my/4LLoVfYRGT |
 | 2 | (READY STOCK) Beg Sekolah Kanak-Kanak Perempuan | RM93.90 | 6% | RM5.63 | https://s.shopee.com.my/30qQvFuVqm |
-| 3 | Set 3pcs Beg Sekolah + Lunch Bag + Pencil Case | RM46.98 | 9% | RM4.23 | https://s.shopee.com.my/1gL3Koylt0 |
+| 3 | BBD Set 3 in 1 Beg Galas + Beg Sisi + Pouch (corak generik) | RM36.70 | 4.5% | RM1.65 | https://s.shopee.com.my/5frCbqzwew |
 | 4 | ABARO 992323 Kasut Sekolah Anti-Bakteria | RM39.98 | 8% | RM3.20 | https://s.shopee.com.my/60U2UnV5Gu |
 | 5 | Botol Air Sedutan Tritan 600ml Anti Bocor (COD) | RM10.50 | 12% | RM1.26 | https://s.shopee.com.my/5AuvVHLGvg |
 
@@ -59,24 +59,16 @@ Harga dan kadar komisen diambil dari dashboard Shopee Affiliate pada 18-12-2026;
 
 ---
 
-## 3. Set 3pcs — "Satu kali beli, settle 3 barang"
+## 3. Set 3 in 1 BBD — "RM36 dapat 3 beg"
 
-**Hook (0–2s)** — Teks: `RM46 dapat 3 barang?! 🤯` · Visual: susun 3 item satu per satu (beg → lunch bag → pencil case).
-**VO:** "Empat puluh enam ringgit dapat tiga barang?"
+Ditukar 19-12-2026: set 3pcs asal (Lucky Space) semua design watak berlesen (Sanrio, Spider-Man, Roblox), berisiko barang tiruan. Ganti dengan BBD SK093 (corak generik, 10k+ terjual, rating 4.9, 4 warna). Video: `Set3pcs/Set3pcs-reel.mp4`.
 
-**Produk (2–14s)** — Teks: `1️⃣ Beg sekolah` `2️⃣ Lunch bag` `3️⃣ Pencil case` `Kalis air 💧`
-**VO:** "Satu set: beg sekolah, beg bekal, dengan pencil case. Kalis air, kartun comel, muat banyak."
-
-**Banding (14–18s)** — Teks: `Beli asing-asing = lagi mahal`
-**VO:** "Beli asing-asing confirm lagi mahal."
-
-**CTA (18–21s)** — Teks: `Link di komen 👇`
-**VO:** "Link kat komen, tengok warna lain."
+**VO:** "Tiga puluh enam ringgit, dapat tiga beg sekaligus? Satu set: beg galas besar, beg sisi, dengan pouch kecil. Kalis air, ruang besar, sesuai untuk pelajar sekolah menengah. Ada empat warna: merah, hijau, kelabu, dan biru. Dah lebih sepuluh ribu terjual, rating empat perpuluhan sembilan. Beli asing-asing, confirm lagi mahal. Link saya letak kat komen."
 
 **Caption:**
-> Set 3 dalam 1 untuk anak perempuan 🎒🍱✏️ jimat masa, jimat duit!
-> 👉 https://s.shopee.com.my/1gL3Koylt0
-> #begsekolah #setsekolah #bukasekolah2027 #jimat #shopeemy #shopeeaffiliate
+> Set 3 in 1 untuk budak sekolah menengah 🎒 beg galas + beg sisi + pouch, RM36 je!
+> 👉 https://s.shopee.com.my/5frCbqzwew (link affiliate)
+> #begsekolah #bukasekolah2027 #sekolahmenengah #jimat #shopeemy #shopeeaffiliate
 
 ---
 
