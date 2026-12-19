@@ -88,6 +88,23 @@ Skrip ini menjana `data\papan.html`. Halaman itu memaparkan gambar mockup, ratin
 pautan Google Maps, pautan "Semak di Google", draf mesej dan butang yang membuka draf
 WhatsApp. Jana semula selepas mengemas kini CSV.
 
+## Demo app dan penjejak pelanggan
+
+```powershell
+python bina_demo.py data\2026-12-19_bangi-kedai-makan-20.csv --nombor 11
+python pengurus.py data\2026-12-19_bangi-kedai-makan-20.csv
+```
+
+- `bina_demo.py` menjana `data\demo\NN-demo-app.html`. Demo ini ada empat paparan:
+  Pelanggan, Pelayan, Dapur dan Pemilik. Datanya rekaan, disimpan dalam browser
+  (localStorage) dan boleh diset semula. Buka dalam dua tab untuk melihat pesanan
+  bergerak antara peranan.
+- `pengurus.py` menjana `data\pengurus.html` (Agent Pengurus). Halaman ini menjejak
+  peringkat jualan, tarikh susulan, permintaan dan tugasan, senarai semak bahan,
+  log perbualan dan sandaran JSON.
+
+Proses, harga dan senarai penambahbaikan diterangkan dalam [PELAN-PERNIAGAAN.md](PELAN-PERNIAGAAN.md).
+
 ## Peraturan (jangan langgar)
 
 - **Guna API sahaja.** Jangan scrape laman Google Maps.
