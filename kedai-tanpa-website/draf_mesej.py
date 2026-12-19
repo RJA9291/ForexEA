@@ -40,8 +40,11 @@ def teks_mesej(r, nama_anda, syarikat):
         f"Saya {nama_anda} dari {syarikat}. Kami bantu kedai makan sekitar Bangi ada website sendiri. "
         f"Saya jumpa kedai Tuan/Puan di Google Maps: {r['rating']}★ dengan "
         f"{int(r['bil_ulasan']):,} ulasan. Tahniah, itu sangat bagus! "
-        "Tapi saya perasan kedai ini belum ada website, jadi pelanggan baharu "
-        "yang cari di Google cuma nampak maklumat asas.",
+        + ("Saya perasan kedai ini ada Facebook, tapi belum ada website sendiri. Pelanggan "
+         "yang tak guna FB susah nak tengok menu dan maklumat kedai."
+         if r.get("status_website") == "sosial_sahaja" else
+         "Tapi saya perasan kedai ini belum ada website, jadi pelanggan baharu "
+         "yang cari di Google cuma nampak maklumat asas."),
         "",
         "Saya ada buat satu contoh reka bentuk ringkas (gambar dilampirkan). Ia cuma contoh "
         "dan tidak disiarkan di mana-mana. Kalau berminat, saya boleh siapkan versi sebenar "
