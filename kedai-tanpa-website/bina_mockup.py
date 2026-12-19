@@ -300,6 +300,8 @@ def main(argv=None):
         laluan.write_text(bina_html(r, tuple(hero)), encoding="utf-8")
         hasil.append(laluan)
         print(laluan)
+    from log_agent import catat
+    catat("Pembina", f"Bina {len(hasil)} mockup website", ", ".join(p.stem for p in hasil[:5]) + (" ..." if len(hasil) > 5 else ""), a.keluar)
     return hasil
 
 

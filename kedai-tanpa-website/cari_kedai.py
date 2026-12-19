@@ -177,6 +177,9 @@ def main(argv=None):
     tulis_csv(baris, keluar)
 
     print(f"{len(tempat)} tempat ditemui, {len(baris)} layak -> {keluar}")
+    if not a.dari_fail:
+        from log_agent import catat
+        catat("Pencari", f"Cari \"{a.query}\"", f"{len(tempat)} tempat ditemui, {len(baris)} layak (rating ≥{a.min_rating}, ≥{a.min_ulasan} ulasan)", keluar)
     return baris
 
 

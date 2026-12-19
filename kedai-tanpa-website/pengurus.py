@@ -153,6 +153,8 @@ def main(argv=None):
     keluar = Path(__file__).parent / "data" / "pengurus.html"
     keluar.write_text(html, encoding="utf-8")
     print(keluar)
+    from log_agent import catat
+    catat("Pengurus", "Kemas kini penjejak pelanggan", f"{len(benih)} kedai dalam saluran jualan", keluar)
 
 
 if __name__ == "__main__":

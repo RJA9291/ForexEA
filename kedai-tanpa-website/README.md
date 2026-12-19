@@ -103,6 +103,23 @@ python pengurus.py data\2026-12-19_bangi-kedai-makan-20.csv
   peringkat jualan, tarikh susulan, permintaan dan tugasan, senarai semak bahan,
   log perbualan dan sandaran JSON.
 
+## Pusat Kawalan (dashboard bos)
+
+```powershell
+python pusat_kawalan.py
+```
+
+Arahan ini menjana `data\pusat-kawalan.html`, yang mengandungi:
+
+- kad bagi setiap agent, dengan status, statistik dan kerja terakhir;
+- suapan aktiviti;
+- senarai "Menunggu keputusan bos";
+- corong saluran jualan, yang dibaca dari penjejak pelanggan dalam browser yang sama.
+
+Setiap skrip agent mencatat kerjanya dalam `data\log_agent.jsonl` melalui `log_agent.py`,
+kemudian menjana semula dashboard ini secara automatik. Halaman ini dimuat semula setiap
+30 saat.
+
 Proses, harga dan senarai penambahbaikan diterangkan dalam [PELAN-PERNIAGAAN.md](PELAN-PERNIAGAAN.md).
 
 ## Peraturan (jangan langgar)

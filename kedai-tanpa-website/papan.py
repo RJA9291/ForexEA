@@ -76,6 +76,8 @@ a {{ color: #1f6f43; }}
 <p>Tiada mesej dihantar dari halaman ini. Butang WhatsApp hanya membuka draf; anda yang tekan hantar. Kemas kini status dalam CSV.</p></header>
 <main>{''.join(kad)}</main></body></html>""", encoding="utf-8")
     print(keluar)
+    from log_agent import catat
+    catat("Jualan", "Kemas kini papan jualan", f"{len(baris)} kedai", keluar)
 
 
 if __name__ == "__main__":

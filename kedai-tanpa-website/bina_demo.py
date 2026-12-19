@@ -29,6 +29,8 @@ def main(argv=None):
     keluar.parent.mkdir(parents=True, exist_ok=True)
     keluar.write_text(html, encoding="utf-8")
     print(keluar)
+    from log_agent import catat
+    catat("Pembina", f"Bina demo app: {r['nama']}", f"{a.meja} meja, 4 paparan (pelanggan/pelayan/dapur/pemilik)", keluar)
 
 
 if __name__ == "__main__":

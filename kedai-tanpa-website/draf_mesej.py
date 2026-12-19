@@ -117,6 +117,8 @@ def main(argv=None):
     a.keluar.parent.mkdir(parents=True, exist_ok=True)
     a.keluar.write_text("\n".join(bahagian), encoding="utf-8")
     print(a.keluar)
+    from log_agent import catat
+    catat("Jualan", f"Sedia {len(a.nombor)} draf WhatsApp", "Menunggu bos semak & tekan hantar", a.keluar)
 
 
 if __name__ == "__main__":
