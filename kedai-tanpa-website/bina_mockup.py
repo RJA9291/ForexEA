@@ -17,6 +17,7 @@ Contoh:
 import argparse
 import csv
 import html
+import json
 import re
 from pathlib import Path
 from urllib.parse import quote
@@ -71,6 +72,15 @@ PROFIL_DEFAULT = ("Restoran", "Hidangan sedap, harga berpatutan, layanan mesra."
                   "#1e3a5f", "#f59e0b")
 
 
+# Gambar utama khusus setiap kedai (place_id -> [url, kredit]) supaya tiada dua kedai sama.
+HERO_KHAS = json.loads((Path(__file__).parent / "gambar_hero.json").read_text(encoding="utf-8")) \
+    if (Path(__file__).parent / "gambar_hero.json").exists() else {}
+
+LOGO = """<svg class="logo-lk" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f766e"/>
+<path d="M6 12l2.5-5h15L26 12" fill="#fbbf24"/><path d="M6 12h20v1.5a3.3 3.3 0 0 1-6.6 0 3.3 3.3 0 0 1-6.8 0 3.3 3.3 0 0 1-6.6 0z" fill="#f97316"/>
+<rect x="8" y="16" width="16" height="10" rx="1.5" fill="#fff"/><rect x="11" y="19" width="4" height="7" fill="#0f766e"/><rect x="17.5" y="19" width="4" height="3.5" rx=".6" fill="#99f6e4"/></svg>"""
+
+
 def profil_untuk(nama):
     n = nama.lower()
     for kunci, *lain in PROFIL:
@@ -84,14 +94,14 @@ def slug(teks):
     return s[:50] or "kedai"
 
 
-def bina_html(r):
+def bina_html(r, hero=None):
     jenis, slogan, menu, warna, aksen = profil_untuk(r["nama"])
     e = html.escape
     nama = e(r["nama"])
     bahagian = [b.strip() for b in r["alamat"].split(",")]
     kawasan = e(bahagian[-2] if len(bahagian) >= 2 else r["alamat"])
     ulasan = f"{int(r['bil_ulasan']):,}"
-    hero_url = GAMBAR[menu[0][1]][0]
+    hero_url, hero_kredit = hero or GAMBAR[menu[0][1]]
     peta = "https://www.google.com/maps?output=embed&q=" + quote(f"{r['nama']}, {r['alamat']}")
 
     kad_menu = "\n".join(f"""
@@ -101,7 +111,7 @@ def bina_html(r):
           <div class="baris"><b>RM —</b><span class="tambah">Pesan</span></div></div>
       </div>""" for i, (m, g) in enumerate(menu))
 
-    kredit = sorted({GAMBAR[g][1] for _, g in menu} - {""})
+    kredit = sorted(({GAMBAR[g][1] for _, g in menu} | {hero_kredit}) - {""})
     kredit_html = ("Gambar hiasan: Wikimedia Commons" + (" (" + "; ".join(e(k) for k in kredit) + ")" if kredit else "")
                    + ". Versi sebenar akan guna gambar kedai anda.")
 
@@ -117,7 +127,13 @@ def bina_html(r):
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   body {{ font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2937; background: var(--krim); line-height: 1.55; padding-bottom: 72px; }}
   a {{ color: inherit; }}
-  .contoh {{ background: #b91c1c; color: #fff; text-align: center; padding: 6px 12px; font-size: 12.5px; font-weight: 600; }}
+  .contoh {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #0b1f1d; color: #d1fae5; padding: 5px 12px; font-size: 11.5px; }}
+  .contoh .jenama {{ display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #fff; letter-spacing: .2px; white-space: nowrap; }}
+  .contoh .amaran {{ opacity: .8; text-align: right; }}
+  .logo-lk {{ width: 18px; height: 18px; flex: none; }}
+  .dibina {{ display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; background: #fff; border: 1px solid #e5e7eb; border-radius: 999px; padding: 7px 14px 7px 8px; color: #374151; font-size: 13px; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.05); }}
+  .dibina b {{ color: #0f766e; }}
+  .dibina .logo-lk {{ width: 22px; height: 22px; }}
   nav {{ position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); box-shadow: 0 1px 8px rgba(0,0,0,.06); }}
   nav .logo {{ font-weight: 800; color: var(--utama); font-size: 17px; max-width: 60%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }}
   nav .btn-kecil {{ background: var(--utama); color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; }}
@@ -177,7 +193,7 @@ def bina_html(r):
 </style>
 </head>
 <body>
-<div class="contoh">CONTOH REKA BENTUK oleh Laman Kedai: bukan laman rasmi {nama}</div>
+<div class="contoh"><span class="jenama">{LOGO} Laman Kedai</span><span class="amaran">Contoh reka bentuk · bukan laman rasmi</span></div>
 <nav><div class="logo">{nama}</div><a class="btn-kecil" href="#menu">Lihat Menu</a></nav>
 
 <header class="hero">
@@ -250,7 +266,7 @@ def bina_html(r):
   <details><summary>Boleh tempah meja untuk kumpulan besar?</summary><p>Hubungi kami di WhatsApp untuk tempahan.</p></details>
 </section>
 
-<footer>{kredit_html}<br>Rating dan alamat: sumber Google. Contoh ini akan dipadam jika pemilik tidak berminat.</footer>
+<footer>{kredit_html}<br><span class="dibina">{LOGO} Templat dijana oleh <b>Laman Kedai</b></span><br><br>Rating dan alamat: sumber Google. Contoh ini akan dipadam jika pemilik tidak berminat.</footer>
 
 <div class="bar">
   <a class="utama" href="#" aria-disabled="true"><span>💬</span>WhatsApp</a>
@@ -272,11 +288,16 @@ def main(argv=None):
     with open(a.csv, encoding="utf-8-sig") as f:
         baris = list(csv.DictReader(f))
     a.keluar.mkdir(parents=True, exist_ok=True)
-    hasil = []
+    hasil, dipakai = [], {tuple(v)[0] for v in HERO_KHAS.values()}
     for n in a.nombor:
         r = baris[n - 1]
+        hero = HERO_KHAS.get(r["place_id"])
+        if not hero:
+            calon = [GAMBAR[g] for _, g in profil_untuk(r["nama"])[2]] + list(GAMBAR.values())
+            hero = next((c for c in calon if c[0] not in dipakai), calon[0])
+            dipakai.add(hero[0])
         laluan = a.keluar / f"{n:02d}-{slug(r['nama'])}.html"
-        laluan.write_text(bina_html(r), encoding="utf-8")
+        laluan.write_text(bina_html(r, tuple(hero)), encoding="utf-8")
         hasil.append(laluan)
         print(laluan)
     return hasil

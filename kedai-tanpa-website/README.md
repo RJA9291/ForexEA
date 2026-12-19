@@ -60,6 +60,12 @@ Susun atur mengikut corak laman restoran yang paling banyak menarik pelanggan:
 
 Gambar ialah gambar hiasan CC0/CC BY dari Wikimedia Commons, dipautkan dan tidak
 dimuat turun, dengan kredit di footer. Halaman perlukan internet untuk memaparkannya.
+Gambar utama setiap kedai ditetapkan dalam `gambar_hero.json` (place_id → [url, kredit])
+supaya tiada dua kedai sama. Kedai baharu tanpa entri dalam fail itu akan dapat gambar
+profil yang belum dipakai. Elakkan gambar yang ada jenama atau logo syarikat lain.
+
+Jenama Laman Kedai dipaparkan secara kecil: logo dalam jalur atas, dan "Templat dijana
+oleh Laman Kedai" di footer. Ia tidak menutup kandungan kedai.
 
 ## Langkah 3: draf mesej (Agent Jualan; tiada apa-apa dihantar)
 
