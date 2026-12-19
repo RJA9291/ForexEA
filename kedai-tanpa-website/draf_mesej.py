@@ -59,16 +59,21 @@ def teks_mesej(r, nama_anda, syarikat):
     return "\n".join(baris)
 
 
+from pengurus import PAKEJ
+
 SKRIP_BALASAN = """## Skrip balasan (jika mereka balas)
 
+Lebih mudah: tampal balasan pemilik dalam Pembantu balasan di `data/pengurus.html`.
+
 **"Berapa harga?"**
-> Pakej asas RM499 sekali bayar (website siap dalam 3 hari, dengan menu, gambar, lokasi dan butang WhatsApp), kemudian RM39 sebulan untuk hosting, domain dan kemas kini menu. Tiada kontrak panjang, boleh berhenti bila-bila masa.
+> Ada 3 pakej. """ + " ".join(f"{i}) {p['nama']}: RM{p['setup']} sekali + RM{p['bulan']}/bulan. {p['isi']}."
+                            for i, p in enumerate(PAKEJ, 1)) + """ Tiada komisen untuk setiap pesanan, dan domain serta hosting termasuk dalam yuran bulanan. Siap dalam 3 hingga 5 hari bekerja selepas menu dan gambar diterima.
 
 **"Dah ada Facebook / Google Maps, buat apa website?"**
 > Betul, FB dan Maps dah bagus. Website menambah satu lagi pintu: menu dan harga boleh dilihat terus tanpa login FB, nampak lebih profesional untuk tempahan katering atau pejabat, dan semua maklumat terkumpul di satu pautan yang boleh diletak di Maps, Instagram dan kad nama.
 
 **"Nanti dulu / fikir dulu."**
-> Takpe, tak ada paksaan. Saya simpan contoh ini selama 2 minggu; kalau berminat, mesej saja. Lepas itu saya padam.
+> Takpe, tak ada paksaan. Saya simpan contoh ini selama 2 minggu. Bila waktu yang sesuai untuk saya hubungi semula? Tuan/Puan pilih masa, saya ikut.
 
 **"Dapat nombor saya dari mana?"**
 > Dari profil Google Maps kedai Tuan/Puan, yang dipaparkan untuk pelanggan. Saya tak simpan untuk tujuan lain, dan boleh padam sekarang jika Tuan/Puan mahu.
