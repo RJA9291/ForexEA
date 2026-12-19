@@ -4,7 +4,7 @@ Skrip ini TIDAK menghantar apa-apa. Ia menulis fail Markdown dengan teks mesej
 dan pautan wa.me; pengguna buka pautan, lampirkan gambar mockup, dan tekan hantar sendiri.
 
 Contoh:
-    python draf_mesej.py data/2026-12-19_bangi-kedai-makan-20.csv --nombor 6 11 --nama "Rahman"
+    python draf_mesej.py data/2026-12-19_bangi-kedai-makan-20.csv --nombor 6 11 --nama "Rahman" --syarikat "Laman Kedai"
 """
 
 import argparse
@@ -31,16 +31,16 @@ def nombor_wa(telefon):
     return d, d.startswith("601")
 
 
-def teks_mesej(r, nama_anda):
+def teks_mesej(r, nama_anda, syarikat):
     nama = r["nama"]
     tambahan = next((t for k, t in TAMBAHAN_JENIS.items() if k in nama.lower()), "")
     baris = [
         f"Salam, Tuan/Puan pemilik {nama}.",
         "",
-        f"Saya {nama_anda}, pembuat website untuk kedai makan sekitar Bangi. "
+        f"Saya {nama_anda} dari {syarikat}. Kami bantu kedai makan sekitar Bangi ada website sendiri. "
         f"Saya jumpa kedai Tuan/Puan di Google Maps: {r['rating']}★ dengan "
         f"{int(r['bil_ulasan']):,} ulasan. Tahniah, itu sangat bagus! "
-        "Tapi saya perasan kedai ini belum ada website sendiri, jadi pelanggan baharu "
+        "Tapi saya perasan kedai ini belum ada website, jadi pelanggan baharu "
         "yang cari di Google cuma nampak maklumat asas.",
         "",
         "Saya ada buat satu contoh reka bentuk ringkas (gambar dilampirkan). Ia cuma contoh "
@@ -79,6 +79,7 @@ def main(argv=None):
     ap.add_argument("csv", type=Path)
     ap.add_argument("--nombor", type=int, nargs="+", required=True)
     ap.add_argument("--nama", default="[NAMA ANDA]", help="Nama anda dalam mesej")
+    ap.add_argument("--syarikat", default="Laman Kedai", help="Nama perniagaan (daftar dengan SSM)")
     ap.add_argument("--keluar", type=Path,
                     default=Path(__file__).parent / "data" / "outreach" / "draf_mesej.md")
     a = ap.parse_args(argv)
@@ -97,7 +98,7 @@ def main(argv=None):
     for n in a.nombor:
         r = baris[n - 1]
         intl, mudah_alih = nombor_wa(r["telefon"])
-        teks = teks_mesej(r, a.nama)
+        teks = teks_mesej(r, a.nama, a.syarikat)
         bahagian += [f"## {n}. {r['nama']}", "",
                      f"- Telefon: {r['telefon'] or 'tiada'}"]
         if not intl:

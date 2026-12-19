@@ -54,7 +54,7 @@ dimatikan. Nombor yang diberi ialah nombor baris dalam CSV.
 ## Langkah 3: draf mesej (Agent Jualan; tiada apa-apa dihantar)
 
 ```powershell
-python draf_mesej.py data\2026-12-19_bangi-kedai-makan-20.csv --nombor 6 11 12 --nama "Nama Anda"
+python draf_mesej.py data\2026-12-19_bangi-kedai-makan-20.csv --nombor 6 11 12 --nama "Rahman" --syarikat "Laman Kedai"
 ```
 
 Skrip ini menulis `data\outreach\draf_mesej.md`, yang mengandungi teks mesej, pautan wa.me
