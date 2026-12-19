@@ -24,6 +24,11 @@
   .btn { background: var(--utama); color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 700; }
   .btn.alt { background: #e5e7eb; color: #111; }
   .btn.oren { background: var(--aksen); color: #111; }
+  .pilih-cw select { width: auto; padding: 4px 8px; border-radius: 8px; font-size: 13px; }
+  .pilih-cw { color: #fff; font-size: 13px; }
+  .cw-tab { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px; } .cw-tab button { padding: 7px 12px; border-radius: 999px; background: #fff; border: 1px solid #d1d5db; font-weight: 700; }
+  .cw-tab button.on { background: var(--utama); color: #fff; border-color: var(--utama); }
+  .banding td, .banding th { text-align: left; } .banding .terbaik { color: #15803d; font-weight: 800; } .amaran-cw { color: #dc2626; font-weight: 700; }
   .lencana:empty { display: none; } .lencana { background: #dc2626; color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 12px; margin-left: 4px; animation: denyut 1.2s infinite; }
   @keyframes denyut { 50% { opacity: .55; } }
   .sedia { background: #ecfdf5; border: 2px solid #22c55e; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
@@ -82,6 +87,7 @@
     <button data-v="dapur">🔥 Dapur</button>
     <button data-v="pemilik">📊 Pemilik</button>
   </div>
+  <label class="pilih-cw">📍 <select id="pilih-cw" onchange="tukarCw(this.value)"></select></label>
   <button class="reset" onclick="resetDemo()">Set semula demo</button>
 </div>
 
@@ -106,7 +112,7 @@
 
 <!-- PELAYAN -->
 <section class="view" id="v-pelayan"><div class="wrap">
-  <h2>Ambil pesanan (pelayan)</h2>
+  <h2>Ambil pesanan (pelayan) <span class="muted cw-label" style="font-size:15px"></span></h2>
   <p class="muted" style="margin-bottom:10px">Pilih meja, tekan menu untuk tambah, hantar ke dapur. Kuning = bil belum bayar. 🔔 hijau = makanan siap untuk dihantar.</p>
   <div class="dua">
     <div>
@@ -121,7 +127,7 @@
 
 <!-- DAPUR -->
 <section class="view" id="v-dapur"><div class="wrap">
-  <h2>Skrin dapur</h2>
+  <h2>Skrin dapur <span class="muted cw-label" style="font-size:15px"></span></h2>
   <p class="muted" style="margin-bottom:10px">Pesanan dari pelanggan (QR/online) dan pelayan masuk di sini mengikut masa.</p>
   <div class="tiket-grid" id="d-tiket"></div>
   <div id="d-tunggu"></div>
@@ -130,6 +136,8 @@
 <!-- PEMILIK -->
 <section class="view" id="v-pemilik"><div class="wrap">
   <h2>Papan pemilik: hari ini</h2>
+  <div class="cw-tab" id="o-cw"></div>
+  <div class="kad" id="o-banding" style="margin-bottom:14px"></div>
   <div class="kpi" id="o-kpi"></div>
   <div class="dua">
     <div class="kad"><b>Jualan ikut jam</b><div class="jam" id="o-jam"></div><div style="height:18px"></div></div>
@@ -140,7 +148,7 @@
     <div class="kad"><b>Tempahan & pertanyaan katering</b><div id="o-tempah"></div></div>
   </div>
   <div class="kad" style="margin-top:14px">
-    <b>Urus menu</b> <span class="muted">· tambah menu, tukar harga, tanda habis atau buang; terus berubah di laman pelanggan</span>
+    <b>Urus menu</b> <span class="muted">· menu induk untuk semua cawangan · tambah menu, tukar harga, tanda habis atau buang; terus berubah di laman pelanggan</span>
     <div style="overflow:auto"><table id="o-menu"></table></div>
     <div style="margin-top:12px;padding-top:12px;border-top:1px dashed #d1d5db">
       <b>➕ Tambah menu baharu</b>
@@ -185,6 +193,12 @@ const KUNCI = "lk-demo-" + KEDAI.nama;
 let drafP = {nota: "", nama: "", tel: "", setuju: false};
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
 let S, troli = {}, katP = "Semua", katW = "Semua", mejaW = 1;
+const CAW = [{id: "c1", nama: "Alam Sari (utama)"}, {id: "c2", nama: "Seksyen 9"}, {id: "c3", nama: "Kajang"}];
+let cw = sessionStorage.getItem("lk-cw") || "c1", cwO = "semua";
+const cwOf = o => o.cw || "c1";
+const namaCw = id => (CAW.find(c => c.id === id) || {}).nama || id;
+const O = () => S.orders.filter(o => cwOf(o) === cw);
+function tukarCw(id) { cw = id; sessionStorage.setItem("lk-cw", id); troli = {}; draf = {}; render(); toast("Kini di cawangan " + namaCw(id)); }
 
 const rm = n => "RM" + n.toFixed(2);
 const sekarang = () => Date.now();
@@ -208,16 +222,33 @@ function benih() {
   }
   orders.push({no: n++, masa: sekarang() - 6 * 60000, sumber: "QR meja", meja: "4", items: [{id:"m2",q:2},{id:"m1",q:2},{id:"m9",q:2}], nota: "Kurang pedas", status: "masak", bayar: null});
   orders.push({no: n++, masa: sekarang() - 2 * 60000, sumber: "Pelayan", meja: "7", items: [{id:"m7",q:1},{id:"m10",q:1}], nota: "", status: "baru", bayar: null});
+  // Cawangan contoh: Seksyen 9 lebih sibuk, Kajang lebih perlahan
+  [["c2", 34, 14], ["c3", 14, 37]].forEach(([c, bil, jarak]) => {
+    for (let i = 0; i < bil; i++) {
+      const t = awal.getTime() + i * jarak * 60000 + (i % 4) * 3 * 60000;
+      if (t > sekarang() - 30 * 60000) break;
+      const p = pola[(i + 2) % pola.length];
+      orders.push({cw: c, no: n++, masa: t, sumber: i % 2 === 0 ? "QR meja" : "Pelayan", meja: i % 6 === 0 ? "Bungkus" : String(1 + (i % 10)),
+        items: p.map(id => ({id, q: 1 + (i % 3 === 0)})), nota: "", status: "selesai", bayar: i % 3 === 0 ? "DuitNow QR" : "Tunai"});
+    }
+  });
+  orders.push({cw: "c2", no: n++, masa: sekarang() - 22 * 60000, sumber: "QR meja", meja: "3", items: [{id:"m4",q:2},{id:"m1",q:2}], nota: "", status: "masak", bayar: null});
+  orders.push({cw: "c2", no: n++, masa: sekarang() - 9 * 60000, sumber: "Pelayan", meja: "6", items: [{id:"m8",q:1},{id:"m9",q:1}], nota: "", status: "baru", bayar: null});
+  orders.push({cw: "c3", no: n++, masa: sekarang() - 4 * 60000, sumber: "Online bungkus", meja: "Bungkus", items: [{id:"m7",q:2}], nota: "", status: "baru", bayar: null});
   return {menu: JSON.parse(JSON.stringify(MENU0)), orders, nextNo: n,
     tempahan: [{nama: "Puan Aisyah", jenis: "Katering kenduri", tarikh: "2027-01-09", pax: 150, tel: "01X-XXX XXXX", nota: "Nasi minyak, ayam masak merah", status: "baru"},
                {nama: "Encik Hafiz", jenis: "Tempah meja", tarikh: "2026-12-20", pax: 8, tel: "01X-XXX XXXX", nota: "Jam 1 petang", status: "disahkan"}],
     pelanggan: [{nama: "Kak Ros", tel: "01X-XXX 1234", lawatan: 14, setuju: true}, {nama: "Zul", tel: "01X-XXX 5678", lawatan: 9, setuju: true}, {nama: "Mei Ling", tel: "01X-XXX 9012", lawatan: 6, setuju: false}]};
 }
-function muat() { try { S = JSON.parse(localStorage.getItem(KUNCI)); } catch (e) { S = null; } if (!S) { S = benih(); localStorage.setItem(KUNCI, JSON.stringify(S)); } }
+function muat() { try { S = JSON.parse(localStorage.getItem(KUNCI)); } catch (e) { S = null; } if (!S) { S = benih(); localStorage.setItem(KUNCI, JSON.stringify(S)); }
+  else if (!S.orders.some(o => o.cw)) {  // data demo lama: tambah cawangan contoh tanpa padam data sedia ada
+    benih().orders.filter(o => o.cw).forEach(o => S.orders.push({...o, no: S.nextNo++}));
+    localStorage.setItem(KUNCI, JSON.stringify(S));
+  } }
 function resetDemo() { localStorage.removeItem(KUNCI); troli = {}; muat(); render(); toast("Demo diset semula"); }
 
 function hantarOrder(items, meja, sumber, nota, pelanggan) {
-  const o = {no: S.nextNo++, masa: sekarang(), sumber, meja, items, nota: nota || "", status: "baru", bayar: null};
+  const o = {cw, no: S.nextNo++, masa: sekarang(), sumber, meja, items, nota: nota || "", status: "baru", bayar: null};
   S.orders.push(o);
   if (pelanggan && pelanggan.nama) {
     const ada = S.pelanggan.find(p => p.tel === pelanggan.tel);
@@ -236,7 +267,7 @@ function setKatP(k) { katP = k; render(); }
 function setKatW(k) { katW = k; render(); }
 function tambahTroli(id, d) { troli[id] = Math.max(0, (troli[id] || 0) + d); if (!troli[id]) delete troli[id]; render(); if (document.getElementById("modal").classList.contains("on")) bukaTroli(); }
 function renderPelanggan() {
-  document.getElementById("h-nama").textContent = KEDAI.nama;
+  document.getElementById("h-nama").textContent = KEDAI.nama + " · " + namaCw(cw);
   document.getElementById("h-rating").textContent = `★ ${KEDAI.rating} · ${KEDAI.ulasan} ulasan Google`;
   const sel = document.getElementById("p-meja");
   if (!sel.options.length) { sel.innerHTML = Array.from({length: KEDAI.meja}, (_, i) => `<option>${i + 1}</option>`).join("") + "<option>Bungkus</option>"; }
@@ -316,9 +347,9 @@ function tutup() { document.getElementById("modal").classList.remove("on"); }
 
 /* ---------- PELAYAN ---------- */
 let draf = {};
-function bilMeja(m) { return S.orders.filter(o => o.meja === String(m) && !o.bayar); }
+function bilMeja(m) { return O().filter(o => o.meja === String(m) && !o.bayar); }
 function renderPelayan() {
-  const sedia = S.orders.filter(o => o.status === "siap").sort((a, b) => (a.siapPada || a.masa) - (b.siapPada || b.masa));
+  const sedia = O().filter(o => o.status === "siap").sort((a, b) => (a.siapPada || a.masa) - (b.siapPada || b.masa));
   document.getElementById("lencana-pelayan").textContent = sedia.length ? sedia.length : "";
   document.getElementById("w-sedia").innerHTML = sedia.length ? `<div class="sedia"><b>🔔 Makanan siap, sila hantar (${sedia.length})</b>
     ${sedia.map(o => { const min = Math.floor((sekarang() - (o.siapPada || o.masa)) / 60000);
@@ -348,8 +379,8 @@ function bayar(cara) { bilMeja(mejaW).forEach(o => { o.bayar = cara; }); simpan(
 
 /* ---------- DAPUR ---------- */
 function renderDapur() {
-  const aktif = S.orders.filter(o => ["baru", "masak"].includes(o.status)).sort((a, b) => a.masa - b.masa);
-  const tunggu = S.orders.filter(o => o.status === "siap");
+  const aktif = O().filter(o => ["baru", "masak"].includes(o.status)).sort((a, b) => a.masa - b.masa);
+  const tunggu = O().filter(o => o.status === "siap");
   document.getElementById("d-tiket").innerHTML = aktif.length ? aktif.map(o => {
     const min = Math.floor((sekarang() - o.masa) / 60000);
     const seterus = {baru: ["masak", "Mula masak"], masak: ["siap", "Siap, panggil pelayan"]}[o.status];
@@ -383,7 +414,23 @@ function statusOrder(no, s) { const o = S.orders.find(x => x.no === no); o.statu
 /* ---------- PEMILIK ---------- */
 function renderPemilik() {
   const hari = new Date(); hari.setHours(0, 0, 0, 0);
-  const os = S.orders.filter(o => o.masa >= hari.getTime());
+  const semuaHari = S.orders.filter(o => o.masa >= hari.getTime());
+  const os = semuaHari.filter(o => cwO === "semua" || cwOf(o) === cwO);
+  document.getElementById("o-cw").innerHTML = [["semua", "🏢 Semua cawangan"], ...CAW.map(c => [c.id, "📍 " + c.nama])].map(([id, n]) =>
+    `<button class="${cwO === id ? "on" : ""}" onclick="cwO='${id}';render()">${n}</button>`).join("");
+  const stat = CAW.map(c => { const x = semuaHari.filter(o => cwOf(o) === c.id), j = x.reduce((a, o) => a + jumlah(o.items), 0);
+    return {c, jualan: j, bil: x.length, purata: x.length ? j / x.length : 0, aktif: x.filter(o => ["baru", "masak", "siap"].includes(o.status)).length,
+      lambat: x.filter(o => ["baru", "masak"].includes(o.status) && sekarang() - o.masa > 15 * 60000).length,
+      belumBayar: x.filter(o => !o.bayar).reduce((a, o) => a + jumlah(o.items), 0)}; });
+  const terbaik = Math.max(...stat.map(s => s.jualan)), jumSemua = stat.reduce((a, s) => a + s.jualan, 0);
+  document.getElementById("o-banding").style.display = cwO === "semua" ? "" : "none";
+  document.getElementById("o-banding").innerHTML = `<b>Perbandingan cawangan</b> <span class="muted">· data contoh</span>
+    <div style="overflow:auto"><table class="banding"><tr><th>Cawangan</th><th>Jualan</th><th>% jumlah</th><th>Bil</th><th>Purata bil</th><th>Sedang diproses</th><th>Lambat &gt;15 min</th><th>Belum bayar</th></tr>
+    ${stat.map(s => `<tr><td><a href="#" onclick="cwO='${s.c.id}';render();return false">${s.c.nama}</a></td><td class="${s.jualan === terbaik ? "terbaik" : ""}">${rm(s.jualan)}${s.jualan === terbaik ? " 🏆" : ""}</td>
+      <td>${jumSemua ? Math.round(s.jualan / jumSemua * 100) : 0}%</td><td>${s.bil}</td><td>${rm(s.purata)}</td><td>${s.aktif}</td>
+      <td class="${s.lambat ? "amaran-cw" : ""}">${s.lambat ? "⚠️ " + s.lambat : "0"}</td><td>${rm(s.belumBayar)}</td></tr>`).join("")}
+    <tr><td><b>Jumlah</b></td><td><b>${rm(jumSemua)}</b></td><td>100%</td><td><b>${stat.reduce((a, s) => a + s.bil, 0)}</b></td><td></td><td></td><td></td><td>${rm(stat.reduce((a, s) => a + s.belumBayar, 0))}</td></tr></table></div>
+    ${stat.filter(s => s.lambat).map(s => `<p class="amaran-cw" style="margin-top:6px">⚠️ ${s.c.nama}: ${s.lambat} pesanan menunggu lebih 15 minit. Hubungi pengurus cawangan.</p>`).join("")}`;
   const jualan = os.reduce((a, o) => a + jumlah(o.items), 0);
   const dibayar = os.filter(o => o.bayar).reduce((a, o) => a + jumlah(o.items), 0);
   const online = os.filter(o => o.sumber !== "Pelayan").length;
@@ -399,8 +446,8 @@ function renderPemilik() {
   const kira = {}; os.forEach(o => o.items.forEach(i => kira[i.id] = (kira[i.id] || 0) + i.q));
   const top = Object.entries(kira).sort((a, b) => b[1] - a[1]).slice(0, 6); const tmx = top.length ? top[0][1] : 1;
   document.getElementById("o-top").innerHTML = top.map(([id, q]) => `<div class="bar-h"><span style="width:150px">${menuIkut(id).nama}</span><div class="b" style="width:${q / tmx * 55}%"></div><b>${q}</b></div>`).join("");
-  document.getElementById("o-order").innerHTML = "<tr><th>#</th><th>Masa</th><th>Dari</th><th>Meja</th><th>Jumlah</th><th>Status</th></tr>" +
-    os.slice().reverse().slice(0, 10).map(o => `<tr><td>${o.no}</td><td>${new Date(o.masa).toLocaleTimeString("ms-MY", {hour: "2-digit", minute: "2-digit"})}</td><td>${o.sumber}</td><td>${o.meja}</td><td>${rm(jumlah(o.items))}</td><td><span class="pill ${o.status}">${o.bayar ? "Dibayar" : labelStatus(o.status)}</span></td></tr>`).join("");
+  document.getElementById("o-order").innerHTML = `<tr><th>#</th>${cwO === "semua" ? "<th>Cawangan</th>" : ""}<th>Masa</th><th>Dari</th><th>Meja</th><th>Jumlah</th><th>Status</th></tr>` +
+    os.slice().sort((a, b) => b.masa - a.masa).slice(0, 10).map(o => `<tr><td>${o.no}</td>${cwO === "semua" ? `<td>${namaCw(cwOf(o))}</td>` : ""}<td>${new Date(o.masa).toLocaleTimeString("ms-MY", {hour: "2-digit", minute: "2-digit"})}</td><td>${o.sumber}</td><td>${o.meja}</td><td>${rm(jumlah(o.items))}</td><td><span class="pill ${o.status}">${o.bayar ? "Dibayar" : labelStatus(o.status)}</span></td></tr>`).join("");
   document.getElementById("o-tempah").innerHTML = S.tempahan.map((t, i) => `<div class="row"><span><b>${t.jenis}</b> · ${t.nama} · ${t.pax} orang · ${t.tarikh || "-"}<br><span class="muted">${t.nota || ""} · ${t.tel}</span></span>
     ${t.status === "baru" ? `<button class="btn" onclick="S.tempahan[${i}].status='disahkan';simpan()">Sahkan</button>` : '<span class="pill siap">Disahkan</span>'}</div>`).join("") || '<p class="muted">Tiada.</p>';
   document.getElementById("mb-senarai-kat").innerHTML = [...new Set(menuAktif().map(m => m.kat))].map(k => `<option value="${esc(k)}">`).join("");
@@ -413,7 +460,10 @@ function renderPemilik() {
     `<p class="muted" style="margin-top:8px">${S.pelanggan.filter(p => p.setuju).length} pelanggan boleh dihantar promosi (contoh: "Teh tarik percuma hari Isnin").</p>`;
 }
 
-function render() { renderPelanggan(); renderPelayan(); renderDapur(); renderPemilik(); }
+function render() {
+  document.getElementById("pilih-cw").innerHTML = CAW.map(c => `<option value="${c.id}" ${c.id === cw ? "selected" : ""}>${c.nama}</option>`).join("");
+  document.querySelectorAll(".cw-label").forEach(e => e.textContent = "· 📍 " + namaCw(cw));
+  renderPelanggan(); renderPelayan(); renderDapur(); renderPemilik(); }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
   document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + b.dataset.v));
