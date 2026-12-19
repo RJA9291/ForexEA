@@ -6,7 +6,7 @@
 Lebih seribu lapan ratus tahun dahulu, sebuah kerajaan Melayu berdiri di Semenanjung. Namanya Langkasuka.
 
 [SCENE: An ancient Chinese scholar writing on a long scroll by lamplight, seen from the side, no readable text | A royal procession with a king riding a decorated elephant toward a brick city gate, seen from afar]
-Catatan Dinasti Liang dari China menyebutnya Lang-ya-xiu. Kotanya bertembok bata, dan rajanya keluar menaiki gajah.
+Catatan China abad ketujuh menyebutnya Lang-ya-xiu. Kotanya bertembok, dan rajanya keluar menaiki gajah, berpayung putih.
 
 [SCENE: Indian and Chinese sailing ships anchored at a busy ancient tropical port, traders unloading goods | Sacks of spices, ceramic jars and bolts of cloth on a wooden jetty, warm light]
 Ia pelabuhan dagang yang kaya, tempat singgah kapal dari India dan China.
