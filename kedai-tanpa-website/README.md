@@ -118,6 +118,15 @@ seterusnya.
 Anda yang semak dan tekan hantar. Pakej dan harga ditetapkan dalam `PAKEJ` dalam
 `pengurus.py`, manakala logik jawapan berada dalam `pembantu_balasan.js`.
 
+### Agent Jualan automatik di WhatsApp (mod ujian)
+
+Folder `agent_whatsapp\` mengandungi webhook WhatsApp Cloud API dan otak Claude yang
+membalas pemilik secara automatik. Dalam mod ujian, agent hanya membalas nombor dalam
+`WA_NOMBOR_DIBENARKAN`. Langkah penuh ada dalam
+[agent_whatsapp/PANDUAN.md](agent_whatsapp/PANDUAN.md). Untuk cuba tanpa WhatsApp,
+jalankan `python agent_whatsapp\cuba_chat.py <csv> --nombor 11`. Ujian luar talian:
+`python -m unittest test_agent_whatsapp`.
+
 ## Pusat Kawalan (dashboard bos)
 
 ```powershell

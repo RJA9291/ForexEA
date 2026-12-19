@@ -166,6 +166,8 @@ const MENU0 = [
   {id:"m12",kat:"Minuman",nama:"Sirap Bandung",harga:2.5,g:""}
 ];
 const KUNCI = "lk-demo-" + KEDAI.nama;
+let drafP = {nota: "", nama: "", tel: "", setuju: false};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
 let S, troli = {}, katP = "Semua", katW = "Semua", mejaW = 1;
 
 const rm = n => "RM" + n.toFixed(2);
@@ -246,19 +248,35 @@ function bukaTroli() {
       <span class="qty"><button onclick="tambahTroli('${id}',-1)">−</button> ${q} <button onclick="tambahTroli('${id}',1)">+</button></span>
       <span>${rm(menuIkut(id).harga * q)}</span></div>`).join("") : '<p class="muted">Troli kosong.</p>'}
     <div class="row"><b>Jumlah</b><b>${rm(jum)}</b></div>
-    <label>Nota untuk dapur</label><input id="t-nota" placeholder="cth: kurang pedas, tanpa sayur">
+    <label>Nota untuk dapur</label><input id="t-nota" placeholder="cth: kurang pedas, tanpa sayur" value="${esc(drafP.nota)}">
     <label>Nama & telefon (pilihan, untuk mata ganjaran)</label>
-    <div style="display:flex;gap:6px"><input id="t-nama" placeholder="Nama"><input id="t-tel" placeholder="01X-XXXXXXX"></div>
-    <label style="font-weight:400"><input type="checkbox" id="t-setuju" style="width:auto"> Saya setuju terima promosi dari kedai ini melalui WhatsApp</label>
+    <div style="display:flex;gap:6px"><input id="t-nama" placeholder="Nama" value="${esc(drafP.nama)}"><input id="t-tel" placeholder="01X-XXXXXXX" value="${esc(drafP.tel)}"></div>
+    <label style="font-weight:400"><input type="checkbox" id="t-setuju" style="width:auto" ${drafP.setuju ? "checked" : ""}> Saya setuju terima promosi dari kedai ini melalui WhatsApp</label>
     <div style="display:flex;gap:8px;margin-top:14px"><button class="btn alt" onclick="tutup()">Tutup</button>
-      <button class="btn" style="flex:1" ${items.length ? "" : "disabled"} onclick="hantarTroli()">Hantar pesanan</button></div>`;
+      <button class="btn" style="flex:1" ${items.length ? "" : "disabled"} onclick="semakPesanan()">Seterusnya: semak pesanan</button></div>`;
   document.getElementById("modal").classList.add("on");
+}
+function semakPesanan() {
+  drafP = {nota: document.getElementById("t-nota").value.trim(), nama: document.getElementById("t-nama").value.trim(),
+          tel: document.getElementById("t-tel").value.trim(), setuju: document.getElementById("t-setuju").checked};
+  const items = Object.entries(troli), meja = document.getElementById("p-meja").value;
+  const jum = items.reduce((a, [id, q]) => a + menuIkut(id).harga * q, 0);
+  document.getElementById("modal-isi").innerHTML = `<h2>Semak pesanan anda</h2>
+    <p class="muted" style="margin-bottom:8px">Pesanan <b>belum</b> dihantar ke dapur. Pastikan semuanya betul.</p>
+    <div class="row"><span>${meja === "Bungkus" ? "🥡 Bungkus" : "🍽️ Meja " + meja}</span><span class="muted">${meja === "Bungkus" ? "ambil di kaunter" : "dihantar ke meja"}</span></div>
+    ${items.map(([id, q]) => `<div class="row"><span>${q} × ${menuIkut(id).nama}</span><span>${rm(menuIkut(id).harga * q)}</span></div>`).join("")}
+    ${drafP.nota ? `<div class="row"><span>📝 Nota dapur</span><span>${esc(drafP.nota)}</span></div>` : ""}
+    <div class="row"><b>Jumlah</b><b>${rm(jum)}</b></div>
+    <p class="muted" style="margin-top:6px">Bayar di kaunter atau DuitNow QR selepas makan.</p>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn alt" onclick="bukaTroli()">✏️ Ubah pesanan</button>
+      <button class="btn" style="flex:1" onclick="hantarTroli()">✅ Sahkan & hantar ke dapur</button></div>`;
 }
 function hantarTroli() {
   const items = Object.entries(troli).map(([id, q]) => ({id, q}));
+  if (!items.length) return;
   const meja = document.getElementById("p-meja").value;
-  const o = hantarOrder(items, meja, meja === "Bungkus" ? "Online bungkus" : "QR meja", document.getElementById("t-nota").value,
-    {nama: document.getElementById("t-nama").value.trim(), tel: document.getElementById("t-tel").value.trim(), setuju: document.getElementById("t-setuju").checked});
+  const o = hantarOrder(items, meja, meja === "Bungkus" ? "Online bungkus" : "QR meja", drafP.nota, {nama: drafP.nama, tel: drafP.tel, setuju: drafP.setuju});
+  drafP = {nota: "", nama: "", tel: "", setuju: false};
   const saya = JSON.parse(sessionStorage.getItem("lk-order-saya") || "[]"); saya.push(o.no); sessionStorage.setItem("lk-order-saya", JSON.stringify(saya));
   troli = {}; tutup(); render(); toast(`Pesanan #${o.no} dihantar ke dapur`);
 }
