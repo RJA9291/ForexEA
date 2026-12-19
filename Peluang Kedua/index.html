@@ -108,6 +108,25 @@ details p{margin:10px 0 0;color:var(--mut)}
 .help{background:var(--card);border-radius:18px;padding:22px;margin-top:28px}
 .help b{color:var(--sun)}
 
+/* images: each img removes itself if its file is missing, leaving the drawn fallback */
+.art{position:relative}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px -20px rgba(80,15,5,.55)}
+.grp .pic{aspect-ratio:4/3;margin:-22px -22px 16px;border-radius:18px 18px 0 0;overflow:hidden;position:relative}
+.grp .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* journey */
+.jr{background:linear-gradient(180deg,var(--bg) 0,var(--card) 100%)}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:34px;position:relative}
+.road::before{content:"";position:absolute;left:4%;right:4%;top:calc(50% - 3px);height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--sun) 0 22px,transparent 22px 36px);opacity:.5;z-index:0}
+.road>div{position:relative;z-index:1;background:var(--bg);border-radius:20px;overflow:hidden;box-shadow:0 14px 34px -18px rgba(80,15,5,.45)}
+.road .pic{aspect-ratio:4/3;position:relative;display:grid;place-items:center;font-size:44px;font-weight:800;color:#fff}
+.road .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.road .tx{padding:16px 18px 20px}
+.road .when{display:inline-block;background:var(--yel);color:#1b1a2e;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.road p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:900px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}.road::before{display:none}}
+@media(max-width:480px){.road{grid-template-columns:1fr}}
+
 footer{background:var(--deep);color:#d9d4e2;font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
 footer p{margin:0}
@@ -140,6 +159,8 @@ footer p{margin:0}
       </div>
       <span class="proto">Prototaip: pembayaran belum disambungkan dan semua kisah di laman ini ialah contoh.</span>
     </div>
+    <div class="art">
+    <img src="img/hero.jpg" alt="Seorang lelaki melangkah keluar ke cahaya pagi di lorong bandar Malaysia" onerror="this.remove()">
     <svg viewBox="0 0 600 460" role="img" aria-label="Ilustrasi matahari terbit di belakang pintu yang terbuka, dengan bangunan bandar di kejauhan">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffc36b"/></linearGradient>
@@ -182,6 +203,7 @@ footer p{margin:0}
         <path d="M310 30 v-18"/><path d="M450 70 l14 -14"/><path d="M170 70 l-14 -14"/><path d="M520 150 h18"/><path d="M100 150 h-18"/>
       </g>
     </svg>
+    </div>
   </div>
 </section>
 
@@ -193,7 +215,15 @@ footer p{margin:0}
   </div>
 </section>
 
-<section class="band" id="kisah" style="padding-top:0">
+<section class="jr band" id="perjalanan">
+  <div class="in">
+    <h2>Dari kaki lima ke kunci rumah sendiri</h2>
+    <p>Beginilah rupa peluang kedua apabila setiap derma dibayar terus kepada keperluan sebenar. Perjalanan di bawah ialah contoh gabungan, bukan kisah seorang individu.</p>
+    <div class="road" id="road"></div>
+  </div>
+</section>
+
+<section class="band" id="kisah">
   <div class="in">
     <h2>Kisah yang menunggu bantuan anda</h2>
     <div class="filt" role="group" aria-label="Tapis kisah">
@@ -328,7 +358,15 @@ const $=id=>document.getElementById(id);
 const rm=v=>'RM'+Math.round(v).toLocaleString('ms-MY');
 const gOf=k=>G.find(g=>g.k===k);
 
-$('grp').innerHTML=G.map(g=>`<div><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="${g.c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${g.p}"/></svg><h3>${g.n}</h3><p>${g.d}</p></div>`).join('');
+const J=[
+ {w:'Hari 1',t:'Disahkan',d:'Pasukan bertemu seorang gelandangan di Chow Kit, dengar kisahnya dan sahkan keperluannya bersama NGO setempat.',c:'#7d2415'},
+ {w:'Minggu 1',t:'Dokumen dan bilik',d:'Derma membayar MyKad baharu dan deposit bilik sewa terus kepada tuan rumah.',c:'#c63a24'},
+ {w:'Minggu 3',t:'Kerja pertama',d:'Pakaian kerja dan pas transit dibayar. Mentor menemaninya pada hari pertama bekerja.',c:'#e8492f'},
+ {w:'Bulan 3',t:'Berdiri sendiri',d:'Gaji pertama masuk, dan dia mula membayar sewa sendiri. Bantuan diserahkan kepada orang seterusnya.',c:'#d9a800'}
+];
+$('road').innerHTML=J.map((j,i)=>`<div><div class="pic" style="background:${j.c}">${i+1}<img src="img/perjalanan-${i+1}.jpg" alt="${j.t}" onerror="this.remove()"></div><div class="tx"><span class="when">${j.w}</span><h3>${j.t}</h3><p>${j.d}</p></div></div>`).join('');
+
+$('grp').innerHTML=G.map(g=>`<div><div class="pic" style="background:${g.c}"><img src="img/golongan-${g.k}.jpg" alt="${g.n}" onerror="this.parentNode.remove()"></div><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="${g.c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${g.p}"/></svg><h3>${g.n}</h3><p>${g.d}</p></div>`).join('');
 
 let fG='semua',fN='Semua negeri';
 const chips=[{k:'semua',n:'Semua'}].concat(G);
