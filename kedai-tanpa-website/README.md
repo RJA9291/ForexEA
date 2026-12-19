@@ -41,6 +41,16 @@ Lajur `status_website` ialah `tiada` (tiada pautan langsung) atau `sosial_sahaja
 (hanya FB, IG dan seumpamanya). Kemas kini `status_jualan` sendiri, contohnya
 baru, dihubungi, berminat, tolak, beli.
 
+## Langkah 2: mockup (Agent Pembina)
+
+```powershell
+python bina_mockup.py data\2026-12-19_bangi-kedai-makan-20.csv --nombor 6 11 12
+```
+
+Skrip ini menjana satu fail HTML untuk setiap kedai dalam `data\mockup\`. Setiap mockup
+ada jalur merah "CONTOH", `noindex`, menu dan gambar placeholder, dan butang WhatsApp
+dimatikan. Nombor yang diberi ialah nombor baris dalam CSV.
+
 ## Peraturan (jangan langgar)
 
 - **Guna API sahaja.** Jangan scrape laman Google Maps.
