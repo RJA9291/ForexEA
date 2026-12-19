@@ -111,7 +111,7 @@ def main(argv=None):
                             "datang ke kedai dengan gambar mockup.")
         else:
             bahagian.append(f"- WhatsApp: https://wa.me/{intl}?text={quote(teks)}")
-        bahagian += [f"- Gambar mockup: `data/mockup/{n:02d}-*.png`", "", "```", teks, "```", ""]
+        bahagian += [f"- Gambar mockup: `data/mockup/{n:02d}-*-depan.png` (skrin pertama) dan `{n:02d}-*.png` (penuh)", "", "```", teks, "```", ""]
     bahagian.append(SKRIP_BALASAN)
 
     a.keluar.parent.mkdir(parents=True, exist_ok=True)

@@ -27,8 +27,9 @@ def main(argv=None):
     e = html.escape
     kad = []
     for n, r in enumerate(baris, 1):
-        png = next((p for p in sorted((data_dir / "mockup").glob(f"{n:02d}-*.png"))), None)
-        html_mock = png.with_suffix(".html") if png else None
+        mock = data_dir / "mockup"
+        png = next(iter(sorted(mock.glob(f"{n:02d}-*-depan.png"))), None) or next(iter(sorted(mock.glob(f"{n:02d}-*.png"))), None)
+        html_mock = next(iter(sorted(mock.glob(f"{n:02d}-*.html"))), None)
         teks = teks_mesej(r, a.nama, a.syarikat)
         intl, mudah_alih = nombor_wa(r["telefon"])
         if intl and mudah_alih:

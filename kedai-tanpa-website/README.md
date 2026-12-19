@@ -51,6 +51,16 @@ Skrip ini menjana satu fail HTML untuk setiap kedai dalam `data\mockup\`. Setiap
 ada jalur merah "CONTOH", `noindex`, menu dan gambar placeholder, dan butang WhatsApp
 dimatikan. Nombor yang diberi ialah nombor baris dalam CSV.
 
+Susun atur mengikut corak laman restoran yang paling banyak menarik pelanggan:
+- gambar makanan penuh di bahagian atas, berserta butang WhatsApp dan arah;
+- rating Google sebagai bukti sosial;
+- menu bergambar dengan harga;
+- bahagian katering, waktu operasi, peta dan soalan lazim;
+- bar butang yang melekat di bawah skrin telefon.
+
+Gambar ialah gambar hiasan CC0/CC BY dari Wikimedia Commons, dipautkan dan tidak
+dimuat turun, dengan kredit di footer. Halaman perlukan internet untuk memaparkannya.
+
 ## Langkah 3: draf mesej (Agent Jualan; tiada apa-apa dihantar)
 
 ```powershell
