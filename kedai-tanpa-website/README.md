@@ -51,6 +51,17 @@ Skrip ini menjana satu fail HTML untuk setiap kedai dalam `data\mockup\`. Setiap
 ada jalur merah "CONTOH", `noindex`, menu dan gambar placeholder, dan butang WhatsApp
 dimatikan. Nombor yang diberi ialah nombor baris dalam CSV.
 
+## Langkah 3: draf mesej (Agent Jualan; tiada apa-apa dihantar)
+
+```powershell
+python draf_mesej.py data\2026-12-19_bangi-kedai-makan-20.csv --nombor 6 11 12 --nama "Nama Anda"
+```
+
+Skrip ini menulis `data\outreach\draf_mesej.md`, yang mengandungi teks mesej, pautan wa.me
+dan skrip balasan. Talian tetap ditanda kerana biasanya tiada WhatsApp. Gambar mockup
+dijana dengan Edge headless pada lebar 500px. Lebar yang lebih kecil akan memotong
+bahagian kanan halaman.
+
 ## Peraturan (jangan langgar)
 
 - **Guna API sahaja.** Jangan scrape laman Google Maps.
