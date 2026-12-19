@@ -62,6 +62,16 @@ dan skrip balasan. Talian tetap ditanda kerana biasanya tiada WhatsApp. Gambar m
 dijana dengan Edge headless pada lebar 500px. Lebar yang lebih kecil akan memotong
 bahagian kanan halaman.
 
+## Papan: lihat semua kedai di satu halaman
+
+```powershell
+python papan.py data\2026-12-19_bangi-kedai-makan-20.csv --nama "Rahman"
+```
+
+Skrip ini menjana `data\papan.html`. Halaman itu memaparkan gambar mockup, rating, status,
+pautan Google Maps, pautan "Semak di Google", draf mesej dan butang yang membuka draf
+WhatsApp. Jana semula selepas mengemas kini CSV.
+
 ## Peraturan (jangan langgar)
 
 - **Guna API sahaja.** Jangan scrape laman Google Maps.
