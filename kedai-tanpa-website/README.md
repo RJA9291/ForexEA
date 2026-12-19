@@ -103,6 +103,21 @@ python pengurus.py data\2026-12-19_bangi-kedai-makan-20.csv
   peringkat jualan, tarikh susulan, permintaan dan tugasan, senarai semak bahan,
   log perbualan dan sandaran JSON.
 
+### Pembantu balasan (Agent Jualan)
+
+Dalam `pengurus.html`, pilih kedai, kemudian tampal balasan pemilik dari WhatsApp. Agent
+mengesan maksud mesej itu, sama ada tanya harga, kata mahal, belum sedia, beri masa,
+setuju, curiga, atau minta berhenti. Ia kemudian mencadangkan jawapan dan langkah closing
+seterusnya.
+
+- **Belum sedia:** agent minta pemilik sendiri pilih masa untuk pitch, dan tidak mendesak.
+- **Pemilik beri masa:** tarikh itu menjadi susulan dan tugasan.
+- **Setuju:** jawapan mengandungi ringkasan tawaran, deposit 50% dan senarai bahan.
+- **Peringkat:** hanya bergerak ke hadapan. "Tolak/Senyap" sentiasa dihormati.
+
+Anda yang semak dan tekan hantar. Pakej dan harga ditetapkan dalam `PAKEJ` dalam
+`pengurus.py`, manakala logik jawapan berada dalam `pembantu_balasan.js`.
+
 ## Pusat Kawalan (dashboard bos)
 
 ```powershell

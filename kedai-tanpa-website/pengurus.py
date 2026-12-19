@@ -16,6 +16,12 @@ from pathlib import Path
 PERINGKAT = ["Baru", "Dihubungi", "Berminat", "Demo/Jumpa", "Setuju & Deposit", "Kumpul Bahan",
              "Bina", "Semakan Pemilik", "Live", "Langganan Aktif", "Tolak/Senyap"]
 
+PAKEJ = [
+    {"nama": "Laman", "setup": 299, "bulan": 39, "isi": "Website, menu & harga, butang WhatsApp, peta dan borang tempahan"},
+    {"nama": "Laman + Pesanan", "setup": 599, "bulan": 99, "isi": "Semua di atas, tambah pesanan QR di meja & bungkus, app pelayan, skrin dapur dan laporan jualan"},
+    {"nama": "Kedai Penuh", "setup": 999, "bulan": 199, "isi": "Semua di atas, tambah pelanggan setia, promosi WhatsApp, katering, stok dan resit"},
+]
+
 SENARAI_SEMAK = {
     "Jualan": ["Hantar mesej pertama", "Follow-up (3 hari selepas)", "Demo/jumpa pemilik",
                "Setuju pakej & harga", "Terima deposit 50%"],
@@ -53,6 +59,9 @@ h2{font-size:20px;margin-bottom:4px}h3{font-size:15px;margin:14px 0 6px}
 .semak label{display:flex;gap:8px;align-items:center;padding:3px 0;font-size:14px}.semak input{width:auto}
 .tugas{display:grid;grid-template-columns:1fr 110px 120px 100px 30px;gap:6px;align-items:center;padding:4px 0;font-size:14px}
 .log div{border-left:3px solid #0f766e;padding:4px 8px;margin:6px 0;font-size:14px;background:#f9fafb}
+.pembantu{background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:12px;margin-top:14px}
+.cip{font-size:12px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #d1d5db;margin:2px}.cip.on{background:#0f766e;color:#fff;border-color:#0f766e}
+.amaran{background:#fef3c7;color:#92400e;border-radius:8px;padding:6px 10px;font-size:13px;margin-top:6px}
 .bar{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:#0f766e}
 @media(max-width:860px){.dua{grid-template-columns:1fr}.tugas{grid-template-columns:1fr 1fr}}
 </style></head><body>
@@ -65,12 +74,12 @@ h2{font-size:20px;margin-bottom:4px}h3{font-size:15px;margin:14px 0 6px}
 <div class="dua"><div class="kad senarai" id="senarai"></div><div class="kad" id="butiran"></div></div>
 </div>
 <script>
-const PERINGKAT = __PERINGKAT__, SEMAK = __SEMAK__, BENIH = __BENIH__;
+const PERINGKAT = __PERINGKAT__, SEMAK = __SEMAK__, BENIH = __BENIH__, PAKEJ = __PAKEJ__, PENGIRIM = __PENGIRIM__;
 const KUNCI = "lk-pengurus";
 let D = JSON.parse(localStorage.getItem(KUNCI) || "null") || {kedai: {}};
-for (const b of BENIH) if (!D.kedai[b.place_id]) D.kedai[b.place_id] = {...b, peringkat: "Baru", semak: {}, tugas: [], log: [], pakej: "", harga: "", susulan: ""};
+for (const b of BENIH) if (D.kedai[b.place_id]) D.kedai[b.place_id].ulasan = b.ulasan; else D.kedai[b.place_id] = {...b, peringkat: "Baru", semak: {}, tugas: [], log: [], pakej: "", harga: "", susulan: ""};
 let tapis = "Semua", pilih = null, paparan = "senarai";
-const hariIni = () => new Date().toISOString().slice(0, 10);
+const hariIni = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 function simpan() { localStorage.setItem(KUNCI, JSON.stringify(D)); render(); }
 function semua() { return Object.values(D.kedai); }
 function peratus(k) { const t = Object.values(SEMAK).flat(); return Math.round(t.filter(x => k.semak[x]).length / t.length * 100); }
@@ -115,6 +124,11 @@ function renderButiran() {
     <div><span class="muted">Yuran bulanan (RM)</span><input value="${esc(k.harga)}" onchange="tukar('harga',this.value)"></div>
     <div><span class="muted">Tarikh susulan</span><input type="date" value="${esc(k.susulan)}" onchange="tukar('susulan',this.value)"></div>
   </div>
+  <div class="pembantu"><h3 style="margin-top:0">💬 Pembantu balasan (Agent Jualan)</h3>
+  <p class="muted">Langkah closing seterusnya: <b>${LANGKAH[k.peringkat] || "-"}</b></p>
+  <textarea id="b-masuk" rows="3" placeholder="Tampal balasan pemilik dari WhatsApp di sini, cth: &quot;Berapa harga? Tapi minggu ni sibuk, isnin pukul 3 boleh&quot;" style="margin-top:6px"></textarea>
+  <button class="u" style="margin-top:6px" onclick="analisis()">Cadangkan jawapan</button>
+  <div id="b-hasil"></div></div>
   <h3>Permintaan & tugasan</h3>
   ${k.tugas.map((t, i) => `<div class="tugas"><span style="${t.siap ? "text-decoration:line-through;color:#9ca3af" : ""}">${esc(t.teks)}</span>
     <span class="pill">${t.siapa}</span><span class="${!t.siap && t.tarikh && t.tarikh < hi ? "lewat" : "muted"}">${t.tarikh || "-"}</span>
@@ -136,6 +150,7 @@ function tambahLog() { const t = document.getElementById("l-teks").value.trim();
 function eksport() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 1)], {type: "application/json"}));
   a.download = `pengurus-laman-kedai-${hariIni()}.json`; a.click(); }
 function importFail(inp) { const f = inp.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (!d.kedai) throw 0; D = d; simpan(); alert("Diimport"); } catch (e) { alert("Fail tidak sah"); } }); }
+__BALAS__
 render();
 </script></body></html>"""
 
@@ -143,13 +158,18 @@ render();
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("csv", type=Path)
+    ap.add_argument("--nama", default="Rahman", help="Nama anda dalam jawapan")
+    ap.add_argument("--syarikat", default="Laman Kedai")
     a = ap.parse_args(argv)
     with open(a.csv, encoding="utf-8-sig") as f:
-        benih = [{"place_id": r["place_id"], "nama": r["nama"], "rating": r["rating"], "telefon": r["telefon"],
+        benih = [{"place_id": r["place_id"], "nama": r["nama"], "rating": r["rating"], "telefon": r["telefon"], "ulasan": r["bil_ulasan"],
                   "alamat": r["alamat"], "maps": r["pautan_maps"]} for r in csv.DictReader(f)]
     html = (HTML.replace("__PERINGKAT__", json.dumps(PERINGKAT, ensure_ascii=False))
                 .replace("__SEMAK__", json.dumps(SENARAI_SEMAK, ensure_ascii=False))
-                .replace("__BENIH__", json.dumps(benih, ensure_ascii=False)))
+                .replace("__BENIH__", json.dumps(benih, ensure_ascii=False))
+                .replace("__PAKEJ__", json.dumps(PAKEJ, ensure_ascii=False))
+                .replace("__PENGIRIM__", json.dumps({"nama": a.nama, "syarikat": a.syarikat}, ensure_ascii=False))
+                .replace("__BALAS__", (Path(__file__).parent / "pembantu_balasan.js").read_text(encoding="utf-8")))
     keluar = Path(__file__).parent / "data" / "pengurus.html"
     keluar.write_text(html, encoding="utf-8")
     print(keluar)
