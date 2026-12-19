@@ -140,8 +140,18 @@
     <div class="kad"><b>Tempahan & pertanyaan katering</b><div id="o-tempah"></div></div>
   </div>
   <div class="kad" style="margin-top:14px">
-    <b>Urus menu</b> <span class="muted">· tukar harga atau tanda habis; terus berubah di laman pelanggan</span>
+    <b>Urus menu</b> <span class="muted">· tambah menu, tukar harga, tanda habis atau buang; terus berubah di laman pelanggan</span>
     <div style="overflow:auto"><table id="o-menu"></table></div>
+    <div style="margin-top:12px;padding-top:12px;border-top:1px dashed #d1d5db">
+      <b>➕ Tambah menu baharu</b>
+      <div style="display:grid;grid-template-columns:2fr 1.4fr 1fr auto;gap:8px;margin-top:8px;align-items:end">
+        <div><label>Nama menu</label><input id="mb-nama" placeholder="cth: Nasi Lemak Ayam" maxlength="40"></div>
+        <div><label>Kategori</label><input id="mb-kat" list="mb-senarai-kat" placeholder="pilih atau taip baharu" maxlength="25"><datalist id="mb-senarai-kat"></datalist></div>
+        <div><label>Harga (RM)</label><input id="mb-harga" type="number" step="0.5" min="0" placeholder="0.00"></div>
+        <button class="btn" onclick="tambahMenu()">Tambah</button>
+      </div>
+      <p class="muted" id="mb-ralat" style="color:#dc2626;margin-top:6px"></p>
+    </div>
   </div>
   <div class="kad" style="margin-top:14px">
     <b>Pelanggan setia</b> <span class="muted">· hanya yang bersetuju terima promosi (PDPA)</span>
@@ -179,6 +189,7 @@ let S, troli = {}, katP = "Semua", katW = "Semua", mejaW = 1;
 const rm = n => "RM" + n.toFixed(2);
 const sekarang = () => Date.now();
 const menuIkut = id => S.menu.find(m => m.id === id);
+const menuAktif = () => S.menu.filter(m => !m.dibuang);
 const jumlah = items => items.reduce((a, i) => a + menuIkut(i.id).harga * i.q, 0);
 function simpan() { localStorage.setItem(KUNCI, JSON.stringify(S)); render(); }
 function toast(t) { const e = document.getElementById("toast"); e.textContent = t; e.style.display = "block"; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = "none", 2200); }
@@ -218,7 +229,7 @@ function hantarOrder(items, meja, sumber, nota, pelanggan) {
 /* ---------- PELANGGAN ---------- */
 function gambarItem(m) { return m.g ? `background-image:url('${m.g}')` : `background:linear-gradient(135deg,#f59e0b,#14532d)`; }
 function kategoriHtml(aktif, fn) {
-  const k = ["Semua", ...new Set(S.menu.map(m => m.kat))];
+  const k = ["Semua", ...new Set(menuAktif().map(m => m.kat))];
   return k.map(x => `<button class="${x === aktif ? "on" : ""}" onclick="${fn}('${x}')">${x}</button>`).join("");
 }
 function setKatP(k) { katP = k; render(); }
@@ -230,7 +241,7 @@ function renderPelanggan() {
   const sel = document.getElementById("p-meja");
   if (!sel.options.length) { sel.innerHTML = Array.from({length: KEDAI.meja}, (_, i) => `<option>${i + 1}</option>`).join("") + "<option>Bungkus</option>"; }
   document.getElementById("p-kat").innerHTML = kategoriHtml(katP, "setKatP");
-  document.getElementById("p-menu").innerHTML = S.menu.filter(m => katP === "Semua" || m.kat === katP).map(m => `
+  document.getElementById("p-menu").innerHTML = menuAktif().filter(m => katP === "Semua" || m.kat === katP).map(m => `
     <div class="kad item ${m.habis ? "habis" : ""}">
       <div class="gam" style="${gambarItem(m)}"></div>
       <b>${m.nama}</b>
@@ -317,7 +328,7 @@ function renderPelayan() {
   document.getElementById("w-meja").innerHTML = Array.from({length: KEDAI.meja}, (_, i) => i + 1).map(m =>
     `<button class="meja ${bilMeja(m).length ? "ada" : ""} ${m === mejaW ? "pilih" : ""} ${mejaSedia.has(String(m)) ? "loceng" : ""}" onclick="mejaW=${m};draf={};render()">${mejaSedia.has(String(m)) ? "🔔 " : ""}Meja ${m}${bilMeja(m).length ? "<br><small>" + rm(bilMeja(m).reduce((a, o) => a + jumlah(o.items), 0)) + "</small>" : ""}</button>`).join("");
   document.getElementById("w-kat").innerHTML = kategoriHtml(katW, "setKatW");
-  document.getElementById("w-menu").innerHTML = S.menu.filter(m => katW === "Semua" || m.kat === katW).map(m =>
+  document.getElementById("w-menu").innerHTML = menuAktif().filter(m => katW === "Semua" || m.kat === katW).map(m =>
     `<button class="kad ${m.habis ? "habis" : ""}" style="text-align:left" ${m.habis ? "disabled" : ""} onclick="draf['${m.id}']=(draf['${m.id}']||0)+1;render()"><b>${m.nama}</b><br><span class="muted">${rm(m.harga)}${m.habis ? " · habis" : ""}</span></button>`).join("");
   const d = Object.entries(draf), bil = bilMeja(mejaW);
   const jumBil = bil.reduce((a, o) => a + jumlah(o.items), 0);
@@ -350,6 +361,23 @@ function renderDapur() {
   }).join("") : '<p class="muted">Tiada pesanan aktif.</p>';
   document.getElementById("d-tunggu").innerHTML = tunggu.length ? `<p class="muted" style="margin-top:14px">⏳ Menunggu pelayan hantar: ${tunggu.map(o => `#${o.no} (${o.meja === "Bungkus" ? "bungkus" : "meja " + o.meja})`).join(", ")}</p>` : "";
 }
+function bersih(s) { return String(s || "").replace(/[<>"'`\\]/g, "").replace(/\s+/g, " ").trim(); }
+function tambahMenu() {
+  const nama = bersih(document.getElementById("mb-nama").value), kat = bersih(document.getElementById("mb-kat").value) || "Lain-lain";
+  const harga = Math.round(parseFloat(document.getElementById("mb-harga").value) * 100) / 100;
+  const ralat = document.getElementById("mb-ralat");
+  if (!nama) { ralat.textContent = "Isi nama menu."; return; }
+  if (!(harga > 0)) { ralat.textContent = "Isi harga lebih daripada RM0."; return; }
+  if (menuAktif().some(m => m.nama.toLowerCase() === nama.toLowerCase())) { ralat.textContent = `"${nama}" sudah ada dalam menu.`; return; }
+  S.menu.push({id: "m" + Date.now().toString(36), kat, nama, harga, g: "", baru: true});
+  ralat.textContent = ""; simpan(); toast(`${nama} ditambah. Pelanggan & pelayan sudah nampak.`);
+  ["mb-nama", "mb-harga"].forEach(id => document.getElementById(id).value = "");
+}
+function buangMenu(i) {
+  const m = S.menu[i];
+  if (!confirm(`Buang "${m.nama}" dari menu? Pesanan lama yang ada menu ini tidak terjejas.`)) return;
+  m.dibuang = true; simpan(); toast(`${m.nama} dibuang dari menu`);
+}
 function statusOrder(no, s) { const o = S.orders.find(x => x.no === no); o.status = s; if (s === "siap") { o.siapPada = sekarang(); toast(`#${no} siap. Pelayan dimaklumkan`); } if (s === "selesai" && o.meja === "Bungkus" && !o.bayar) o.bayar = "Tunai"; simpan(); }
 
 /* ---------- PEMILIK ---------- */
@@ -375,9 +403,11 @@ function renderPemilik() {
     os.slice().reverse().slice(0, 10).map(o => `<tr><td>${o.no}</td><td>${new Date(o.masa).toLocaleTimeString("ms-MY", {hour: "2-digit", minute: "2-digit"})}</td><td>${o.sumber}</td><td>${o.meja}</td><td>${rm(jumlah(o.items))}</td><td><span class="pill ${o.status}">${o.bayar ? "Dibayar" : labelStatus(o.status)}</span></td></tr>`).join("");
   document.getElementById("o-tempah").innerHTML = S.tempahan.map((t, i) => `<div class="row"><span><b>${t.jenis}</b> · ${t.nama} · ${t.pax} orang · ${t.tarikh || "-"}<br><span class="muted">${t.nota || ""} · ${t.tel}</span></span>
     ${t.status === "baru" ? `<button class="btn" onclick="S.tempahan[${i}].status='disahkan';simpan()">Sahkan</button>` : '<span class="pill siap">Disahkan</span>'}</div>`).join("") || '<p class="muted">Tiada.</p>';
-  document.getElementById("o-menu").innerHTML = "<tr><th>Menu</th><th>Kategori</th><th>Harga (RM)</th><th>Stok</th></tr>" + S.menu.map((m, i) =>
-    `<tr><td>${m.nama}</td><td>${m.kat}</td><td><input type="number" step="0.5" value="${m.harga}" style="width:90px" onchange="S.menu[${i}].harga=+this.value||0;simpan()"></td>
-     <td><button class="btn ${m.habis ? "merah" : "alt"}" onclick="S.menu[${i}].habis=!S.menu[${i}].habis;simpan()">${m.habis ? "Habis" : "Ada"}</button></td></tr>`).join("");
+  document.getElementById("mb-senarai-kat").innerHTML = [...new Set(menuAktif().map(m => m.kat))].map(k => `<option value="${esc(k)}">`).join("");
+  document.getElementById("o-menu").innerHTML = "<tr><th>Menu</th><th>Kategori</th><th>Harga (RM)</th><th>Stok</th><th></th></tr>" + S.menu.map((m, i) => m.dibuang ? "" :
+    `<tr><td>${m.nama}${m.baru ? ' <span class="pill siap">Baru</span>' : ""}</td><td>${m.kat}</td><td><input type="number" step="0.5" value="${m.harga}" style="width:90px" onchange="S.menu[${i}].harga=+this.value||0;simpan()"></td>
+     <td><button class="btn ${m.habis ? "merah" : "alt"}" onclick="S.menu[${i}].habis=!S.menu[${i}].habis;simpan()">${m.habis ? "Habis" : "Ada"}</button></td>
+     <td><button class="btn alt" title="Buang menu" onclick="buangMenu(${i})">🗑️</button></td></tr>`).join("");
   document.getElementById("o-pel").innerHTML = S.pelanggan.slice().sort((a, b) => b.lawatan - a.lawatan).map(p =>
     `<div class="row"><span>${p.nama} · ${p.tel}</span><span>${p.lawatan} lawatan</span><span class="pill ${p.setuju ? "siap" : ""}">${p.setuju ? "Setuju promosi" : "Tidak setuju"}</span></div>`).join("") +
     `<p class="muted" style="margin-top:8px">${S.pelanggan.filter(p => p.setuju).length} pelanggan boleh dihantar promosi (contoh: "Teh tarik percuma hari Isnin").</p>`;
