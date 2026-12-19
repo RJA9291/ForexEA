@@ -24,6 +24,10 @@
   .btn { background: var(--utama); color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 700; }
   .btn.alt { background: #e5e7eb; color: #111; }
   .btn.oren { background: var(--aksen); color: #111; }
+  .lencana:empty { display: none; } .lencana { background: #dc2626; color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 12px; margin-left: 4px; animation: denyut 1.2s infinite; }
+  @keyframes denyut { 50% { opacity: .55; } }
+  .sedia { background: #ecfdf5; border: 2px solid #22c55e; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+  .sedia .row { align-items: center; gap: 8px; } .meja.loceng { box-shadow: 0 0 0 3px #22c55e inset; }
   .btn.merah { background: #dc2626; }
   .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #e5e7eb; }
   .pill.baru { background: #fef3c7; color: #92400e; } .pill.masak { background: #dbeafe; color: #1e40af; }
@@ -74,7 +78,7 @@
   <span class="jenama"><svg class="logo-lk" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M6 12l2.5-5h15L26 12" fill="#fbbf24"/><path d="M6 12h20v1.5a3.3 3.3 0 0 1-6.6 0 3.3 3.3 0 0 1-6.8 0 3.3 3.3 0 0 1-6.6 0z" fill="#f97316"/><rect x="8" y="16" width="16" height="10" rx="1.5" fill="#fff"/><rect x="11" y="19" width="4" height="7" fill="#0f766e"/><rect x="17.5" y="19" width="4" height="3.5" rx=".6" fill="#99f6e4"/></svg> Laman Kedai · DEMO</span>
   <div class="tabs">
     <button data-v="pelanggan" class="on">🛒 Pelanggan</button>
-    <button data-v="pelayan">🧑‍🍳 Pelayan</button>
+    <button data-v="pelayan">🧑‍🍳 Pelayan <span id="lencana-pelayan" class="lencana"></span></button>
     <button data-v="dapur">🔥 Dapur</button>
     <button data-v="pemilik">📊 Pemilik</button>
   </div>
@@ -103,9 +107,10 @@
 <!-- PELAYAN -->
 <section class="view" id="v-pelayan"><div class="wrap">
   <h2>Ambil pesanan (pelayan)</h2>
-  <p class="muted" style="margin-bottom:10px">Pilih meja, tekan menu untuk tambah, hantar ke dapur. Kuning = meja ada bil belum bayar.</p>
+  <p class="muted" style="margin-bottom:10px">Pilih meja, tekan menu untuk tambah, hantar ke dapur. Kuning = bil belum bayar. 🔔 hijau = makanan siap untuk dihantar.</p>
   <div class="dua">
     <div>
+      <div id="w-sedia"></div>
       <div class="meja-grid" id="w-meja"></div>
       <div class="kategori" id="w-kat"></div>
       <div class="grid-menu" id="w-menu" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
@@ -119,6 +124,7 @@
   <h2>Skrin dapur</h2>
   <p class="muted" style="margin-bottom:10px">Pesanan dari pelanggan (QR/online) dan pelayan masuk di sini mengikut masa.</p>
   <div class="tiket-grid" id="d-tiket"></div>
+  <div id="d-tunggu"></div>
 </div></section>
 
 <!-- PEMILIK -->
@@ -237,9 +243,9 @@ function renderPelanggan() {
   const saya = JSON.parse(sessionStorage.getItem("lk-order-saya") || "[]");
   const os = S.orders.filter(o => saya.includes(o.no));
   document.getElementById("p-status").innerHTML = os.length ? `<div class="kad"><b>Status pesanan anda</b>${os.map(o =>
-    `<div class="row"><span>#${o.no} · ${o.meja === "Bungkus" ? "Bungkus" : "Meja " + o.meja}</span><span class="pill ${o.status}">${labelStatus(o.status)}</span></div>`).join("")}</div>` : "";
+    `<div class="row"><span>#${o.no} · ${o.meja === "Bungkus" ? "Bungkus" : "Meja " + o.meja}</span><span class="pill ${o.status}">${o.status === "siap" && o.meja === "Bungkus" ? "Siap, ambil di kaunter" : labelStatus(o.status)}</span></div>`).join("")}</div>` : "";
 }
-function labelStatus(s) { return {baru: "Diterima", masak: "Sedang dimasak", siap: "Siap!", selesai: "Selesai"}[s]; }
+function labelStatus(s) { return {baru: "Diterima", masak: "Sedang dimasak", siap: "Siap, pelayan sedang hantar", selesai: "Sudah dihantar"}[s]; }
 function bukaTroli() {
   const items = Object.entries(troli);
   const jum = items.reduce((a, [id, q]) => a + menuIkut(id).harga * q, 0);
@@ -301,8 +307,15 @@ function tutup() { document.getElementById("modal").classList.remove("on"); }
 let draf = {};
 function bilMeja(m) { return S.orders.filter(o => o.meja === String(m) && !o.bayar); }
 function renderPelayan() {
+  const sedia = S.orders.filter(o => o.status === "siap").sort((a, b) => (a.siapPada || a.masa) - (b.siapPada || b.masa));
+  document.getElementById("lencana-pelayan").textContent = sedia.length ? sedia.length : "";
+  document.getElementById("w-sedia").innerHTML = sedia.length ? `<div class="sedia"><b>🔔 Makanan siap, sila hantar (${sedia.length})</b>
+    ${sedia.map(o => { const min = Math.floor((sekarang() - (o.siapPada || o.masa)) / 60000);
+      return `<div class="row"><span><b>#${o.no} · ${o.meja === "Bungkus" ? "BUNGKUS" : "Meja " + o.meja}</b><br><small class="muted">${o.items.map(i => menuIkut(i.id).nama + " ×" + i.q).join(", ")} · siap ${min} min lalu</small></span>
+        <button class="btn" onclick="statusOrder(${o.no},'selesai');toast('#${o.no} sudah dihantar')">${o.meja === "Bungkus" ? "✅ Sudah serah" : "✅ Sudah hantar ke meja"}</button></div>`; }).join("")}</div>` : "";
+  const mejaSedia = new Set(sedia.map(o => o.meja));
   document.getElementById("w-meja").innerHTML = Array.from({length: KEDAI.meja}, (_, i) => i + 1).map(m =>
-    `<button class="meja ${bilMeja(m).length ? "ada" : ""} ${m === mejaW ? "pilih" : ""}" onclick="mejaW=${m};draf={};render()">Meja ${m}${bilMeja(m).length ? "<br><small>" + rm(bilMeja(m).reduce((a, o) => a + jumlah(o.items), 0)) + "</small>" : ""}</button>`).join("");
+    `<button class="meja ${bilMeja(m).length ? "ada" : ""} ${m === mejaW ? "pilih" : ""} ${mejaSedia.has(String(m)) ? "loceng" : ""}" onclick="mejaW=${m};draf={};render()">${mejaSedia.has(String(m)) ? "🔔 " : ""}Meja ${m}${bilMeja(m).length ? "<br><small>" + rm(bilMeja(m).reduce((a, o) => a + jumlah(o.items), 0)) + "</small>" : ""}</button>`).join("");
   document.getElementById("w-kat").innerHTML = kategoriHtml(katW, "setKatW");
   document.getElementById("w-menu").innerHTML = S.menu.filter(m => katW === "Semua" || m.kat === katW).map(m =>
     `<button class="kad ${m.habis ? "habis" : ""}" style="text-align:left" ${m.habis ? "disabled" : ""} onclick="draf['${m.id}']=(draf['${m.id}']||0)+1;render()"><b>${m.nama}</b><br><span class="muted">${rm(m.harga)}${m.habis ? " · habis" : ""}</span></button>`).join("");
@@ -324,18 +337,20 @@ function bayar(cara) { bilMeja(mejaW).forEach(o => { o.bayar = cara; }); simpan(
 
 /* ---------- DAPUR ---------- */
 function renderDapur() {
-  const aktif = S.orders.filter(o => ["baru", "masak", "siap"].includes(o.status)).sort((a, b) => a.masa - b.masa);
+  const aktif = S.orders.filter(o => ["baru", "masak"].includes(o.status)).sort((a, b) => a.masa - b.masa);
+  const tunggu = S.orders.filter(o => o.status === "siap");
   document.getElementById("d-tiket").innerHTML = aktif.length ? aktif.map(o => {
     const min = Math.floor((sekarang() - o.masa) / 60000);
-    const seterus = {baru: ["masak", "Mula masak"], masak: ["siap", "Siap"], siap: ["selesai", "Sudah dihantar"]}[o.status];
+    const seterus = {baru: ["masak", "Mula masak"], masak: ["siap", "Siap, panggil pelayan"]}[o.status];
     return `<div class="kad tiket ${o.status}"><div class="row"><b>#${o.no} · ${o.meja === "Bungkus" ? "BUNGKUS" : "Meja " + o.meja}</b><span class="masa" style="color:${min > 15 ? "#dc2626" : "#111"}">${min} min</span></div>
       <div class="muted">${o.sumber}</div>
       ${o.items.map(i => `<div class="row"><span>${menuIkut(i.id).nama}</span><b>×${i.q}</b></div>`).join("")}
       ${o.nota ? `<p style="color:#b45309;font-weight:700;margin:6px 0">📝 ${o.nota}</p>` : ""}
       <button class="btn" style="width:100%;margin-top:6px" onclick="statusOrder(${o.no},'${seterus[0]}')">${seterus[1]}</button></div>`;
   }).join("") : '<p class="muted">Tiada pesanan aktif.</p>';
+  document.getElementById("d-tunggu").innerHTML = tunggu.length ? `<p class="muted" style="margin-top:14px">⏳ Menunggu pelayan hantar: ${tunggu.map(o => `#${o.no} (${o.meja === "Bungkus" ? "bungkus" : "meja " + o.meja})`).join(", ")}</p>` : "";
 }
-function statusOrder(no, s) { const o = S.orders.find(x => x.no === no); o.status = s; if (s === "selesai" && o.meja === "Bungkus" && !o.bayar) o.bayar = "Tunai"; simpan(); }
+function statusOrder(no, s) { const o = S.orders.find(x => x.no === no); o.status = s; if (s === "siap") { o.siapPada = sekarang(); toast(`#${no} siap. Pelayan dimaklumkan`); } if (s === "selesai" && o.meja === "Bungkus" && !o.bayar) o.bayar = "Tunai"; simpan(); }
 
 /* ---------- PEMILIK ---------- */
 function renderPemilik() {
