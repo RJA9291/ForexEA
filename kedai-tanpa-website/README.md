@@ -1,0 +1,62 @@
+# Kedai Tanpa Website: MVP langkah 1 (Agent Pencari)
+
+Skrip ini menyenaraikan kedai di satu kawasan yang ada rating dan ulasan yang baik
+tetapi tiada website sendiri. Hasilnya ditulis sebagai CSV ke `data/`.
+
+## Persediaan (sekali sahaja, dibuat oleh anda)
+
+1. Buka https://console.cloud.google.com, buat projek baharu dan aktifkan **billing**.
+   Kad diperlukan, tetapi 1,000 carian sebulan adalah percuma.
+2. Pergi ke *APIs & Services → Library*, cari **Places API (New)** dan tekan Enable.
+3. Pergi ke *Credentials → Create credentials → API key*. Hadkan kunci itu kepada
+   "Places API (New)" sahaja.
+4. Untuk keselamatan, set *Budgets & alerts* kepada USD 1.
+5. Simpan kunci dalam PowerShell (jangan tulis kunci dalam mana-mana fail repo):
+
+```powershell
+[Environment]::SetEnvironmentVariable("GOOGLE_PLACES_API_KEY", "TAMPAL_KUNCI_DI_SINI", "User")
+```
+
+Tutup dan buka semula terminal selepas itu.
+
+## Guna
+
+```powershell
+python cari_kedai.py "kedai makan di Bangi"
+```
+
+| Pilihan | Default | Maksud |
+|---|---|---|
+| `--min-rating` | 4.2 | Rating minimum |
+| `--min-ulasan` | 50 | Bilangan ulasan minimum (tanda kedai itu laris) |
+| `--had` | 20 | Bilangan kedai maksimum dalam senarai |
+| `--tanpa-sosial` | mati | Buang kedai yang hanya ada pautan FB, IG atau Linktree |
+| `--halaman` | 3 | 1 hingga 3 halaman x 20 hasil. Setiap halaman dikira sebagai satu panggilan API |
+
+Satu carian penuh menggunakan sehingga 3 panggilan daripada kuota 1,000 percuma sebulan.
+
+Kolum CSV: `place_id, nama, jenis, rating, bil_ulasan, status_website,
+pautan_sedia_ada, telefon, alamat, pautan_maps, status_jualan, tarikh_hubungi, nota`.
+Lajur `status_website` ialah `tiada` (tiada pautan langsung) atau `sosial_sahaja`
+(hanya FB, IG dan seumpamanya). Kemas kini `status_jualan` sendiri, contohnya
+baru, dihubungi, berminat, tolak, beli.
+
+## Peraturan (jangan langgar)
+
+- **Guna API sahaja.** Jangan scrape laman Google Maps.
+- **Data sementara.** Terma Google hanya membenarkan `place_id` disimpan kekal. Padam
+  CSV dalam masa 30 hari, atau jalankan skrip semula untuk data baharu. Folder `data/`
+  sengaja tidak dimasukkan ke git kerana ia mengandungi nombor telefon (PDPA).
+- **Semak sendiri.** Medan website yang kosong dalam Google tidak bermakna kedai itu
+  tiada website. Google dulu sebelum hubungi.
+- **Mesej dihantar oleh anda sendiri**, satu demi satu, 5 hingga 10 sehari. Nyatakan
+  dari mana anda dapat nombor itu dan beri pilihan "balas STOP". Padam data kedai yang
+  minta berhenti.
+- **Contoh website kekal peribadi:** bertanda "CONTOH", ditetapkan `noindex`, tanpa
+  logo atau gambar dari Google Maps, dan tidak didaftarkan dengan domain atas nama kedai.
+
+## Ujian luar talian
+
+```powershell
+python -m unittest -v test_cari_kedai
+```

@@ -1,0 +1,4 @@
+# Senarai kedai mengandungi nombor telefon (PDPA) dan kandungan Places
+# yang tidak boleh disimpan kekal; jangan masuk ke git.
+data/
+.env

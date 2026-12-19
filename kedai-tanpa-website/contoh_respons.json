@@ -1,0 +1,12 @@
+{
+  "places": [
+    {"id": "A1", "displayName": {"text": "Restoran Tiada Web"}, "rating": 4.6, "userRatingCount": 320, "businessStatus": "OPERATIONAL", "nationalPhoneNumber": "03-0000 0001", "formattedAddress": "Jalan Contoh 1", "googleMapsUri": "https://maps.google.com/?cid=1"},
+    {"id": "A2", "displayName": {"text": "Kedai FB Sahaja"}, "rating": 4.4, "userRatingCount": 150, "businessStatus": "OPERATIONAL", "websiteUri": "https://www.facebook.com/kedaifb"},
+    {"id": "A3", "displayName": {"text": "Kafe Ada Website"}, "rating": 4.8, "userRatingCount": 900, "businessStatus": "OPERATIONAL", "websiteUri": "https://kafe-contoh.com.my"},
+    {"id": "A4", "displayName": {"text": "Rating Rendah"}, "rating": 3.9, "userRatingCount": 500, "businessStatus": "OPERATIONAL"},
+    {"id": "A5", "displayName": {"text": "Ulasan Sikit"}, "rating": 4.9, "userRatingCount": 12, "businessStatus": "OPERATIONAL"},
+    {"id": "A6", "displayName": {"text": "Sudah Tutup"}, "rating": 4.7, "userRatingCount": 400, "businessStatus": "CLOSED_PERMANENTLY"},
+    {"id": "A1", "displayName": {"text": "Restoran Tiada Web (pendua)"}, "rating": 4.6, "userRatingCount": 320, "businessStatus": "OPERATIONAL"},
+    {"id": "A7", "displayName": {"text": "Gerai Linktree"}, "rating": 4.3, "userRatingCount": 60, "businessStatus": "OPERATIONAL", "websiteUri": "linktr.ee/gerai"}
+  ]
+}
