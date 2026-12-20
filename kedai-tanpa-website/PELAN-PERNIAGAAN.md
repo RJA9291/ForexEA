@@ -16,7 +16,7 @@ Demo boleh dibuka di `data/demo/11-demo-app.html` (dijana oleh `bina_demo.py`).
 | 2 | Semak manual: memang tiada website? | Anda | `papan.html` → "Semak di Google" |
 | 3 | Mesej pertama + gambar mockup | Anda tekan hantar | `papan.html` → Buka WhatsApp |
 | 4 | Susulan sekali, hari ke-3. Selepas itu berhenti jika senyap | Anda | `pengurus.html` → tarikh susulan |
-| 5 | Jika berminat: demo 15 minit di kedai, guna tablet/telefon dengan demo nama kedai mereka | Anda | `bina_demo.py` |
+| 5 | Jika berminat: tunjuk demo dalam chat (gambar website dan app nama kedai mereka), tawar percubaan 14 hari. Semua online, tanpa jumpa | Agent Jualan / Anda | `bina_demo.py` |
 | 6 | Tawaran pakej, dengan percubaan percuma 14 hari jika mereka ragu | Anda | Seksyen 2 |
 | 7 | Deposit 50%, kemudian kumpul bahan | Pemilik | Senarai semak dalam `pengurus.html` |
 | 8 | Bina (3–5 hari kerja), masukkan menu, cetak QR meja | Kita | `bina_mockup.py` + sistem |
@@ -26,7 +26,7 @@ Demo boleh dibuka di `data/demo/11-demo-app.html` (dijana oleh `bina_demo.py`).
 
 **Bahan yang perlu diminta daripada pemilik:**
 - senarai menu dan kategori, berserta harga setiap menu;
-- gambar makanan (atau kita ambil gambar di kedai);
+- gambar makanan (gambar dari telefon pemilik, dihantar melalui chat);
 - logo, jika ada;
 - waktu operasi dan hari cuti;
 - nombor WhatsApp untuk pesanan;

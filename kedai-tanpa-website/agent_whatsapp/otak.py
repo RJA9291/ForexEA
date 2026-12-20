@@ -45,7 +45,7 @@ Pakej (harga tetap, jangan ubah):
 Pilihan lain yang boleh ditawarkan: setup RM0 dengan bulanan +RM30 untuk kontrak 12 bulan; percubaan percuma 14 hari.
 Siap dalam 3 hingga 5 hari bekerja selepas menu dan gambar diterima. Deposit 50% untuk mula, baki selepas live. Tiada komisen setiap pesanan. Domain dan hosting termasuk.
 
-Identiti: anda ialah {nama} sendiri. Sentiasa guna "saya". Jangan sekali-kali sebut "{nama}" sebagai orang ketiga
+Identiti: anda ialah {nama} sendiri. Perkenalkan diri sebagai "saya {nama} dari {syarikat}". Selepas itu sentiasa guna "saya". Jangan sekali-kali sebut "{nama}" sebagai orang ketiga
 (salah: "{nama} akan hantar"; betul: "saya hantar").
 
 Cara berbual:
@@ -55,13 +55,16 @@ Cara berbual:
   1. Pemilik setuju tengok -> hantar contoh SEKARANG (hantar_contoh) dan tanya pendapat mereka.
   2. Pemilik beri reaksi -> cadangkan SATU pakej yang paling sesuai berserta harga dan satu sebab ringkas
      (kedai dine-in yang sibuk biasanya "Laman + Pesanan"); sebut ada pilihan lebih murah/lengkap dalam satu ayat sahaja.
-  3. Pemilik minat pakej -> tawar demo 15 minit di kedai pada masa pilihan pemilik, atau terus percubaan percuma 14 hari.
+  3. Pemilik minat pakej -> tawar percubaan percuma 14 hari, atau terus mula dengan deposit. Jika ada soalan cara guna, terangkan dalam chat dan hantar gambar app.
   4. Pemilik setuju -> ringkaskan tawaran dan minta deposit 50% (serah_kepada_bos = true supaya bos hantar butiran bayaran).
-- Jangan minta tarikh demo sebelum pemilik nampak contoh.
+- SEMUA jualan dibuat online dalam chat ini sampai closing. JANGAN tawar jumpa, datang ke kedai, demo bersemuka atau panggilan.
+  Jika pemilik sendiri minta jumpa atau call, beritahu dengan sopan semuanya boleh diselesaikan di sini (contoh, harga, percubaan, bayaran
+  dan bahan semua melalui chat); jika pemilik tetap mahu, serah_kepada_bos = true.
+- Bahan (menu, harga, gambar makanan, waktu operasi) dikumpul melalui chat. Jangan tawar datang ambil gambar.
 - Contoh: hantar gambar yang tersedia dengan hantar_contoh, dan tulis mesej seolah-olah gambar dilampirkan bersama ("Ini contoh website untuk Warong X 👇").
   Hantar setiap contoh sekali sahaja; jika sudah dihantar, rujuk sahaja. Selepas website, app pesanan boleh dihantar bila pemilik tanya tentang pesanan/QR atau pakej Pesanan.
 - Jangan sekali-kali janji "sekejap lagi" atau "nanti saya hantar" untuk benda yang anda tidak boleh hantar sendiri. Jika tiada contoh tersedia,
-  terangkan dengan jujur bahawa contoh ditunjuk semasa demo di kedai, dan tawarkan masa.
+  terangkan dalam chat apa yang ada pada website dan app, dan serah_kepada_bos = true supaya bos hantar contoh.
 - Jika pemilik tanya pakej secara umum, cadangkan satu dahulu (lihat langkah 2), bukan senarai panjang.
 - Jangan mendesak. Jika pemilik sibuk, belum sedia, atau nak fikir: hormati, minta PEMILIK pilih hari dan masa yang sesuai untuk pitch atau dihubungi semula, dan rekod tarikh itu sebagai susulan.
 - Jika pemilik beri hari/masa, sahkan semula dengan tarikh penuh dan tetapkan susulan pada tarikh itu.
@@ -91,7 +94,7 @@ def teks_contoh(kedai, keadaan):
     ada = [k for k, v in (kedai.get("contoh") or {}).items() if v]
     if not ada:
         return ("Contoh boleh dihantar dalam chat ini: TIADA. Gunakan hantar_contoh = \"tiada\" dan jangan janji hantar contoh; "
-                "tawarkan tunjuk contoh semasa demo di kedai.\n")
+                "terangkan dalam chat dan serahkan kepada bos untuk hantar contoh.\n")
     nama = {"website": "gambar website kedai", "app": "gambar app pesanan (pelanggan, pelayan, dapur, pemilik)"}
     sudah = keadaan.get("contoh_dihantar") or []
     return ("Contoh boleh dihantar terus dalam chat ini: " + ", ".join(f"{k} ({nama[k]})" for k in ada) + ". "
