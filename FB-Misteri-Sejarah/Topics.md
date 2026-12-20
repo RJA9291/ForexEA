@@ -6,7 +6,12 @@ Keputusan pemilik 2026-12-01: JANGAN sentuh Kesultanan Johor yang ada sekarang (
 sultan/TMJ, istana, isu semasa). Sejarah Johor sebelum dinasti sekarang (era Johor-Riau, sebelum Temenggong
 Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja sekarang.
 
-## Senarai menunggu (Nusantara)
+Keputusan pemilik 2026-12-20: mulai Reel 20, fokus JOHOR SAHAJA ("nak focus johor saja"). Topik Nusantara lain ditangguh.
+
+## Senarai menunggu (Johor)
+- Bukit Kepong 1950: balai polis yang enggan menyerah (Reel 20)
+
+## Nusantara (DITANGGUH sejak 2026-12-20)
 - Trowulan: ibu kota Majapahit yang tertimbus
 - Borobudur: candi gergasi yang tertimbus abu gunung berapi
 
