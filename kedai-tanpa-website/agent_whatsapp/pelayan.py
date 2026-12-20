@@ -81,7 +81,9 @@ def catat(tindakan, butiran):
         print("log gagal:", e)
 
 
-LABEL_CONTOH = {"website": "gambar contoh website", "app": "gambar contoh app pesanan"}
+LABEL_CONTOH = {"website": "gambar contoh website", "app": "gambar contoh app pesanan",
+                "demo": "gambar demo app dengan data rekaan (skrin pelayan, dapur, papan pemilik)"}
+KAPSYEN = {"website": "Contoh website", "app": "Contoh app pesanan", "demo": "Demo (data rekaan)"}
 
 
 def kandungan(m):
@@ -120,11 +122,13 @@ def proses_mesej(wa_id, msg_id, teks, fikir=None, hantar=None, dibenarkan=None, 
         lampiran = []
         if hasil["balas"]:
             hantar(wa_id, hasil["balas"])
-            pilih = {"website": ["website"], "app": ["app"], "kedua": ["website", "app"]}.get(hasil.get("hantar_contoh"), [])
+            pilih = {"website": ["website"], "app": ["app"], "kedua": ["website", "app"], "demo": ["demo"]}.get(hasil.get("hantar_contoh"), [])
             contoh = p["kedai"].get("contoh") or {}
             for k in pilih:
-                if hantar_gambar and contoh.get(k) and Path(contoh[k]).is_file():
-                    hantar_gambar(wa_id, contoh[k], f"Contoh {'website' if k == 'website' else 'app pesanan'}: {p['kedai'].get('nama', '')}")
+                fail = [f for f in ([contoh[k]] if isinstance(contoh.get(k), str) else contoh.get(k) or []) if f and Path(f).is_file()]
+                if hantar_gambar and fail:
+                    for f in fail:
+                        hantar_gambar(wa_id, f, f"{KAPSYEN[k]}: {p['kedai'].get('nama', '')}")
                     lampiran.append(k)
             if lampiran:
                 p["keadaan"]["contoh_dihantar"] = sorted(set(p["keadaan"].get("contoh_dihantar", [])) | set(lampiran))

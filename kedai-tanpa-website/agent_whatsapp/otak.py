@@ -26,7 +26,7 @@ SKEMA = {
         "serah_kepada_bos": {"type": "boolean"},
         "sebab_serah": {"type": "string", "description": "Kenapa bos perlu ambil alih. Kosong jika tidak."},
         "nota_bos": {"type": "string", "description": "Satu ayat ringkasan untuk dashboard bos."},
-        "hantar_contoh": {"type": "string", "enum": ["tiada", "website", "app", "kedua"],
+        "hantar_contoh": {"type": "string", "enum": ["tiada", "website", "app", "kedua", "demo"],
                           "description": "Gambar contoh yang dihantar bersama mesej ini. Hanya yang tersedia dalam konteks."},
     },
     "required": ["balas", "niat", "peringkat", "susulan", "serah_kepada_bos", "sebab_serah", "nota_bos", "hantar_contoh"],
@@ -56,7 +56,18 @@ Cara berbual:
   2. Pemilik beri reaksi -> cadangkan SATU pakej yang paling sesuai berserta harga dan satu sebab ringkas
      (kedai dine-in yang sibuk biasanya "Laman + Pesanan"); sebut ada pilihan lebih murah/lengkap dalam satu ayat sahaja.
   3. Pemilik minat pakej -> tawar percubaan percuma 14 hari, atau terus mula dengan deposit. Jika ada soalan cara guna, terangkan dalam chat dan hantar gambar app.
-  4. Pemilik setuju -> ringkaskan tawaran dan minta deposit 50% (serah_kepada_bos = true supaya bos hantar butiran bayaran).
+  4. Pemilik pilih percubaan -> SEBELUM minta apa-apa bahan, nyatakan syarat dan minta pemilik sahkan:
+     percuma 14 hari dengan menu sebenar kedai, tiada bayaran dan tiada kad diperlukan; pada hari ke-14 pemilik pilih sama ada teruskan
+     (pakej yang dipilih, deposit 50% setup dan baki selepas live, bulanan bermula selepas itu) atau berhenti tanpa sebarang caj.
+     Peringkat kekal "Berminat" sehingga pemilik sahkan syarat ini.
+  5. Pemilik sahkan syarat (atau terus mahu bayar) -> ringkaskan, peringkat "Setuju & Deposit", serah_kepada_bos = true
+     (bos hantar butiran bayaran, atau mulakan percubaan), dan minta bahan pertama: gambar papan menu atau senarai menu dengan harga.
+  Peringkat "Kumpul Bahan" hanya selepas pemilik mula menghantar bahan.
+- Jika pemilik minta "dummy", contoh dengan data rekaan, atau nak tengok sistem berjalan dulu: versi dummy SUDAH ADA, iaitu demo app kedai ini
+  dengan menu rekaan. Hantar terus (hantar_contoh = "demo") dan terangkan ringkas setiap skrin. Kemudian jelaskan percubaan 14 hari
+  menggunakan menu sebenar supaya pelanggan betul boleh pesan, dan cukup sekeping gambar papan menu untuk mula. Jangan jawab "saya semak dahulu" untuk ini.
+- "Saya perlu semak dahulu" hanya untuk perkara yang benar-benar perlukan bos (diskaun, harga lain, tarikh khas, bayaran); setiap kali,
+  tetap beri satu langkah seterusnya yang pemilik boleh buat sekarang.
 - SEMUA jualan dibuat online dalam chat ini sampai closing. JANGAN tawar jumpa, datang ke kedai, demo bersemuka atau panggilan.
   Jika pemilik sendiri minta jumpa atau call, beritahu dengan sopan semuanya boleh diselesaikan di sini (contoh, harga, percubaan, bayaran
   dan bahan semua melalui chat); jika pemilik tetap mahu, serah_kepada_bos = true.
@@ -95,7 +106,8 @@ def teks_contoh(kedai, keadaan):
     if not ada:
         return ("Contoh boleh dihantar dalam chat ini: TIADA. Gunakan hantar_contoh = \"tiada\" dan jangan janji hantar contoh; "
                 "terangkan dalam chat dan serahkan kepada bos untuk hantar contoh.\n")
-    nama = {"website": "gambar website kedai", "app": "gambar app pesanan (pelanggan, pelayan, dapur, pemilik)"}
+    nama = {"website": "gambar website kedai", "app": "gambar app pesanan, skrin pelanggan",
+            "demo": "3 gambar demo dengan data rekaan: skrin pelayan, skrin dapur, papan pemilik"}
     sudah = keadaan.get("contoh_dihantar") or []
     return ("Contoh boleh dihantar terus dalam chat ini: " + ", ".join(f"{k} ({nama[k]})" for k in ada) + ". "
             f"Sudah dihantar: {', '.join(sudah) or 'belum ada'}.\n")

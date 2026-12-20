@@ -81,6 +81,21 @@ class UjiTelegram(unittest.TestCase):
         urus(kemas("cantik", mid=3))
         self.assertIn("[Dilampirkan: gambar contoh website]", self.fikir.call_args[0][0][-2]["content"])
 
+    def test_hantar_demo_banyak_gambar(self):
+        fail = []
+        for n in ("a", "b", "c"):
+            f = Path(self.tmp.name) / f"{n}.png"; f.write_bytes(b"png"); fail.append(str(f))
+        kedai = {**KEDAI, "contoh": {"website": "", "app": "", "demo": fail}}
+        dihantar = []
+        self.fikir.return_value = {**HASIL, "hantar_contoh": "demo"}
+        urus = lambda u: telegram.urus_kemas_kini(u, "123456", kedai, self.fikir, self.hantar,
+                                                  lambda c, f, k: dihantar.append(f))
+        urus(kemas("/mula 123456", mid=1))
+        urus(kemas("dummy boleh?", mid=2))
+        self.assertEqual(dihantar, fail)
+        p = pelayan.baca_perbualan("555", telegram.FOLDER)
+        self.assertEqual(p["sejarah"][-1]["lampiran"], ["demo"])
+
     def test_amaran_bos_tidak_berulang(self):
         log = []
         self.fikir.return_value = {**HASIL, "serah_kepada_bos": True, "sebab_serah": "minta diskaun"}

@@ -85,7 +85,8 @@ def cari_contoh(nombor):
     data = AKAR / "data"
     web = sorted((data / "mockup").glob(f"{nombor:02d}-*-depan.png")) or sorted((data / "mockup").glob(f"{nombor}-*-depan.png"))
     app = data / "demo" / f"{nombor:02d}-demo-app.png"
-    return {"website": str(web[0]) if web else "", "app": str(app) if app.is_file() else ""}
+    demo = [str(f) for v in ("pelayan", "dapur", "pemilik") if (f := data / "demo" / f"{nombor:02d}-demo-{v}.png").is_file()]
+    return {"website": str(web[0]) if web else "", "app": str(app) if app.is_file() else "", "demo": demo}
 
 
 def set_semula(chat_id, kedai):
