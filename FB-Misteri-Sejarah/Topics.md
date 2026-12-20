@@ -9,6 +9,7 @@ Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja 
 Keputusan pemilik 2026-12-20: mulai Reel 20, fokus JOHOR SAHAJA ("nak focus johor saja"). Topik Nusantara lain ditangguh.
 
 ## Senarai menunggu (Johor)
+- Kapal karam Desaru: kapal dagang China tanpa nama, c.1845 (Reel 21)
 
 ## Nusantara (DITANGGUH sejak 2026-12-20)
 - Trowulan: ibu kota Majapahit yang tertimbus
