@@ -9,7 +9,6 @@ Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja 
 Keputusan pemilik 2026-12-20: mulai Reel 20, fokus JOHOR SAHAJA ("nak focus johor saja"). Topik Nusantara lain ditangguh.
 
 ## Senarai menunggu (Johor)
-- Bukit Kepong 1950: balai polis yang enggan menyerah (Reel 20)
 
 ## Nusantara (DITANGGUH sejak 2026-12-20)
 - Trowulan: ibu kota Majapahit yang tertimbus
@@ -45,3 +44,4 @@ Keputusan pemilik 2026-12-20: mulai Reel 20, fokus JOHOR SAHAJA ("nak focus joho
 - Reel 17: Parit Sulong 1942: tentera cedera dibunuh, mayat tak pernah ditemui (TERSIAR 2026-12-17 21:00 MYT, https://www.facebook.com/reel/2115770145725240; komen buku 2026-12-18 + playlist 2026-12-18)
 - Reel 18: Gua Niah: tengkorak 40,000 tahun di Sarawak (TERSIAR 2026-12-19 21:00 MYT, https://www.facebook.com/reel/1179248394586997; komen buku 2026-12-19 + playlist 2026-12-19)
 - Reel 19: Langkasuka: kerajaan Melayu purba yang hilang, Kedah atau Pattani? (TERSIAR 2026-12-20 21:00 MYT, https://www.facebook.com/reel/1043250182165850; komen buku 2026-12-20 + playlist 2026-12-20)
+- Reel 20: Bukit Kepong 1950: balai polis yang enggan menyerah (DIJADUALKAN 2026-12-21 21:00 MYT, Uplika post_050d85905903499f; komen buku belum: Shopee log keluar)
