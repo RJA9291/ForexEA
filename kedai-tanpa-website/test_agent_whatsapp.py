@@ -91,6 +91,44 @@ class UjiAgentWhatsApp(unittest.TestCase):
         finally:
             srv.shutdown()
 
+    def test_mod_iklan_balas_lead_baru(self):
+        def fikir(sejarah, kedai, keadaan):
+            self.assertEqual(kedai["sumber"], "iklan")
+            return {"balas": "Terima kasih Tuan!", "niat": "lead", "peringkat": "Berminat", "susulan": "", "serah_kepada_bos": True,
+                    "sebab_serah": "Bina contoh website khas", "nota_bos": "lead iklan", "hantar_contoh": "website",
+                    "nama_kedai": "Kedai Pak Ali, Bangi"}
+        gambar = []
+        with mock.patch.dict(os.environ, {"WA_MOD_IKLAN": "1"}), mock.patch.object(pelayan.Path, "is_file", lambda self: True):
+            pelayan.proses_mesej("60188888888", "m1", "nak contoh website", fikir, self.hantar,
+                                 hantar_gambar=lambda ke, f, k: gambar.append(k))
+        self.assertEqual(self.dihantar, [("60188888888", "Terima kasih Tuan!")])
+        self.assertEqual(gambar, ["Contoh website: kedai rekaan, data rekaan"])
+        self.assertEqual(pelayan.baca_perbualan("60188888888")["kedai"]["nama"], "Kedai Pak Ali, Bangi")
+
+    def test_had_balasan_harian(self):
+        fikir, panggil = otak_palsu()
+        with mock.patch.object(pelayan, "HAD_BALAS_SEHARI", 2):
+            for i in range(3):
+                pelayan.proses_mesej("60111111111", f"m{i}", "hi", fikir, self.hantar)
+        self.assertEqual(len(panggil), 2)
+        self.assertEqual(len(pelayan.baca_perbualan("60111111111")["sejarah"]), 5)
+
+    def test_teks_mesej_gambar(self):
+        self.assertEqual(pelayan.teks_mesej({"type": "text", "text": {"body": "hi"}}), "hi")
+        self.assertIn("gambar: menu", pelayan.teks_mesej({"type": "image", "image": {"caption": "menu"}}))
+        self.assertEqual(pelayan.teks_mesej({"type": "reaction"}), "")
+        t = pelayan.teks_mesej({"type": "image", "from": "60111111111", "image": {"id": "123"}}, lambda i, w, m: "data/wa/media/x.jpg")
+        self.assertIn("data/wa/media/x.jpg", t)
+
+    def test_bos_ambil_alih_agent_diam(self):
+        fikir, panggil = otak_palsu()
+        p = pelayan.baca_perbualan("60111111111")
+        p["bos_ambil_alih"] = True
+        pelayan.simpan_perbualan(p)
+        self.assertIsNone(pelayan.proses_mesej("60111111111", "m1", "bila boleh siap?", fikir, self.hantar))
+        self.assertEqual((panggil, self.dihantar), ([], []))
+        self.assertEqual(pelayan.baca_perbualan("60111111111")["sejarah"][-1]["content"], "bila boleh siap?")
+
 
 if __name__ == "__main__":
     unittest.main()

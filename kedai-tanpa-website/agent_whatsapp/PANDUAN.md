@@ -100,3 +100,61 @@ Sejarah disimpan dalam `data\tg\` (gitignored).
 - **Mesej pertama kepada kedai** mesti menggunakan templat yang diluluskan Meta, atau dihantar sendiri oleh anda. Mesej pemasaran automatik kepada orang yang belum bersetuju melanggar polisi WhatsApp.
 - **Kos mesej** dikenakan oleh Meta mengikut kategori. Rujuk halaman harga rasmi Meta.
 - **Pelayan yang hidup 24 jam**, sama ada hosting atau komputer yang sentiasa terpasang.
+
+## Mod iklan: nombor khas Laman Kedai (SIM baru)
+
+Lead dari iklan Facebook mesej kita dahulu, jadi agent boleh membalas mereka secara automatik
+sampai closing. Agent tidak pernah memulakan perbualan dengan orang yang belum mesej.
+
+### A. Sediakan nombor (anda yang buat, sekali sahaja)
+1. **Beli SIM prabayar baru** atas nama anda dan aktifkan. Pastikan nombor itu boleh terima SMS dan panggilan.
+   **Jangan daftar WhatsApp biasa atau WhatsApp Business app pada nombor ini.** Nombor untuk Cloud API mesti
+   bebas daripada app WhatsApp.
+2. **Page Facebook "Laman Kedai"**: cipta Page (boleh kosong), letak gambar profil.
+3. **business.facebook.com**: cipta Business portfolio "Laman Kedai" dan tambah Page tadi.
+4. **developers.facebook.com** → Create App → Business → pilih portfolio tadi → tambah produk **WhatsApp**.
+5. WhatsApp → **API Setup** → **Add phone number**:
+   - Display name: `Laman Kedai` (Meta akan semak nama ini).
+   - Kategori: Professional services.
+   - Pengesahan: pilih **SMS**. Jika SMS tidak sampai, pilih **Voice call**.
+6. **Token tetap**: Business settings → Users → **System users** → Add (Admin) → Assign assets (app tadi) →
+   **Generate token** dengan kebenaran `whatsapp_business_messaging` dan `whatsapp_business_management`.
+7. **Kaedah bayaran** dalam WhatsApp Manager. Setahu saya, balasan dalam tetingkap layanan pelanggan
+   (pelanggan mesej dahulu) adalah percuma; semak halaman harga Meta untuk kadar semasa.
+8. **Pautkan nombor ke Page**: Page → Settings → Linked accounts → WhatsApp → nombor baru.
+   Iklan "Send WhatsApp message" akan terus ke nombor ini.
+
+### B. Simpan rahsia (PowerShell anda, bukan dalam chat)
+```powershell
+setx WA_TOKEN "token-system-user"
+setx WA_PHONE_NUMBER_ID "phone-number-id-nombor-baru"
+setx WA_APP_SECRET "app-secret"
+setx WA_VERIFY_TOKEN "teks-rahsia-pilihan-anda"
+setx WA_MOD_IKLAN "1"
+```
+Tutup dan buka semula PowerShell selepas `setx`.
+
+### C. Hidupkan agent
+Langkah 4 dan 5 di atas (pelayan + cloudflared + webhook). Dalam mod iklan, `WA_NOMBOR_DIBENARKAN` tidak diperlukan.
+Alamat `trycloudflare` berubah setiap kali cloudflared dimulakan semula, jadi webhook di Meta perlu dikemas kini.
+Untuk jalan 24 jam, guna terowong bernama Cloudflare atau hosting.
+
+### D. Uji sebelum iklan dihidupkan
+Dari telefon peribadi anda, mesej nombor baru: "Hai Laman Kedai, saya nak contoh website percuma."
+Agent sepatutnya: perkenal diri sebagai Rahman, hantar contoh website kedai rekaan, tanya nama kedai.
+
+### Cara agent layan lead iklan
+- Hantar contoh kedai rekaan "Warung Selera Anda" (fail dalam `data\iklan\`), sentiasa dilabel data rekaan.
+- Bila pemilik beri nama kedai: janji contoh khas dalam 1 hari bekerja, dan Pusat Kawalan papar
+  "⚠️ Perlu bos: Bina contoh website khas". Anda (atau Agent Pembina) bina contoh itu dan hantar dalam chat.
+- Teruskan closing online: satu pakej, percubaan 14 hari atau deposit. Bayaran dan diskaun diserahkan kepada anda.
+- Gambar/menu yang pemilik hantar disimpan dalam `data\wa\media\<nombor>\` dan agent dimaklumkan.
+- Nombor Cloud API tiada app WhatsApp, jadi bos baca dan balas melalui `bos_hantar.py`:
+```powershell
+python agent_whatsapp\bos_hantar.py 60123456789 --baca
+python agent_whatsapp\bos_hantar.py 60123456789 --teks "Ini contoh website khas kedai Tuan 👇" --gambar data\mockup\21-x-depan.png
+python agent_whatsapp\bos_hantar.py 60123456789 --henti-agent
+```
+  `--henti-agent` membuat agent diam untuk nombor itu (mesej baru masuk Pusat Kawalan sebagai "Mesej untuk bos");
+  `--sambung-agent` menghidupkannya semula. Mesej bos dicatat dalam sejarah supaya agent tahu konteksnya.
+- Had keselamatan: maksimum 40 balasan sehari bagi setiap nombor; STOP dihormati.

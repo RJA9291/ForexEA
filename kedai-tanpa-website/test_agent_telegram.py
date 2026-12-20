@@ -117,6 +117,13 @@ class UjiOtak(unittest.TestCase):
         self.assertNotIn("app (", t)
         self.assertIn("Sudah dihantar: website", t)
 
+    def test_konteks_lead_iklan(self):
+        from agent_whatsapp.otak import konteks_kedai
+        t = konteks_kedai({"sumber": "iklan", "nama": "", "contoh": {"website": "a.png"}}, {})
+        self.assertIn("iklan Facebook", t)
+        self.assertIn("BELUM DIKETAHUI", t)
+        self.assertNotIn("Google Maps", t)
+
 
 if __name__ == "__main__":
     unittest.main()

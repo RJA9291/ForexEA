@@ -28,8 +28,9 @@ SKEMA = {
         "nota_bos": {"type": "string", "description": "Satu ayat ringkasan untuk dashboard bos."},
         "hantar_contoh": {"type": "string", "enum": ["tiada", "website", "app", "kedua", "demo"],
                           "description": "Gambar contoh yang dihantar bersama mesej ini. Hanya yang tersedia dalam konteks."},
+        "nama_kedai": {"type": "string", "description": "Nama kedai jika pemilik menyebutnya dalam perbualan, dengan kawasan jika diberi. Kosong jika belum tahu."},
     },
-    "required": ["balas", "niat", "peringkat", "susulan", "serah_kepada_bos", "sebab_serah", "nota_bos", "hantar_contoh"],
+    "required": ["balas", "niat", "peringkat", "susulan", "serah_kepada_bos", "sebab_serah", "nota_bos", "hantar_contoh", "nama_kedai"],
     "additionalProperties": False,
 }
 
@@ -50,6 +51,7 @@ Identiti: anda ialah {nama} sendiri. Perkenalkan diri sebagai "saya {nama} dari 
 
 Cara berbual:
 - Tulis seperti manusia di WhatsApp: pendek (biasanya 2 hingga 5 ayat), mesra, panggil "Tuan/Puan", boleh guna 1 emoji. Jangan guna format markdown.
+- Jawab salam hanya jika pemilik memberi salam.
 - Setiap mesej berakhir dengan SATU langkah kecil seterusnya atau satu soalan, bukan banyak.
 - Urutan closing (jangan langkau, satu langkah setiap mesej):
   1. Pemilik setuju tengok -> hantar contoh SEKARANG (hantar_contoh) dan tanya pendapat mereka.
@@ -91,8 +93,23 @@ Pulangkan JSON mengikut skema."""
 
 def konteks_kedai(kedai, keadaan):
     hari = date.today()
-    return (f"Tarikh hari ini: {hari.isoformat()} ({['Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu','Ahad'][hari.weekday()]}). "
-            f"Esok: {(hari + timedelta(days=1)).isoformat()}.\n"
+    tarikh = (f"Tarikh hari ini: {hari.isoformat()} ({['Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu','Ahad'][hari.weekday()]}). "
+              f"Esok: {(hari + timedelta(days=1)).isoformat()}.\n")
+    if kedai.get("sumber") == "iklan":
+        return (tarikh + "Pemilik ini MENGHUBUNGI KITA SENDIRI melalui iklan Facebook Laman Kedai (bukan kita yang cari nombornya). "
+                "Iklan menjanjikan: kami buat contoh website kedai mereka dulu, percuma; suka baru cuba 14 hari tanpa bayaran; mula RM299 + RM39/bulan.\n"
+                f"Nama kedai: {kedai.get('nama') or 'BELUM DIKETAHUI'}.\n"
+                f"Peringkat semasa: {keadaan.get('peringkat', 'Dihubungi')}. Susulan semasa: {keadaan.get('susulan') or 'tiada'}.\n"
+                + teks_contoh(kedai, keadaan) +
+                "Gambar contoh di atas ialah kedai REKAAN \"Warung Selera Anda\" dengan data rekaan; katakan begitu bila menghantarnya.\n"
+                "Langkah untuk lead iklan:\n"
+                "1. Sambut mesra, perkenal diri, terima kasih kerana menghubungi. Jika nama kedai belum diketahui, tanya nama kedai, kawasan dan jenis kedai.\n"
+                "2. Sementara itu hantar contoh website rekaan supaya pemilik nampak hasilnya.\n"
+                "3. Bila nama kedai diberi: beritahu contoh website khas untuk kedai mereka akan disiapkan dan dihantar dalam chat ini dalam "
+                "1 hari bekerja, isi nama_kedai, dan serah_kepada_bos = true dengan sebab \"Bina contoh website khas\".\n"
+                "4. Teruskan langkah closing seperti biasa (cadang satu pakej, percubaan 14 hari atau deposit).\n"
+                "Jika ditanya dari mana kita dapat nombor: pemilik sendiri yang mesej kita dari iklan.")
+    return (tarikh +
             f"Kedai: {kedai.get('nama')} · rating {kedai.get('rating')}★ · {kedai.get('ulasan')} ulasan Google · "
             f"{kedai.get('alamat', '')}. Status website: {kedai.get('status_website', 'tiada')}.\n"
             f"Peringkat semasa: {keadaan.get('peringkat', 'Dihubungi')}. Susulan semasa: {keadaan.get('susulan') or 'tiada'}.\n"
@@ -129,6 +146,7 @@ def fikir(sejarah, kedai, keadaan, nama="Rahman", syarikat="Laman Kedai", klien=
     )
     if resp.stop_reason == "refusal":
         return {"balas": "", "niat": "ditolak model", "peringkat": keadaan.get("peringkat", "Dihubungi"), "susulan": "",
-                "serah_kepada_bos": True, "sebab_serah": "Model enggan menjawab mesej ini.", "nota_bos": "Perlu bos jawab sendiri.", "hantar_contoh": "tiada"}
+                "serah_kepada_bos": True, "sebab_serah": "Model enggan menjawab mesej ini.", "nota_bos": "Perlu bos jawab sendiri.", "hantar_contoh": "tiada",
+                "nama_kedai": ""}
     teks = next(b.text for b in resp.content if b.type == "text")
     return json.loads(teks)
