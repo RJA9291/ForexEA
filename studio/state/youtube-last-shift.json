@@ -5,8 +5,8 @@
     "last_publish_date": "2026-12-01",
     "last_video_id": "6fkAeGF8ehA"
   },
-  "step": 3,
-  "status": "waiting_claude",
+  "step": 8,
+  "status": "running",
   "finished_on": "2026-11-29",
   "log": [
     "2026-11-27 21:41 [otak_skrip] skipped (outputs already exist)",
@@ -91,6 +91,14 @@
     "2026-12-17 10:06 [gambar] deferred: PEMILIK: izin muat turun 20 gambar Ep 6 dari chatgpt.com (tanya semula 2026-12-17)",
     "2026-12-18 10:09 [gambar] deferred: PEMILIK: izin muat turun 20 gambar Ep 6 dari chatgpt.com (tanya semula 2026-12-18)",
     "2026-12-19 10:06 [gambar] deferred: PEMILIK: izin muat turun 20 gambar Ep 6 dari chatgpt.com (tanya semula 2026-12-19)",
-    "2026-12-20 10:06 [gambar] deferred: PEMILIK: izin muat turun 20 gambar Ep 6 dari chatgpt.com (tanya semula 2026-12-20)"
+    "2026-12-20 10:06 [gambar] deferred: PEMILIK: izin muat turun 20 gambar Ep 6 dari chatgpt.com (tanya semula 2026-12-20)",
+    "2026-12-20 21:54 [gambar] done",
+    "2026-12-20 21:54 [semak_gambar] running",
+    "2026-12-20 21:54 [semak_gambar] ok",
+    "2026-12-20 21:56 [thumbnail] done",
+    "2026-12-20 21:56 [upload_pack] done",
+    "2026-12-20 21:56 [compile] running",
+    "2026-12-20 22:16 [compile] ok",
+    "2026-12-20 22:16 [compress] running"
   ]
 }

@@ -13,7 +13,10 @@ hantar notifikasi kepada pemilik, dan berhenti.
    - Sasaran ~1,500–1,700 patah perkataan (≈10 minit dengan Kokoro speed 0.95).
    - Nombor dan masa ditulis dalam perkataan (contoh "two twenty A.M."), tiada digit dalam narasi.
    - Tiada darah/gore dalam penerangan scene. Watak Cal konsisten dengan Bible (tiada misai).
-   - Mula dengan imbas kembali ringkas ("Last time, ..."), tamat dengan cliffhanger untuk Day {ep_next}.
+   - Scene 1 ialah cold open: 2–4 ayat paling tegang dari episod ini (bahaya + soalan), boleh difahami penonton
+     baru tanpa tonton episod lepas. JANGAN mula dengan "Last time". Imbas kembali (maks 2 ayat) hanya selepas
+     cold open. Tamat dengan cliffhanger untuk Day {ep_next}. (Data Studio 2026-12-20: purata tonton 1:17
+     daripada ~10 min, 12%; kebanyakan view datang dari Suggested, iaitu penonton baru.)
 4. Semak sendiri: setiap [SCENE] ada narasi, tiada digit.
 
 Selesai: `python studio/engine.py done youtube-last-shift otak_skrip`
