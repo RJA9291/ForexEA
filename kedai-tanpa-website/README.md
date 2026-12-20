@@ -135,6 +135,10 @@ python pusat_kawalan.py
 
 Arahan ini menjana `data\pusat-kawalan.html`, yang mengandungi:
 
+- "Bandar Agent" (`bandar_agent.js`, dimasukkan terus ke dalam halaman): bandar isometrik dengan
+  satu bangunan untuk setiap agent. Robot berjalan membawa kotak ke agent seterusnya dan lampu
+  bangunan menyala hanya bila agent itu ada kerja dalam 24 jam lepas; jika tidak, robot tidur.
+  Klik bangunan untuk lihat kerja terkini;
 - kad bagi setiap agent, dengan status, statistik dan kerja terakhir;
 - suapan aktiviti;
 - senarai "Menunggu keputusan bos";

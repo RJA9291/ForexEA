@@ -101,9 +101,24 @@ def bina():
   <div><b>{e(x['agent'])}</b> · {e(x['tindakan'])}{f' <a href="{e(p)}" target="_blank">buka</a>' if p else ''}
   <div class="muted">{e(x['butiran'])}</div></div><span class="muted masa" data-masa="{e(x['masa'])}"></span></li>""")
 
+    bandar = []
+    for nama, (ikon, warna, peranan, skrip) in AGENT.items():
+        kerja = []
+        for x in reversed([x for x in log if x["agent"] == nama]):
+            if kerja and kerja[-1]["tindakan"] == x["tindakan"]:
+                kerja[-1]["kali"] = kerja[-1].get("kali", 1) + 1
+            elif len(kerja) < 6:
+                kerja.append(dict(x))
+        bandar.append({"nama": nama, "ikon": ikon, "warna": warna, "peranan": peranan,
+                       "akhir": kerja[0]["masa"] if kerja else "",
+                       "kerja": [{"tindakan": x["tindakan"] + (f" (×{x['kali']})" if x.get("kali") else ""), "butiran": x["butiran"], "masa": x["masa"],
+                                  "pautan": pautan(x.get("fail"))} for x in kerja]})
+
     benih = [{"place_id": r["place_id"], "nama": r["nama"], "telefon": r["telefon"]} for r in kedai]
     halaman = (HTML.replace("__KAD__", "".join(kad)).replace("__SUAPAN__", "".join(suapan) or "<li>Belum ada aktiviti.</li>")
                .replace("__BENIH__", json.dumps(benih, ensure_ascii=False))
+               .replace("__BANDAR__", json.dumps(bandar, ensure_ascii=False).replace("</", "<\\/"))
+               .replace("__BANDAR_JS__", (AKAR / "bandar_agent.js").read_text(encoding="utf-8"))
                .replace("__DIJANA__", datetime.now().isoformat(timespec="seconds")))
     keluar = DATA / "pusat-kawalan.html"
     keluar.parent.mkdir(parents=True, exist_ok=True)
@@ -148,11 +163,36 @@ header h1{font-size:21px;display:flex;gap:10px;align-items:center}
 .corong div{display:grid;grid-template-columns:130px 1fr 34px;gap:8px;align-items:center;font-size:13.5px;margin:6px 0}
 .corong i{display:block;height:12px;border-radius:6px;background:#14b8a6;min-width:2px}
 .nota{font-size:13px;color:#94a3b8;line-height:1.6}
+.bandar{position:relative;border-radius:16px;overflow:hidden;border:1px solid #1e293b;background:#03050c}
+.bandar canvas{display:block;width:100%;height:560px;cursor:pointer}
+.bd-judul{position:absolute;left:16px;top:12px;font:800 13px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:#fbbf24;pointer-events:none}
+.bd-judul span{display:block;color:#94a3b8;font-weight:500;letter-spacing:0;font-family:system-ui,sans-serif;margin-top:3px}
+.bd-label{position:absolute;inset:0;pointer-events:none}
+.bd-tag{position:absolute;transform:translate(-50%,calc(-100% - 14px));pointer-events:auto;cursor:pointer;background:rgba(10,14,24,.92);
+ border:1.5px solid color-mix(in srgb,var(--w,#5eead4) 70%,#334155);border-radius:4px;padding:5px 10px;text-align:center;color:#e5e7eb;
+ font:500 11.5px ui-monospace,Consolas,monospace;white-space:nowrap;display:grid;gap:1px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.bd-tag::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:14px;background:color-mix(in srgb,var(--w,#5eead4) 70%,#334155)}
+.bd-tag b{color:#fde68a;letter-spacing:.1em;font-size:12px}.bd-tag span{color:#86efac}.bd-tag em{font-style:normal;color:#94a3b8;font-size:10.5px}
+.bd-tag.on{border-color:var(--w)}.bd-tag.on em{color:#4ade80}
+.bd-tag.bos{--w:#5eead4}.bd-tag.bos.on span{color:#fca5a5}
+.bd-tag:hover{transform:translate(-50%,calc(-100% - 17px))}
+.bd-ticker{position:absolute;left:0;right:0;bottom:0;padding:9px 16px;background:linear-gradient(transparent,rgba(3,5,12,.95));font-size:13.5px}
+.bd-ticker.masuk{animation:masuk .5s}@keyframes masuk{from{opacity:0;transform:translateY(6px)}}
+.bd-panel{position:absolute;top:12px;right:12px;bottom:12px;width:min(360px,calc(100% - 24px));background:rgba(15,23,42,.97);border:1px solid #334155;
+ border-top:3px solid var(--w);border-radius:12px;padding:16px;overflow:auto;display:none;gap:10px}
+.bd-panel.buka{display:grid;align-content:start}
+.bd-panel h3{font-size:16px;padding-right:26px}.bd-panel h4{font-size:13px;color:#cbd5e1;margin-top:4px}
+.bd-panel ul{list-style:none;display:grid;gap:8px}.bd-panel li{font-size:13.5px;border-bottom:1px solid #1e293b;padding-bottom:7px}
+.bd-panel .tutup{position:absolute;top:10px;right:10px;background:#1e293b;color:#e5e7eb;border:0;border-radius:8px;width:28px;height:28px;cursor:pointer}
 @media(max-width:900px){.dua{grid-template-columns:1fr}}
+@media(max-width:640px){.bandar canvas{height:420px}.bd-tag{padding:3px 6px}.bd-tag b{font-size:9.5px;letter-spacing:.04em}.bd-tag span,.bd-tag em{display:none}.bd-tag.on b::after{content:" ●";color:#4ade80}.bd-judul span{display:none}}
 </style></head><body>
 <header><h1>🏪 Pusat Kawalan Laman Kedai</h1>
 <div class="hidup"><i></i> Dijana <span class="masa" data-masa="__DIJANA__"></span> · muat semula setiap 30 saat</div></header>
 <div class="wrap">
+<section class="bandar" id="bandar"><canvas></canvas>
+<div class="bd-judul">BANDAR AGENT LAMAN KEDAI<span>Klik bangunan untuk lihat kerja agent</span></div>
+<div class="bd-label"></div><div class="bd-ticker"></div><aside class="bd-panel"></aside></section>
 <section class="bos"><h2>👔 Menunggu keputusan bos</h2><ul id="bos"></ul></section>
 <section class="agents">__KAD__</section>
 <div class="dua">
@@ -199,12 +239,15 @@ for (const k of berminat) item.push(["🔥", `<b>${k.nama}</b> berminat. Sedia d
 if (!P) item.push(["ℹ️", "Penjejak pelanggan belum dibuka dalam browser ini, jadi semua kedai dianggap peringkat Baru.", "pengurus.html", "Buka penjejak"]);
 document.getElementById("bos").innerHTML = item.map(([i, t, h, b]) => `<li><span>${i}</span><span>${t}</span><a href="${h}" target="_blank">${b}</a></li>`).join("")
   || "<li>Tiada apa-apa menunggu. Semua beres.</li>";
+window.BOS_N = item.filter(x => x[0] !== "ℹ️").length;
 const st = document.getElementById("st-Pengurus");
 const aktif = kedai.filter(k => !["Baru", "Tolak/Senyap"].includes(k.peringkat)).length;
 const live = kedai.filter(k => ["Live", "Langganan Aktif"].includes(k.peringkat)).length;
 st.innerHTML = [["Dalam saluran", kedai.length], ["Dalam proses", aktif], ["Live", live]].map(([a, b]) => `<div><b>${b}</b><span>${a}</span></div>`).join("");
-setInterval(() => { if (!document.hidden) location.reload(); }, 30000);
-</script></body></html>"""
+setInterval(() => { if (!document.hidden && !document.querySelector(".bd-panel.buka")) location.reload(); }, 30000);
+</script>
+<script>window.BANDAR = __BANDAR__;
+__BANDAR_JS__</script></body></html>"""
 
 
 if __name__ == "__main__":
