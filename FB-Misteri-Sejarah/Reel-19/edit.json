@@ -26,7 +26,11 @@
       "offset_frac": 0.0,
       "hum": false,
       "focus": [],
-      "motion": "wide_in"
+      "motion": "wide_in",
+      "info": {
+        "big": "1800+",
+        "sub": "tahun dahulu"
+      }
     },
     {
       "image": "scene02.png",
@@ -35,11 +39,7 @@
       "hum": false,
       "focus": [],
       "motion": "pan_lr",
-      "cut": "hard",
-      "info": {
-        "big": "1800+",
-        "sub": "tahun dahulu"
-      }
+      "cut": "hard"
     },
     {
       "image": "scene03.png",
@@ -174,11 +174,7 @@
       "offset_frac": 0.0,
       "hum": false,
       "focus": [],
-      "motion": "wide_in",
-      "info": {
-        "big": "1370",
-        "sub": "menurut Hikayat Raja Pasai"
-      }
+      "motion": "wide_in"
     },
     {
       "image": "scene18.png",
@@ -187,7 +183,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_lr",
-      "cut": "hard"
+      "cut": "hard",
+      "info": {
+        "big": "1370",
+        "sub": "menurut Hikayat Raja Pasai"
+      }
     },
     {
       "image": "scene19.png",
