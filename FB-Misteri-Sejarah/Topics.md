@@ -44,4 +44,4 @@ Keputusan pemilik 2026-12-20: mulai Reel 20, fokus JOHOR SAHAJA ("nak focus joho
 - Reel 16: Batu Hidup Pengkalan Kempas: megalit dan nisan dua tulisan (TERSIAR 2026-12-16 21:00 MYT, https://www.facebook.com/reel/1188370957451463; komen buku + playlist 2026-12-16)
 - Reel 17: Parit Sulong 1942: tentera cedera dibunuh, mayat tak pernah ditemui (TERSIAR 2026-12-17 21:00 MYT, https://www.facebook.com/reel/2115770145725240; komen buku 2026-12-18 + playlist 2026-12-18)
 - Reel 18: Gua Niah: tengkorak 40,000 tahun di Sarawak (TERSIAR 2026-12-19 21:00 MYT, https://www.facebook.com/reel/1179248394586997; komen buku 2026-12-19 + playlist 2026-12-19)
-- Reel 19: Langkasuka: kerajaan Melayu purba yang hilang, Kedah atau Pattani? (DIJADUALKAN 2026-12-20 21:00 MYT, Uplika post_c0f0b11af0089d42)
+- Reel 19: Langkasuka: kerajaan Melayu purba yang hilang, Kedah atau Pattani? (TERSIAR 2026-12-20 21:00 MYT, https://www.facebook.com/reel/1043250182165850; komen buku 2026-12-20 + playlist 2026-12-20)
