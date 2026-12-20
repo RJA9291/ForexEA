@@ -5,8 +5,8 @@
     "last_publish_date": "2026-12-01",
     "last_video_id": "6fkAeGF8ehA"
   },
-  "step": 8,
-  "status": "running",
+  "step": 9,
+  "status": "waiting_approval",
   "finished_on": "2026-11-29",
   "log": [
     "2026-11-27 21:41 [otak_skrip] skipped (outputs already exist)",
@@ -99,6 +99,8 @@
     "2026-12-20 21:56 [upload_pack] done",
     "2026-12-20 21:56 [compile] running",
     "2026-12-20 22:16 [compile] ok",
-    "2026-12-20 22:16 [compress] running"
+    "2026-12-20 22:16 [compress] running",
+    "2026-12-20 22:28 [compress] ok",
+    "2026-12-20 22:28 [lulus] waiting for owner approval"
   ]
 }
