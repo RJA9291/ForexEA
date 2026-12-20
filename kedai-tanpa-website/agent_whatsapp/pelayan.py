@@ -81,7 +81,16 @@ def catat(tindakan, butiran):
         print("log gagal:", e)
 
 
-def proses_mesej(wa_id, msg_id, teks, fikir=None, hantar=None, dibenarkan=None, folder=None, saluran="WhatsApp"):
+LABEL_CONTOH = {"website": "gambar contoh website", "app": "gambar contoh app pesanan"}
+
+
+def kandungan(m):
+    lampiran = m.get("lampiran") or []
+    return m["content"] + (f"\n[Dilampirkan: {', '.join(LABEL_CONTOH.get(x, x) for x in lampiran)}]" if lampiran else "")
+
+
+def proses_mesej(wa_id, msg_id, teks, fikir=None, hantar=None, dibenarkan=None, folder=None, saluran="WhatsApp",
+                 hantar_gambar=None):
     """Satu mesej masuk dari pemilik. Pulangkan keputusan otak (atau None jika diabaikan)."""
     if wa_id not in (nombor_dibenarkan() if dibenarkan is None else dibenarkan):
         print(f"Abaikan {wa_id}: bukan nombor ujian yang dibenarkan.")
@@ -100,7 +109,7 @@ def proses_mesej(wa_id, msg_id, teks, fikir=None, hantar=None, dibenarkan=None, 
         simpan_perbualan(p, folder)
         if teks.strip().upper() == "STOP" and any(m.get("selepas_stop") for m in p["sejarah"][:-1]):
             return None  # sudah ucap selamat tinggal; jangan balas STOP berulang
-        sejarah = [{"role": m["role"], "content": m["content"]} for m in p["sejarah"]]
+        sejarah = [{"role": m["role"], "content": kandungan(m)} for m in p["sejarah"]]
     hasil = fikir(sejarah, p["kedai"], p["keadaan"])
     with KUNCI:
         p = baca_perbualan(wa_id, folder)
@@ -108,16 +117,34 @@ def proses_mesej(wa_id, msg_id, teks, fikir=None, hantar=None, dibenarkan=None, 
         p["keadaan"]["susulan"] = hasil["susulan"]
         if hasil["peringkat"] == "Tolak/Senyap":
             p["berhenti"] = True
+        lampiran = []
         if hasil["balas"]:
             hantar(wa_id, hasil["balas"])
+            pilih = {"website": ["website"], "app": ["app"], "kedua": ["website", "app"]}.get(hasil.get("hantar_contoh"), [])
+            contoh = p["kedai"].get("contoh") or {}
+            for k in pilih:
+                if hantar_gambar and contoh.get(k) and Path(contoh[k]).is_file():
+                    hantar_gambar(wa_id, contoh[k], f"Contoh {'website' if k == 'website' else 'app pesanan'}: {p['kedai'].get('nama', '')}")
+                    lampiran.append(k)
+            if lampiran:
+                p["keadaan"]["contoh_dihantar"] = sorted(set(p["keadaan"].get("contoh_dihantar", [])) | set(lampiran))
             p["sejarah"].append({"role": "assistant", "content": hasil["balas"], "masa": datetime.now().isoformat(timespec="seconds"),
-                                 "selepas_stop": p["berhenti"]})
+                                 "selepas_stop": p["berhenti"], "lampiran": lampiran})
+        serah_baru = False
+        if hasil["serah_kepada_bos"]:
+            akhir = p["keadaan"].get("serah_terakhir")
+            serah_baru = (not akhir or p["keadaan"].get("serah_peringkat") != hasil["peringkat"]
+                          or (datetime.now() - datetime.fromisoformat(akhir)).total_seconds() > 3600)
+            if serah_baru:
+                p["keadaan"]["serah_terakhir"] = datetime.now().isoformat(timespec="seconds")
+                p["keadaan"]["serah_peringkat"] = hasil["peringkat"]
         simpan_perbualan(p, folder)
     nama = p["kedai"].get("nama", wa_id)
-    if hasil["serah_kepada_bos"]:
+    if serah_baru:
         catat(f"⚠️ Perlu bos: {nama}", hasil["sebab_serah"] or hasil["nota_bos"])
     catat(f"Balas {saluran}: {nama} ({hasil['niat']})", f"{hasil['nota_bos']} · peringkat {hasil['peringkat']}"
-          + (f" · susulan {hasil['susulan']}" if hasil["susulan"] else ""))
+          + (f" · susulan {hasil['susulan']}" if hasil["susulan"] else "")
+          + (f" · dihantar {', '.join(lampiran)}" if lampiran else ""))
     return hasil
 
 

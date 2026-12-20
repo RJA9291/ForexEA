@@ -59,11 +59,33 @@ def hantar_telegram(chat_id, teks):
     api("sendMessage", chat_id=int(chat_id), text=teks)
 
 
+def hantar_gambar_telegram(chat_id, laluan, kapsyen=""):
+    sempadan = "----lk" + secrets.token_hex(8)
+    bahagian = []
+    for k, v in (("chat_id", str(chat_id)), ("caption", kapsyen)):
+        bahagian.append(f'--{sempadan}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    bahagian.append(f'--{sempadan}\r\nContent-Disposition: form-data; name="photo"; filename="contoh.png"\r\n'
+                    "Content-Type: image/png\r\n\r\n".encode() + Path(laluan).read_bytes() + b"\r\n")
+    bahagian.append(f"--{sempadan}--\r\n".encode())
+    req = urllib.request.Request(f"https://api.telegram.org/bot{os.environ['TG_BOT_TOKEN']}/sendPhoto",
+                                 data=b"".join(bahagian), method="POST",
+                                 headers={"Content-Type": f"multipart/form-data; boundary={sempadan}"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read())["result"]
+
+
 def kedai_dari_csv(laluan, nombor):
     with open(laluan, encoding="utf-8-sig") as f:
         r = list(csv.DictReader(f))[nombor - 1]
     return {"nama": r["nama"], "rating": r["rating"], "ulasan": r["bil_ulasan"], "alamat": r["alamat"],
-            "status_website": r["status_website"]}
+            "status_website": r["status_website"], "contoh": cari_contoh(nombor)}
+
+
+def cari_contoh(nombor):
+    data = AKAR / "data"
+    web = sorted((data / "mockup").glob(f"{nombor:02d}-*-depan.png")) or sorted((data / "mockup").glob(f"{nombor}-*-depan.png"))
+    app = data / "demo" / f"{nombor:02d}-demo-app.png"
+    return {"website": str(web[0]) if web else "", "app": str(app) if app.is_file() else ""}
 
 
 def set_semula(chat_id, kedai):
@@ -72,7 +94,7 @@ def set_semula(chat_id, kedai):
     pelayan.simpan_perbualan(p, FOLDER)
 
 
-def urus_kemas_kini(u, kod, kedai, fikir=None, hantar=None):
+def urus_kemas_kini(u, kod, kedai, fikir=None, hantar=None, hantar_gambar=None):
     """Satu kemas kini dari Telegram. Pulangkan teks status untuk terminal, atau None jika diabaikan."""
     hantar = hantar or hantar_telegram
     m = u.get("message") or {}
@@ -101,10 +123,12 @@ def urus_kemas_kini(u, kod, kedai, fikir=None, hantar=None):
     except Exception:
         pass
     hasil = pelayan.proses_mesej(chat_id, f"tg{m.get('message_id')}", teks, fikir, hantar,
-                                 dibenarkan=pasangan, folder=FOLDER, saluran="Telegram")
+                                 dibenarkan=pasangan, folder=FOLDER, saluran="Telegram",
+                                 hantar_gambar=hantar_gambar or hantar_gambar_telegram)
     if not hasil:
         return None
-    return f"[{hasil['niat']} · {hasil['peringkat']}] {hasil['balas'][:80]}" + ("  ⚠️ PERLU BOS" if hasil["serah_kepada_bos"] else "")
+    gambar = f" 🖼️ {hasil.get('hantar_contoh')}" if hasil.get("hantar_contoh", "tiada") != "tiada" else ""
+    return f"[{hasil['niat']} · {hasil['peringkat']}]{gambar} {hasil['balas'][:80]}" + ("  ⚠️ PERLU BOS" if hasil["serah_kepada_bos"] else "")
 
 
 def main(argv=None):
@@ -122,7 +146,11 @@ def main(argv=None):
     kod = f"{secrets.randbelow(10**6):06d}"
     print(f"Bot @{bot['username']} hidup. Kedai: {kedai['nama']}.")
     if baca_pasangan():
-        print("Chat yang sudah dipasangkan boleh terus berbual.")
+        for c in baca_pasangan():
+            p = pelayan.baca_perbualan(c, FOLDER)
+            p["kedai"] = kedai
+            pelayan.simpan_perbualan(p, FOLDER)
+        print("Chat yang sudah dipasangkan boleh terus berbual (hantar /semula untuk mula dari awal).")
     print(f"Untuk pasangkan chat baharu, hantar kepada bot:  /mula {kod}")
     offset = None
     while True:

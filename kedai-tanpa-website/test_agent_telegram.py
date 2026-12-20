@@ -64,6 +64,44 @@ class UjiTelegram(unittest.TestCase):
         self.assertEqual(p["sejarah"], [])
         self.assertEqual(self.fikir.call_count, 1)
 
+    def test_hantar_gambar_contoh_sekali(self):
+        gambar = Path(self.tmp.name) / "web.png"
+        gambar.write_bytes(b"png")
+        kedai = {**KEDAI, "contoh": {"website": str(gambar), "app": ""}}
+        dihantar_gambar = []
+        self.fikir.return_value = {**HASIL, "hantar_contoh": "kedua"}
+        urus = lambda u: telegram.urus_kemas_kini(u, "123456", kedai, self.fikir, self.hantar,
+                                                  lambda c, f, k: dihantar_gambar.append(f))
+        urus(kemas("/mula 123456", mid=1))
+        urus(kemas("boleh", mid=2))
+        self.assertEqual(dihantar_gambar, [str(gambar)])
+        p = pelayan.baca_perbualan("555", telegram.FOLDER)
+        self.assertEqual(p["keadaan"]["contoh_dihantar"], ["website"])
+        self.assertEqual(p["sejarah"][-1]["lampiran"], ["website"])
+        urus(kemas("cantik", mid=3))
+        self.assertIn("[Dilampirkan: gambar contoh website]", self.fikir.call_args[0][0][-2]["content"])
+
+    def test_amaran_bos_tidak_berulang(self):
+        log = []
+        self.fikir.return_value = {**HASIL, "serah_kepada_bos": True, "sebab_serah": "minta diskaun"}
+        with mock.patch.object(pelayan, "catat", lambda t, b: log.append(t)):
+            self.urus(kemas("/mula 123456", mid=1))
+            self.urus(kemas("kurang sikit?", mid=2))
+            self.urus(kemas("kurang la", mid=3))
+            self.fikir.return_value = {**HASIL, "peringkat": "Setuju & Deposit", "serah_kepada_bos": True, "sebab_serah": "nak bayar"}
+            self.urus(kemas("ok saya ambil", mid=4))
+        self.assertEqual(sum(t.startswith("⚠️ Perlu bos") for t in log), 2)
+
+
+class UjiOtak(unittest.TestCase):
+    def test_konteks_contoh(self):
+        from agent_whatsapp.otak import teks_contoh
+        self.assertIn("TIADA", teks_contoh({}, {}))
+        t = teks_contoh({"contoh": {"website": "a.png", "app": ""}}, {"contoh_dihantar": ["website"]})
+        self.assertIn("website", t)
+        self.assertNotIn("app (", t)
+        self.assertIn("Sudah dihantar: website", t)
+
 
 if __name__ == "__main__":
     unittest.main()

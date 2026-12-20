@@ -1,5 +1,6 @@
 # Pelancar Agent Jualan (Telegram). Dijalankan oleh MULA-TELEGRAM.bat.
 # Token hanya ditaip di sini (tersembunyi), tidak disimpan dalam mana-mana fail projek.
+param([string]$Nombor = "")
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
@@ -25,6 +26,7 @@ if (-not $env:ANTHROPIC_API_KEY) {
 }
 Write-Host "[1/3] Claude: sudah log masuk." -ForegroundColor Green
 
+if (-not $env:TG_BOT_TOKEN) { $env:TG_BOT_TOKEN = [Environment]::GetEnvironmentVariable("TG_BOT_TOKEN", "User") }
 if (-not $env:TG_BOT_TOKEN) {
     Write-Host "[2/3] Tampal token dari @BotFather (tidak akan dipaparkan), kemudian tekan Enter:" -ForegroundColor Cyan
     $s = Read-Host -AsSecureString
@@ -39,7 +41,8 @@ Write-Host "[2/3] Token Telegram: sedia." -ForegroundColor Green
 
 $csv = Get-ChildItem "data\[0-9]*.csv" | Sort-Object Name | Select-Object -Last 1
 if (-not $csv) { Write-Host "Tiada fail kedai dalam data\." -ForegroundColor Red; Read-Host "Tekan Enter untuk tutup"; exit 1 }
-$nombor = Read-Host "[3/3] Kedai baris ke berapa dalam $($csv.Name)? (Enter = 11, Warong Din)"
+$nombor = $Nombor
+if (-not $nombor) { $nombor = Read-Host "[3/3] Kedai baris ke berapa dalam $($csv.Name)? (Enter = 11, Warong Din)" }
 if (-not $nombor) { $nombor = "11" }
 
 $env:PYTHONIOENCODING = "utf-8"

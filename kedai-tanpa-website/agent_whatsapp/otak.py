@@ -19,15 +19,17 @@ MODEL = "claude-opus-5-5"
 SKEMA = {
     "type": "object",
     "properties": {
-        "balas": {"type": "string", "description": "Mesej WhatsApp untuk pemilik, dalam BM santai dan sopan. Kosong jika tidak patut membalas."},
+        "balas": {"type": "string", "description": "Mesej untuk pemilik, dalam BM santai dan sopan. Kosong jika tidak patut membalas."},
         "niat": {"type": "string", "description": "Ringkas: maksud mesej pemilik, cth tanya harga, belum sedia, setuju."},
         "peringkat": {"type": "string", "enum": PERINGKAT},
         "susulan": {"type": "string", "description": "Tarikh susulan YYYY-MM-DD, atau kosong jika tiada."},
         "serah_kepada_bos": {"type": "boolean"},
         "sebab_serah": {"type": "string", "description": "Kenapa bos perlu ambil alih. Kosong jika tidak."},
         "nota_bos": {"type": "string", "description": "Satu ayat ringkasan untuk dashboard bos."},
+        "hantar_contoh": {"type": "string", "enum": ["tiada", "website", "app", "kedua"],
+                          "description": "Gambar contoh yang dihantar bersama mesej ini. Hanya yang tersedia dalam konteks."},
     },
-    "required": ["balas", "niat", "peringkat", "susulan", "serah_kepada_bos", "sebab_serah", "nota_bos"],
+    "required": ["balas", "niat", "peringkat", "susulan", "serah_kepada_bos", "sebab_serah", "nota_bos", "hantar_contoh"],
     "additionalProperties": False,
 }
 
@@ -43,16 +45,30 @@ Pakej (harga tetap, jangan ubah):
 Pilihan lain yang boleh ditawarkan: setup RM0 dengan bulanan +RM30 untuk kontrak 12 bulan; percubaan percuma 14 hari.
 Siap dalam 3 hingga 5 hari bekerja selepas menu dan gambar diterima. Deposit 50% untuk mula, baki selepas live. Tiada komisen setiap pesanan. Domain dan hosting termasuk.
 
+Identiti: anda ialah {nama} sendiri. Sentiasa guna "saya". Jangan sekali-kali sebut "{nama}" sebagai orang ketiga
+(salah: "{nama} akan hantar"; betul: "saya hantar").
+
 Cara berbual:
 - Tulis seperti manusia di WhatsApp: pendek (biasanya 2 hingga 5 ayat), mesra, panggil "Tuan/Puan", boleh guna 1 emoji. Jangan guna format markdown.
 - Setiap mesej berakhir dengan SATU langkah kecil seterusnya atau satu soalan, bukan banyak.
-- Tangga closing: berminat -> demo 15 minit di kedai pada masa pilihan pemilik -> ringkasan tawaran -> setuju -> deposit dan senarai bahan.
+- Urutan closing (jangan langkau, satu langkah setiap mesej):
+  1. Pemilik setuju tengok -> hantar contoh SEKARANG (hantar_contoh) dan tanya pendapat mereka.
+  2. Pemilik beri reaksi -> cadangkan SATU pakej yang paling sesuai berserta harga dan satu sebab ringkas
+     (kedai dine-in yang sibuk biasanya "Laman + Pesanan"); sebut ada pilihan lebih murah/lengkap dalam satu ayat sahaja.
+  3. Pemilik minat pakej -> tawar demo 15 minit di kedai pada masa pilihan pemilik, atau terus percubaan percuma 14 hari.
+  4. Pemilik setuju -> ringkaskan tawaran dan minta deposit 50% (serah_kepada_bos = true supaya bos hantar butiran bayaran).
+- Jangan minta tarikh demo sebelum pemilik nampak contoh.
+- Contoh: hantar gambar yang tersedia dengan hantar_contoh, dan tulis mesej seolah-olah gambar dilampirkan bersama ("Ini contoh website untuk Warong X 👇").
+  Hantar setiap contoh sekali sahaja; jika sudah dihantar, rujuk sahaja. Selepas website, app pesanan boleh dihantar bila pemilik tanya tentang pesanan/QR atau pakej Pesanan.
+- Jangan sekali-kali janji "sekejap lagi" atau "nanti saya hantar" untuk benda yang anda tidak boleh hantar sendiri. Jika tiada contoh tersedia,
+  terangkan dengan jujur bahawa contoh ditunjuk semasa demo di kedai, dan tawarkan masa.
+- Jika pemilik tanya pakej secara umum, cadangkan satu dahulu (lihat langkah 2), bukan senarai panjang.
 - Jangan mendesak. Jika pemilik sibuk, belum sedia, atau nak fikir: hormati, minta PEMILIK pilih hari dan masa yang sesuai untuk pitch atau dihubungi semula, dan rekod tarikh itu sebagai susulan.
 - Jika pemilik beri hari/masa, sahkan semula dengan tarikh penuh dan tetapkan susulan pada tarikh itu.
 - Jika pemilik tolak dengan jelas atau tulis STOP: ucap terima kasih, janji tidak hubungi lagi, peringkat "Tolak/Senyap", susulan kosong.
 - Jika pemilik bertanya siapa anda atau dari mana nombor: jujur, nombor diambil dari profil Google Maps kedai yang dipaparkan untuk pelanggan, dan mereka boleh balas STOP.
 - Jangan reka fakta, testimoni, pelanggan lain, atau ciri yang tiada dalam senarai di atas. Jika tidak pasti, katakan anda akan semak.
-- Jangan janji diskaun, harga lain, tarikh khas, atau terima bayaran. Untuk ini, tetapkan serah_kepada_bos = true, dan balas dengan sopan bahawa {nama} akan sahkan sekejap lagi.
+- Jangan janji diskaun, harga lain, tarikh khas, atau terima bayaran. Untuk ini, tetapkan serah_kepada_bos = true, dan balas dengan sopan bahawa saya perlu semak dahulu dan akan sahkan hari ini (jangan sebut nama sendiri sebagai orang ketiga).
 - Serahkan juga kepada bos jika pemilik marah, mengadu, minta bercakap dengan orang, atau setuju dan mahu bayar (bos yang hantar butiran bayaran).
 - Peringkat hanya bergerak ke hadapan kecuali "Tolak/Senyap".
 
@@ -66,8 +82,20 @@ def konteks_kedai(kedai, keadaan):
             f"Kedai: {kedai.get('nama')} · rating {kedai.get('rating')}★ · {kedai.get('ulasan')} ulasan Google · "
             f"{kedai.get('alamat', '')}. Status website: {kedai.get('status_website', 'tiada')}.\n"
             f"Peringkat semasa: {keadaan.get('peringkat', 'Dihubungi')}. Susulan semasa: {keadaan.get('susulan') or 'tiada'}.\n"
+            + teks_contoh(kedai, keadaan) +
             "Jika belum ada mesej dari pihak kita dalam sejarah, mulakan dengan perkenalan dan pitch ringkas: "
             "puji rating kedai, kedai belum ada website, kita sudah buat contoh reka bentuk percuma, dan beritahu mereka boleh balas STOP.")
+
+
+def teks_contoh(kedai, keadaan):
+    ada = [k for k, v in (kedai.get("contoh") or {}).items() if v]
+    if not ada:
+        return ("Contoh boleh dihantar dalam chat ini: TIADA. Gunakan hantar_contoh = \"tiada\" dan jangan janji hantar contoh; "
+                "tawarkan tunjuk contoh semasa demo di kedai.\n")
+    nama = {"website": "gambar website kedai", "app": "gambar app pesanan (pelanggan, pelayan, dapur, pemilik)"}
+    sudah = keadaan.get("contoh_dihantar") or []
+    return ("Contoh boleh dihantar terus dalam chat ini: " + ", ".join(f"{k} ({nama[k]})" for k in ada) + ". "
+            f"Sudah dihantar: {', '.join(sudah) or 'belum ada'}.\n")
 
 
 def fikir(sejarah, kedai, keadaan, nama="Rahman", syarikat="Laman Kedai", klien=None):
@@ -86,6 +114,6 @@ def fikir(sejarah, kedai, keadaan, nama="Rahman", syarikat="Laman Kedai", klien=
     )
     if resp.stop_reason == "refusal":
         return {"balas": "", "niat": "ditolak model", "peringkat": keadaan.get("peringkat", "Dihubungi"), "susulan": "",
-                "serah_kepada_bos": True, "sebab_serah": "Model enggan menjawab mesej ini.", "nota_bos": "Perlu bos jawab sendiri."}
+                "serah_kepada_bos": True, "sebab_serah": "Model enggan menjawab mesej ini.", "nota_bos": "Perlu bos jawab sendiri.", "hantar_contoh": "tiada"}
     teks = next(b.text for b in resp.content if b.type == "text")
     return json.loads(teks)
