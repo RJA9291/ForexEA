@@ -38,22 +38,22 @@ def nombor_dibenarkan():
     return {n.strip().lstrip("+") for n in os.environ.get("WA_NOMBOR_DIBENARKAN", "").split(",") if n.strip()}
 
 
-def fail_perbualan(wa_id):
+def fail_perbualan(wa_id, folder=None):
     if not wa_id.isdigit():
         raise ValueError("wa_id tidak sah")
-    return FOLDER / f"{wa_id}.json"
+    return (folder or FOLDER) / f"{wa_id}.json"
 
 
-def baca_perbualan(wa_id):
-    f = fail_perbualan(wa_id)
+def baca_perbualan(wa_id, folder=None):
+    f = fail_perbualan(wa_id, folder)
     if f.exists():
         return json.loads(f.read_text(encoding="utf-8"))
     return {"wa_id": wa_id, "kedai": {}, "keadaan": {"peringkat": "Dihubungi", "susulan": ""}, "sejarah": [], "berhenti": False, "diproses": []}
 
 
-def simpan_perbualan(p):
-    FOLDER.mkdir(parents=True, exist_ok=True)
-    fail_perbualan(p["wa_id"]).write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
+def simpan_perbualan(p, folder=None):
+    (folder or FOLDER).mkdir(parents=True, exist_ok=True)
+    fail_perbualan(p["wa_id"], folder).write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def tandatangan_sah(badan, kepala, rahsia):
@@ -81,29 +81,29 @@ def catat(tindakan, butiran):
         print("log gagal:", e)
 
 
-def proses_mesej(wa_id, msg_id, teks, fikir=None, hantar=None):
+def proses_mesej(wa_id, msg_id, teks, fikir=None, hantar=None, dibenarkan=None, folder=None, saluran="WhatsApp"):
     """Satu mesej masuk dari pemilik. Pulangkan keputusan otak (atau None jika diabaikan)."""
-    if wa_id not in nombor_dibenarkan():
+    if wa_id not in (nombor_dibenarkan() if dibenarkan is None else dibenarkan):
         print(f"Abaikan {wa_id}: bukan nombor ujian yang dibenarkan.")
         return None
     if fikir is None:
         from agent_whatsapp.otak import fikir
     hantar = hantar or hantar_whatsapp
     with KUNCI:
-        p = baca_perbualan(wa_id)
+        p = baca_perbualan(wa_id, folder)
         if msg_id in p["diproses"]:
             return None  # Meta kadang-kadang hantar webhook yang sama dua kali
         p["diproses"] = (p["diproses"] + [msg_id])[-200:]
         p["sejarah"].append({"role": "user", "content": teks, "masa": datetime.now().isoformat(timespec="seconds")})
         if teks.strip().upper() == "STOP":
             p["berhenti"] = True
-        simpan_perbualan(p)
+        simpan_perbualan(p, folder)
         if teks.strip().upper() == "STOP" and any(m.get("selepas_stop") for m in p["sejarah"][:-1]):
             return None  # sudah ucap selamat tinggal; jangan balas STOP berulang
         sejarah = [{"role": m["role"], "content": m["content"]} for m in p["sejarah"]]
     hasil = fikir(sejarah, p["kedai"], p["keadaan"])
     with KUNCI:
-        p = baca_perbualan(wa_id)
+        p = baca_perbualan(wa_id, folder)
         p["keadaan"]["peringkat"] = hasil["peringkat"]
         p["keadaan"]["susulan"] = hasil["susulan"]
         if hasil["peringkat"] == "Tolak/Senyap":
@@ -112,11 +112,11 @@ def proses_mesej(wa_id, msg_id, teks, fikir=None, hantar=None):
             hantar(wa_id, hasil["balas"])
             p["sejarah"].append({"role": "assistant", "content": hasil["balas"], "masa": datetime.now().isoformat(timespec="seconds"),
                                  "selepas_stop": p["berhenti"]})
-        simpan_perbualan(p)
+        simpan_perbualan(p, folder)
     nama = p["kedai"].get("nama", wa_id)
     if hasil["serah_kepada_bos"]:
         catat(f"⚠️ Perlu bos: {nama}", hasil["sebab_serah"] or hasil["nota_bos"])
-    catat(f"Balas WhatsApp: {nama} ({hasil['niat']})", f"{hasil['nota_bos']} · peringkat {hasil['peringkat']}"
+    catat(f"Balas {saluran}: {nama} ({hasil['niat']})", f"{hasil['nota_bos']} · peringkat {hasil['peringkat']}"
           + (f" · susulan {hasil['susulan']}" if hasil["susulan"] else ""))
     return hasil
 

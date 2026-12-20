@@ -125,7 +125,9 @@ membalas pemilik secara automatik. Dalam mod ujian, agent hanya membalas nombor 
 `WA_NOMBOR_DIBENARKAN`. Langkah penuh ada dalam
 [agent_whatsapp/PANDUAN.md](agent_whatsapp/PANDUAN.md). Untuk cuba tanpa WhatsApp,
 jalankan `python agent_whatsapp\cuba_chat.py <csv> --nombor 11`. Ujian luar talian:
-`python -m unittest test_agent_whatsapp`.
+`python -m unittest test_agent_whatsapp test_agent_telegram`.
+Sementara Meta belum boleh, agent yang sama boleh diuji melalui bot Telegram:
+`python agent_whatsapp\telegram.py <csv> --nombor 11` (env `TG_BOT_TOKEN`, langkah dalam PANDUAN).
 
 ## Pusat Kawalan (dashboard bos)
 

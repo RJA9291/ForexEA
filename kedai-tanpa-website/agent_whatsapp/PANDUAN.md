@@ -73,6 +73,21 @@ python agent_whatsapp\cuba_chat.py data\2026-12-19_bangi-kedai-makan-20.csv --no
 ```
 Langkah ini hanya perlukan kelayakan Claude (langkah 3).
 
+## Cuba melalui Telegram (bila Meta belum boleh)
+Otak, cara closing dan peraturan sama seperti WhatsApp. Tidak perlu Meta, webhook atau cloudflared.
+1. Dalam Telegram, buka **@BotFather**, hantar `/newbot`, beri nama (cth "Laman Kedai Ujian")
+   dan username yang berakhir dengan `bot`. BotFather memberi satu token.
+2. Dalam PowerShell anda (bukan dalam chat): `$env:TG_BOT_TOKEN = "token-dari-botfather"`
+3. Log masuk Claude (langkah 3 di atas), kemudian:
+```powershell
+python agent_whatsapp\telegram.py data\2026-12-19_bangi-kedai-makan-20.csv --nombor 11
+```
+4. Terminal memaparkan `/mula KOD`. Hantar arahan itu kepada bot anda dalam Telegram, kemudian
+   hantar "hi". Agent mula pitch dan anda berlakon sebagai pemilik. `/semula` untuk mula semula.
+
+Bot hanya melayan chat yang dipasangkan dengan kod itu; orang lain yang menjumpai bot diabaikan.
+Sejarah disimpan dalam `data\tg\` (gitignored).
+
 ## Had keselamatan yang sudah dibina
 - Agent membalas nombor dalam `WA_NOMBOR_DIBENARKAN` sahaja. Nombor lain diabaikan.
 - Webhook disahkan dengan tandatangan `X-Hub-Signature-256`, jadi permintaan palsu ditolak.
