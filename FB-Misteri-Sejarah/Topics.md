@@ -46,4 +46,4 @@ Keputusan pemilik 2026-12-20: mulai Reel 20, fokus JOHOR SAHAJA ("nak focus joho
 - Reel 19: Langkasuka: kerajaan Melayu purba yang hilang, Kedah atau Pattani? (TERSIAR 2026-12-20 21:00 MYT, https://www.facebook.com/reel/1043250182165850; komen buku 2026-12-20 + playlist 2026-12-20)
 - Reel 20: Bukit Kepong 1950: balai polis yang enggan menyerah (TERSIAR 2026-12-21 21:00 MYT, https://www.facebook.com/reel/29613688288272668; komen buku 2026-12-21 + playlist 2026-12-21)
 - Reel 21: Kapal karam Desaru: kapal dagang China tanpa nama, c.1845 (DIJADUALKAN 2026-12-22 21:00 MYT, Uplika post_41795731409caaef)
-- Reel 22: Tragedi Tanjung Kupang 1977: misteri rampasan pesawat MH653 (SKRIP + AUDIO SIAP 2026-12-22; menunggu gambar)
+- Reel 22: Tragedi Tanjung Kupang 1977: misteri rampasan pesawat MH653 (VIDEO SIAP 2026-12-22, menunggu kelulusan; buku komen: Misteri MH370, Sub_id MSreel22)
