@@ -10,7 +10,6 @@
   "status": "waiting_claude",
   "finished_on": "2026-12-15",
   "log": [
-    "2026-11-29 23:30 [semak_gambar] running",
     "2026-11-29 23:30 [semak_gambar] ok",
     "2026-11-29 23:30 [compile] running",
     "2026-11-29 23:32 [compile] ok",
@@ -209,6 +208,7 @@
     "2026-12-20 22:08 run (re)started: {\"reel\": 21, \"last_post_url\": \"https://www.facebook.com/reel/1043250182165850\", \"scheduled_post\": \"post_050d85905903499f\", \"scheduled_at\": \"2026-12-21T21:00+08:00\"}",
     "2026-12-20 22:08 [skrip] skipped (outputs already exist)",
     "2026-12-20 22:08 [make_parts] skipped (outputs already exist)",
-    "2026-12-20 22:08 [suara] skipped (outputs already exist)"
+    "2026-12-20 22:08 [suara] skipped (outputs already exist)",
+    "2026-12-21 20:57 [gambar] deferred: PEMILIK: izin muat turun 20 gambar Reel 21 dari chatgpt.com (tanya 2026-12-21)"
   ]
 }
