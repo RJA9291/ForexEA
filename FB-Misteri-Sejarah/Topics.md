@@ -47,3 +47,4 @@ Keputusan pemilik 2026-12-20: mulai Reel 20, fokus JOHOR SAHAJA ("nak focus joho
 - Reel 20: Bukit Kepong 1950: balai polis yang enggan menyerah (TERSIAR 2026-12-21 21:00 MYT, https://www.facebook.com/reel/29613688288272668; komen buku 2026-12-21 + playlist 2026-12-21)
 - Reel 21: Kapal karam Desaru: kapal dagang China tanpa nama, c.1845 (TERSIAR 2026-12-22 21:00 MYT, https://www.facebook.com/reel/1172812685350609; komen buku 2026-12-23 + playlist 2026-12-23)
 - Reel 22: Tragedi Tanjung Kupang 1977: misteri rampasan pesawat MH653 (DIJADUALKAN 2026-12-24 21:00 MYT, Uplika post_b47e083d4825dfcf; buku komen: Misteri MH370, Sub_id MSreel22)
+- Reel 23: Tambak Johor 1942: diletupkan oleh British sendiri (SKRIP + SUARA SIAP 2026-12-24, menunggu gambar; buku komen: The Fall of Malaya and Singapore, Sub_id MSreel23)
