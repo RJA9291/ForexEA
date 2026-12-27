@@ -11,6 +11,7 @@ Keputusan pemilik 2026-12-20: mulai Reel 20, fokus JOHOR SAHAJA ("nak focus joho
 Keputusan pemilik 2026-12-27: ELAKKAN KISAH PERANG. Guna konsep Reel 21 (kapal karam Desaru): penemuan sebenar + butiran mengejutkan + misteri belum selesai, dan mesti berkaitan Johor.
 
 ## Senarai menunggu (Johor)
+- Kapal karam Turiang (c.1370) dan Nanyang (c.1380): dilaporkan BH ditemui di perairan Johor (BELUM DISAHKAN: semak lokasi sebenar dahulu)
 
 ## Nusantara (DITANGGUH sejak 2026-12-20)
 - Trowulan: ibu kota Majapahit yang tertimbus
@@ -50,3 +51,4 @@ Keputusan pemilik 2026-12-27: ELAKKAN KISAH PERANG. Guna konsep Reel 21 (kapal k
 - Reel 21: Kapal karam Desaru: kapal dagang China tanpa nama, c.1845 (TERSIAR 2026-12-22 21:00 MYT, https://www.facebook.com/reel/1172812685350609; komen buku 2026-12-23 + playlist 2026-12-23)
 - Reel 22: Tragedi Tanjung Kupang 1977: misteri rampasan pesawat MH653 (TERSIAR 2026-12-24 21:00 MYT, https://www.facebook.com/reel/2387808051779769; komen buku 2026-12-27 + playlist 2026-12-27)
 - Reel 23: Tambak Johor 1942: diletupkan oleh British sendiri (DIJADUALKAN 2026-12-28 21:00 MYT, Uplika post_524ea9c92015cd2f; buku komen: The Fall of Malaya and Singapore, Sub_id MSreel23)
+- Reel 24: Risdam: kapal Belanda di Mersing, 1727, dan 101 gading yang tiada dalam senarai kargo (SKRIP + SUARA SIAP 2026-12-27, menunggu gambar; Sub_id MSreel24)
