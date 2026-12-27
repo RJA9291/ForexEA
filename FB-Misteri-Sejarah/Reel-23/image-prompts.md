@@ -9,7 +9,7 @@ Image 1. Vertical 9:16 portrait image. A long low stone causeway across a calm t
 
 ### Gambar 2
 ```
-Image 2. Vertical 9:16 portrait image. A huge explosion of smoke, water and stone rising from a long causeway across a strait, seen from far away. Keep the main subject in the centre third. No gore, no text, letters or numbers anywhere.
+Image 2. Vertical 9:16 portrait image. A tall column of grey smoke drifting over a long stone causeway across a calm tropical strait in the morning, seen from a distant shore, historical 1940s painting mood, no people. Keep the main subject in the centre third. No text, letters or numbers anywhere.
 ```
 
 ### Gambar 3
@@ -19,7 +19,7 @@ Image 3. Vertical 9:16 portrait image. 1940s British army engineers in khaki sho
 
 ### Gambar 4
 ```
-Image 4. Vertical 9:16 portrait image. Close-up of hands on an old wooden plunger detonator box beside coiled wire, 1940s. Keep the main subject in the centre third. No gore, no text, letters or numbers anywhere.
+Image 4. Vertical 9:16 portrait image. A 1940s British steel helmet and a coil of old cable resting on a weathered stone causeway beside the sea at dawn, still life, no people. Keep the main subject in the centre third. No text, letters or numbers anywhere.
 ```
 
 ### Gambar 5
