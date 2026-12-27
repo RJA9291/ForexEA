@@ -8,6 +8,8 @@ Abu Bakar) boleh, tanpa membandingkan atau mengaitkannya dengan keluarga diraja 
 
 Keputusan pemilik 2026-12-20: mulai Reel 20, fokus JOHOR SAHAJA ("nak focus johor saja"). Topik Nusantara lain ditangguh.
 
+Keputusan pemilik 2026-12-27: ELAKKAN KISAH PERANG. Guna konsep Reel 21 (kapal karam Desaru): penemuan sebenar + butiran mengejutkan + misteri belum selesai, dan mesti berkaitan Johor.
+
 ## Senarai menunggu (Johor)
 
 ## Nusantara (DITANGGUH sejak 2026-12-20)
