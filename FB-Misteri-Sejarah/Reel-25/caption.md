@@ -1,0 +1,7 @@
+Title: Manik Rom di Sungai Johor: Siapa yang Membawanya?
+Caption:
+Awal 1930-an, Gerald Gardner menggali di Johor Lama dan Kota Tinggi lalu menemui kira-kira 600 biji manik kaca purba. Dia percaya 100 daripadanya datang dari Empayar Rom. Pakar manik Horace Beck tidak setuju: hanya 8 daripada 59 biji menyerupai manik Rom.
+Pada pendapat anda, bagaimana manik itu boleh sampai ke Johor?
+#MisteriSejarah #KotaTinggi #Johor #Arkeologi #SejarahMalaysia
+Komen: 📚 Nak tahu lebih lanjut tentang sejarah Johor? Baca buku Sejarah Johor karya Buyong Adil (DBP): https://s.shopee.com.my/AUwhcxq4Bu (Link affiliate: Page ini mungkin menerima komisen jika anda membeli.)
+Sumber: Aishah Bee Ahmad Tajudeen, AHJMM 2 (2024), h.65-66 (dibaca terus: 600 manik, Gardner percaya 100 dari Rom abad ke-2 hingga ke-3; Beck: 8 daripada 59; teori manik lama digali semula di Mediterranean untuk pasaran Asia Tenggara. Nota: sumber tulis "100 biji (20%)", sebenarnya kira-kira 17%, jadi peratus tidak disebut). Asyaari Muhamad, JATMA 8(3) 2020 (dibaca terus: Gardner menggali 1932 hingga 1935 di Kampung Makam, Kota Tinggi, Panchor, Johor Lama). Gardner, "Ancient Beads from the Johore River as Evidence of an Early Link by Sea between Malaya and the Roman Empire", JRAS 1937 (tajuk sahaja). Wikipedia "Gerald Gardner" (pegawai kastam/pejabat tanah, arkeologi amatur). Percanggahan: Asyaari 2009 memberi tarikh manik kira-kira 700 Masihi. Sengaja tidak disebut dalam skrip: makam diraja, sikap Sultan ketika itu, dan peranan Gardner dalam agama Wicca.

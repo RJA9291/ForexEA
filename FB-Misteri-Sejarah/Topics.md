@@ -12,6 +12,7 @@ Keputusan pemilik 2026-12-27: ELAKKAN KISAH PERANG. Guna konsep Reel 21 (kapal k
 
 ## Senarai menunggu (Johor)
 - Kapal karam Turiang (c.1370) dan Nanyang (c.1380): dilaporkan BH ditemui di perairan Johor (BELUM DISAHKAN: semak lokasi sebenar dahulu)
+- Loceng gangsa purba Kampung Pencu, Muar (c.150 Masihi): satu abstrak kajian kata dibawa dari luar (BELUM DISAHKAN sepenuhnya)
 
 ## Nusantara (DITANGGUH sejak 2026-12-20)
 - Trowulan: ibu kota Majapahit yang tertimbus
@@ -52,3 +53,4 @@ Keputusan pemilik 2026-12-27: ELAKKAN KISAH PERANG. Guna konsep Reel 21 (kapal k
 - Reel 22: Tragedi Tanjung Kupang 1977: misteri rampasan pesawat MH653 (TERSIAR 2026-12-24 21:00 MYT, https://www.facebook.com/reel/2387808051779769; komen buku 2026-12-27 + playlist 2026-12-27)
 - Reel 23: Tambak Johor 1942: diletupkan oleh British sendiri (DIJADUALKAN 2026-12-28 21:00 MYT, Uplika post_524ea9c92015cd2f; buku komen: The Fall of Malaya and Singapore, Sub_id MSreel23)
 - Reel 24: Risdam: kapal Belanda di Mersing, 1727, dan 101 gading yang tiada dalam senarai kargo (DIJADUALKAN 2026-12-29 21:00 MYT, Uplika post_06be620acf4d07e1; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel24)
+- Reel 25: Manik Rom di Sungai Johor: 600 manik Gerald Gardner, 1932 (SKRIP + SUARA SIAP 2026-12-28, menunggu gambar; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel25)
