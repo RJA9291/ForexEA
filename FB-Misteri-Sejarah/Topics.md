@@ -51,6 +51,6 @@ Keputusan pemilik 2026-12-27: ELAKKAN KISAH PERANG. Guna konsep Reel 21 (kapal k
 - Reel 20: Bukit Kepong 1950: balai polis yang enggan menyerah (TERSIAR 2026-12-21 21:00 MYT, https://www.facebook.com/reel/29613688288272668; komen buku 2026-12-21 + playlist 2026-12-21)
 - Reel 21: Kapal karam Desaru: kapal dagang China tanpa nama, c.1845 (TERSIAR 2026-12-22 21:00 MYT, https://www.facebook.com/reel/1172812685350609; komen buku 2026-12-23 + playlist 2026-12-23)
 - Reel 22: Tragedi Tanjung Kupang 1977: misteri rampasan pesawat MH653 (TERSIAR 2026-12-24 21:00 MYT, https://www.facebook.com/reel/2387808051779769; komen buku 2026-12-27 + playlist 2026-12-27)
-- Reel 23: Tambak Johor 1942: diletupkan oleh British sendiri (DIJADUALKAN 2026-12-28 21:00 MYT, Uplika post_524ea9c92015cd2f; buku komen: The Fall of Malaya and Singapore, Sub_id MSreel23)
+- Reel 23: Tambak Johor 1942: diletupkan oleh British sendiri (TERSIAR 2026-12-28 21:00 MYT, https://www.facebook.com/reel/1762603492096393; komen buku 2026-12-28 + playlist 2026-12-28)
 - Reel 24: Risdam: kapal Belanda di Mersing, 1727, dan 101 gading yang tiada dalam senarai kargo (DIJADUALKAN 2026-12-29 21:00 MYT, Uplika post_06be620acf4d07e1; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel24)
 - Reel 25: Manik Rom di Sungai Johor: 600 manik Gerald Gardner, 1932 (SKRIP + SUARA SIAP 2026-12-28, menunggu gambar; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel25)
