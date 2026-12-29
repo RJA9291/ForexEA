@@ -11,14 +11,13 @@ Keputusan pemilik 2026-12-20: mulai Reel 20, fokus JOHOR SAHAJA ("nak focus joho
 Keputusan pemilik 2026-12-27: ELAKKAN KISAH PERANG. Guna konsep Reel 21 (kapal karam Desaru): penemuan sebenar + butiran mengejutkan + misteri belum selesai, dan mesti berkaitan Johor.
 
 ## Senarai menunggu (Johor)
-- Kapal karam Turiang (c.1370) dan Nanyang (c.1380): dilaporkan BH ditemui di perairan Johor (BELUM DISAHKAN: semak lokasi sebenar dahulu)
-- Loceng gangsa purba Kampung Pencu, Muar (c.150 Masihi): satu abstrak kajian kata dibawa dari luar (BELUM DISAHKAN sepenuhnya)
 
 ## Nusantara (DITANGGUH sejak 2026-12-20)
 - Trowulan: ibu kota Majapahit yang tertimbus
 - Borobudur: candi gergasi yang tertimbus abu gunung berapi
 
 ## Digugurkan
+- Kapal karam Turiang dan Nanyang: digugurkan 2026-12-29, bukan perairan Johor (Turiang lebih 100 batu nautika dari Semenanjung; Nanyang 10 batu nautika dari Tioman, menurut maritimeasia.ws)
 - Sultan Alauddin Riayat Shah (Pagoh): digugurkan 2026-12-01, berkait kerabat diraja (arahan pemilik: jangan usik kerabat diraja Johor)
 
 ## Dunia (DITANGGUH: tanya pemilik dahulu)
@@ -54,3 +53,4 @@ Keputusan pemilik 2026-12-27: ELAKKAN KISAH PERANG. Guna konsep Reel 21 (kapal k
 - Reel 23: Tambak Johor 1942: diletupkan oleh British sendiri (TERSIAR 2026-12-28 21:00 MYT, https://www.facebook.com/reel/1762603492096393; komen buku 2026-12-28 + playlist 2026-12-28)
 - Reel 24: Risdam: kapal Belanda di Mersing, 1727, dan 101 gading yang tiada dalam senarai kargo (TERSIAR 2026-12-29 21:00 MYT, https://www.facebook.com/reel/2504097287062305; komen buku 2026-12-29 + playlist 2026-12-29)
 - Reel 25: Manik Rom di Sungai Johor: 600 manik Gerald Gardner, 1932 (DIJADUALKAN 2026-12-30 21:00 MYT, Uplika post_a0ccc662d3f7e1cf; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel25)
+- Reel 26: Loceng gangsa Muar: ditemui 1963 di Grisek, dibuat c.150 Masihi (SKRIP + SUARA SIAP 2026-12-29, menunggu gambar dan pautan buku; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel26)
