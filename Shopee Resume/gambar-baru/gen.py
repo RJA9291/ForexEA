@@ -31,6 +31,11 @@ P['3-maklumat-penting']=f'''<div class="pg pink">{LOGO}<div class="ttl" style="f
 <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between">{sec('APA YANG AWAK DAPAT','Resume format ATS dalam PDF','Fail Word boleh diminta','Produk digital, tiada penghantaran barang')}
 {sec('SESUAI UNTUK','Lepasan SPM, STPM, universiti dan fresh graduate','Praktikal, internship dan latihan industri','Kerja kerajaan, swasta dan part time','Yang belum ada pengalaman kerja')}
 {sec('TEMPOH SIAP','Dibincang dalam Shopee Chat selepas order','Kami mula selepas maklumat awak lengkap')}</div></div>'''
+P['4-semak-resume']=f'''<div class="pg" style="background:linear-gradient(160deg,#14418b,#0c1b3a);align-items:center">
+<div class="logo" style="color:#fff">SENANG<b>GILA</b></div><div class="ttl" style="font-size:128px;color:#ffd21a;margin-top:22px">SEMAK<br>RESUME</div>
+<div class="bar k" style="font-size:38px;margin:24px 0 34px">SEMAKAN SAHAJA</div>
+<div class="card" style="width:100%;padding:32px 40px"><div style="zoom:1.3">{li('Hantar resume sedia ada awak','Kami semak susunan dan kata kunci','Dapat 3 hingga 5 cadangan pembaikan')}</div></div>
+<div class="k" style="margin-top:auto;color:#fff;font-size:31px;text-align:center;line-height:1.35">Tidak termasuk tulis atau buat semula resume</div></div>'''
 for n,b in P.items():
     f=H/f'{n}.html'; f.write_text(f'<!doctype html><meta charset=utf-8><style>{CSS}</style><body>{b}',encoding='utf-8')
     subprocess.run([r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','--headless=new','--disable-gpu','--hide-scrollbars','--window-size=1080,1080',f'--screenshot={H/(n+".png")}',f.as_uri()],capture_output=True,timeout=60)
