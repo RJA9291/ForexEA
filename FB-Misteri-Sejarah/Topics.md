@@ -53,4 +53,4 @@ Keputusan pemilik 2026-12-27: ELAKKAN KISAH PERANG. Guna konsep Reel 21 (kapal k
 - Reel 23: Tambak Johor 1942: diletupkan oleh British sendiri (TERSIAR 2026-12-28 21:00 MYT, https://www.facebook.com/reel/1762603492096393; komen buku 2026-12-28 + playlist 2026-12-28)
 - Reel 24: Risdam: kapal Belanda di Mersing, 1727, dan 101 gading yang tiada dalam senarai kargo (TERSIAR 2026-12-29 21:00 MYT, https://www.facebook.com/reel/2504097287062305; komen buku 2026-12-29 + playlist 2026-12-29)
 - Reel 25: Manik Rom di Sungai Johor: 600 manik Gerald Gardner, 1932 (DIJADUALKAN 2026-12-30 21:00 MYT, Uplika post_a0ccc662d3f7e1cf; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel25)
-- Reel 26: Loceng gangsa Muar: ditemui 1963 di Grisek, dibuat c.150 Masihi (SKRIP + SUARA SIAP 2026-12-29, menunggu gambar dan pautan buku; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel26)
+- Reel 26: Loceng gangsa Muar: ditemui 1963 di Grisek, dibuat c.150 Masihi (VIDEO SIAP 2026-12-29, menunggu kelulusan dan pautan buku; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel26)
