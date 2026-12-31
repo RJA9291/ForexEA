@@ -11,6 +11,11 @@ Keputusan pemilik 2026-12-20: mulai Reel 20, fokus JOHOR SAHAJA ("nak focus joho
 Keputusan pemilik 2026-12-27: ELAKKAN KISAH PERANG. Guna konsep Reel 21 (kapal karam Desaru): penemuan sebenar + butiran mengejutkan + misteri belum selesai, dan mesti berkaitan Johor.
 
 ## Senarai menunggu (Johor)
+(cadangan 2026-12-31, belum dipilih pemilik; fakta perlu disahkan dari sumber utama sebelum skrip)
+- Kapal Ranee, Sedili: karam 14 Mac 1923 selepas berlanggar dengan kapal Boribat, dilaporkan 31 terkorban; tarikh jumpaan bangkai bercanggah (Julai 1923 atau 2005)
+- Orang Mawas / Bigfoot Johor: laporan November 2005 dekat Endau-Rompin, tapak kaki hingga 45 cm; siasatan rasmi negeri, tiada bukti sah
+- Santa Catarina, 1603: kapal Portugis dirampas Belanda berhampiran muara Sungai Johor (sumber lain: timur Singapura); ada pertempuran beberapa jam
+- Batu megalit Kampung Bekoh, Tangkak: megalit atau nisan lama? (Muzium Negara tidak bersetuju dengan pengkaji tempatan)
 
 ## Nusantara (DITANGGUH sejak 2026-12-20)
 - Trowulan: ibu kota Majapahit yang tertimbus
