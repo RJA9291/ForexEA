@@ -60,4 +60,4 @@ Keputusan pemilik 2026-12-31: gaya cerita MISTERI dan santai, jangan tegang maca
 - Reel 24: Risdam: kapal Belanda di Mersing, 1727, dan 101 gading yang tiada dalam senarai kargo (TERSIAR 2026-12-29 21:00 MYT, https://www.facebook.com/reel/2504097287062305; komen buku 2026-12-29 + playlist 2026-12-29)
 - Reel 25: Manik Rom di Sungai Johor: 600 manik Gerald Gardner, 1932 (TERSIAR 2026-12-30 21:00 MYT, https://www.facebook.com/reel/1376162767900874; komen buku 2026-12-31 + playlist 2026-12-31)
 - Reel 26: Loceng gangsa Muar: ditemui 1963 di Grisek, dibuat c.150 Masihi (TERSIAR 2026-12-31 21:00 MYT, https://www.facebook.com/reel/1862912084951157; komen buku 2026-12-31 + playlist 2026-12-31)
-- Reel 27: Kapal Ranee, Sedili 1923: hadiah diraja yang tidak dijelaskan (SKRIP + SUARA SIAP 2026-12-31, menunggu gambar dan pautan buku; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel27)
+- Reel 27: Kapal Ranee, Sedili 1923: hadiah diraja yang tidak dijelaskan (VIDEO 3D SIAP 2026-12-31, menunggu kelulusan dan pautan buku; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel27)
