@@ -10,9 +10,10 @@ Keputusan pemilik 2026-12-20: mulai Reel 20, fokus JOHOR SAHAJA ("nak focus joho
 
 Keputusan pemilik 2026-12-27: ELAKKAN KISAH PERANG. Guna konsep Reel 21 (kapal karam Desaru): penemuan sebenar + butiran mengejutkan + misteri belum selesai, dan mesti berkaitan Johor.
 
+Keputusan pemilik 2026-12-31: gaya cerita MISTERI dan santai, jangan tegang macam dokumentari National Geographic.
+
 ## Senarai menunggu (Johor)
-(cadangan 2026-12-31, belum dipilih pemilik; fakta perlu disahkan dari sumber utama sebelum skrip)
-- Kapal Ranee, Sedili: karam 14 Mac 1923 selepas berlanggar dengan kapal Boribat, dilaporkan 31 terkorban; tarikh jumpaan bangkai bercanggah (Julai 1923 atau 2005)
+(cadangan 2026-12-31; fakta perlu disahkan dari sumber utama sebelum skrip)
 - Orang Mawas / Bigfoot Johor: laporan November 2005 dekat Endau-Rompin, tapak kaki hingga 45 cm; siasatan rasmi negeri, tiada bukti sah
 - Santa Catarina, 1603: kapal Portugis dirampas Belanda berhampiran muara Sungai Johor (sumber lain: timur Singapura); ada pertempuran beberapa jam
 - Batu megalit Kampung Bekoh, Tangkak: megalit atau nisan lama? (Muzium Negara tidak bersetuju dengan pengkaji tempatan)
@@ -59,3 +60,4 @@ Keputusan pemilik 2026-12-27: ELAKKAN KISAH PERANG. Guna konsep Reel 21 (kapal k
 - Reel 24: Risdam: kapal Belanda di Mersing, 1727, dan 101 gading yang tiada dalam senarai kargo (TERSIAR 2026-12-29 21:00 MYT, https://www.facebook.com/reel/2504097287062305; komen buku 2026-12-29 + playlist 2026-12-29)
 - Reel 25: Manik Rom di Sungai Johor: 600 manik Gerald Gardner, 1932 (TERSIAR 2026-12-30 21:00 MYT, https://www.facebook.com/reel/1376162767900874; komen buku 2026-12-31 + playlist 2026-12-31)
 - Reel 26: Loceng gangsa Muar: ditemui 1963 di Grisek, dibuat c.150 Masihi (TERSIAR 2026-12-31 21:00 MYT, https://www.facebook.com/reel/1862912084951157; komen buku 2026-12-31 + playlist 2026-12-31)
+- Reel 27: Kapal Ranee, Sedili 1923: hadiah diraja yang tidak dijelaskan (SKRIP + SUARA SIAP 2026-12-31, menunggu gambar dan pautan buku; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel27)
