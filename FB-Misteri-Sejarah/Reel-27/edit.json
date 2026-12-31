@@ -30,6 +30,10 @@
       "info": {
         "big": "1923",
         "sub": "Laut Sedili, Johor"
+      },
+      "fx3d": {
+        "move": "push",
+        "air": "fog"
       }
     },
     {
@@ -39,7 +43,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_lr",
-      "cut": "hard"
+      "cut": "hard",
+      "fx3d": {
+        "move": "left",
+        "air": "fog"
+      }
     },
     {
       "image": "scene03.png",
@@ -51,6 +59,10 @@
       "info": {
         "big": "10",
         "sub": "minit sahaja"
+      },
+      "fx3d": {
+        "move": "push",
+        "air": "dust"
       }
     },
     {
@@ -60,7 +72,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_rl",
-      "cut": "hard"
+      "cut": "hard",
+      "fx3d": {
+        "move": "push",
+        "air": "bubbles"
+      }
     },
     {
       "image": "scene05.png",
@@ -68,7 +84,11 @@
       "offset_frac": 0.0,
       "hum": false,
       "focus": [],
-      "motion": "wide_in"
+      "motion": "wide_in",
+      "fx3d": {
+        "move": "right",
+        "air": "dust"
+      }
     },
     {
       "image": "scene06.png",
@@ -77,7 +97,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_lr",
-      "cut": "hard"
+      "cut": "hard",
+      "fx3d": {
+        "move": "push",
+        "air": "dust"
+      }
     },
     {
       "image": "scene07.png",
@@ -85,7 +109,11 @@
       "offset_frac": 0.0,
       "hum": false,
       "focus": [],
-      "motion": "wide_out"
+      "motion": "wide_out",
+      "fx3d": {
+        "move": "push",
+        "air": "dust"
+      }
     },
     {
       "image": "scene08.png",
@@ -94,7 +122,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_rl",
-      "cut": "hard"
+      "cut": "hard",
+      "fx3d": {
+        "move": "left",
+        "air": "dust"
+      }
     },
     {
       "image": "scene09.png",
@@ -102,7 +134,11 @@
       "offset_frac": 0.0,
       "hum": false,
       "focus": [],
-      "motion": "wide_in"
+      "motion": "wide_in",
+      "fx3d": {
+        "move": "right",
+        "air": "dust"
+      }
     },
     {
       "image": "scene10.png",
@@ -111,7 +147,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_lr",
-      "cut": "hard"
+      "cut": "hard",
+      "fx3d": {
+        "move": "left",
+        "air": "fog"
+      }
     },
     {
       "image": "scene11.png",
@@ -119,7 +159,11 @@
       "offset_frac": 0.0,
       "hum": false,
       "focus": [],
-      "motion": "wide_out"
+      "motion": "wide_out",
+      "fx3d": {
+        "move": "push",
+        "air": "fog"
+      }
     },
     {
       "image": "scene12.png",
@@ -128,7 +172,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_rl",
-      "cut": "hard"
+      "cut": "hard",
+      "fx3d": {
+        "move": "push",
+        "air": "fog"
+      }
     },
     {
       "image": "scene13.png",
@@ -140,6 +188,10 @@
       "info": {
         "big": "31",
         "sub": "nyawa terkorban"
+      },
+      "fx3d": {
+        "move": "push",
+        "air": "fog"
       }
     },
     {
@@ -149,7 +201,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_lr",
-      "cut": "hard"
+      "cut": "hard",
+      "fx3d": {
+        "move": "pull",
+        "air": "fog"
+      }
     },
     {
       "image": "scene15.png",
@@ -161,6 +217,10 @@
       "info": {
         "big": "20",
         "sub": "meter di bawah laut"
+      },
+      "fx3d": {
+        "move": "right",
+        "air": "bubbles"
       }
     },
     {
@@ -170,7 +230,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_rl",
-      "cut": "hard"
+      "cut": "hard",
+      "fx3d": {
+        "move": "push",
+        "air": "bubbles"
+      }
     },
     {
       "image": "scene17.png",
@@ -178,7 +242,11 @@
       "offset_frac": 0.0,
       "hum": false,
       "focus": [],
-      "motion": "wide_in"
+      "motion": "wide_in",
+      "fx3d": {
+        "move": "push",
+        "air": "bubbles"
+      }
     },
     {
       "image": "scene18.png",
@@ -187,7 +255,11 @@
       "hum": false,
       "focus": [],
       "motion": "pan_lr",
-      "cut": "hard"
+      "cut": "hard",
+      "fx3d": {
+        "move": "left",
+        "air": "dust"
+      }
     },
     {
       "image": "scene19.png",
@@ -195,7 +267,11 @@
       "offset_frac": 0.0,
       "hum": false,
       "focus": [],
-      "motion": "wide_out"
+      "motion": "wide_out",
+      "fx3d": {
+        "move": "push",
+        "air": "bubbles"
+      }
     },
     {
       "image": "scene20.png",
@@ -208,6 +284,10 @@
       "info": {
         "big": "FOLLOW",
         "sub": "kisah baru setiap malam 9pm"
+      },
+      "fx3d": {
+        "move": "pull",
+        "air": "fog"
       }
     }
   ]

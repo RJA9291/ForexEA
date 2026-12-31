@@ -17,12 +17,15 @@ Optional config keys (defaults give the original 16:9 episode output):
   scene "motion"        camera move of its first shot: wide_in, wide_out, pan_lr, pan_rl
   scene "info"          {"big": "1511", "sub": "..."}: fact card over the image (tools/reel_fx.py)
   scene "map"           {"title": "...", "points": [{"name": "...", "xy": [fx, fy]}, ...]}: animated route
+  scene "fx3d"          {"move": "push|pull|left|right", "air": "fog|bubbles|dust|none"}: depth-based 3D camera
+                        move with drifting particles, together with "info" if present (tools/reel_3d.py)
 """
 import hashlib
 import json
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import soundfile as sf
@@ -146,6 +149,19 @@ def fx_clip(build, i, img, n, sc, kind):
     return out
 
 
+def clip_3d_job(build, i, img, n, sc):
+    """Output path and command for a 3D motion scene (reel_3d.py, system python); command is None when cached."""
+    tool = Path(__file__).with_name("reel_3d.py")
+    fx, info = sc["fx3d"], sc.get("info") or {}
+    args = ["--move", fx.get("move", "push"), "--air", fx.get("air", "none"), "--strength", str(fx.get("strength", 1.0))]
+    if info:
+        args += ["--big", info["big"], "--sub", info.get("sub", "")]
+    stamps = [f.stat().st_mtime_ns for f in (img, tool, tool.with_name("reel_fx.py"))]
+    key = hashlib.sha1(f"{img}|{stamps}|{n}|{W}x{H}|{args}".encode()).hexdigest()[:10]
+    out = build / "clips" / f"s{i + 1:02d}_3d_{key}.mp4"
+    return out, None if out.exists() else ["python", str(tool), str(img), f"{n / FPS:.4f}", str(out), *args]
+
+
 def main():
     global W, H
     cfg_path = Path(sys.argv[1]).resolve()
@@ -178,6 +194,7 @@ def main():
 
     # ---- video clips ----
     clip_list = []
+    jobs_3d = []
     for i, sc in enumerate(scenes):
         total = bounds[i + 1] - bounds[i]
         n_shots = max(1, round(total / (shot_target * FPS)))
@@ -190,6 +207,13 @@ def main():
             kinds[0] = sc["motion"]
         next_hard = i + 1 < len(scenes) and scenes[i + 1].get("cut") == "hard"
         img = image_dir / sc["image"]
+        if sc.get("fx3d"):
+            out, cmd = clip_3d_job(build, i, img, total, sc)
+            clip_list.append(out)
+            if cmd:
+                jobs_3d.append(cmd)
+            print(f"scene {i + 1:02d}: {total / FPS:6.1f}s 3D")
+            continue
         if sc.get("info") or sc.get("map"):
             clip_list.append(fx_clip(build, i, img, total, sc, kinds[0]))
             print(f"scene {i + 1:02d}: {total / FPS:6.1f}s infographic")
@@ -216,6 +240,9 @@ def main():
                      "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", str(out)])
             clip_list.append(out)
         print(f"scene {i + 1:02d}: {total / FPS:6.1f}s in {n_shots} shots")
+
+    with ThreadPoolExecutor(5) as pool:
+        list(pool.map(run, jobs_3d))
 
     # end card
     if end_card_s > 0:
