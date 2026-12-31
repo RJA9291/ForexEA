@@ -63,4 +63,4 @@ Keputusan pemilik 2026-12-31: gaya babak boleh campur ikut penceritaan (papan si
 - Reel 25: Manik Rom di Sungai Johor: 600 manik Gerald Gardner, 1932 (TERSIAR 2026-12-30 21:00 MYT, https://www.facebook.com/reel/1376162767900874; komen buku 2026-12-31 + playlist 2026-12-31)
 - Reel 26: Loceng gangsa Muar: ditemui 1963 di Grisek, dibuat c.150 Masihi (TERSIAR 2026-12-31 21:00 MYT, https://www.facebook.com/reel/1862912084951157; komen buku 2026-12-31 + playlist 2026-12-31)
 - Reel 27: Kapal Ranee, Sedili 1923: hadiah diraja yang tidak dijelaskan (DIJADUALKAN 2027-01-01 21:00 MYT, Uplika post_7f3bf4de910c6d3b, video 3D; pautan buku sedia; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel27)
-- Reel 28: Orang Mawas, Kota Tinggi (DIJADUALKAN 2027-01-02 21:00 MYT, Uplika post_7e0055be836c8515; video 71.8s; pautan buku BELUM ADA, tunggu puzzle Shopee; gaya campur: suluh, komik, kertas timbul, papan siasatan, kamera hutan)
+- Reel 28: Orang Mawas, Kota Tinggi (DIJADUALKAN 2027-01-02 21:00 MYT, Uplika post_7e0055be836c8515; video 71.8s; pautan buku sedia (MSreel28); gaya campur: suluh, komik, kertas timbul, papan siasatan, kamera hutan)
