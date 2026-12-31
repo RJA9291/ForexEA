@@ -16,7 +16,7 @@ Keputusan pemilik 2026-12-31: gaya babak boleh campur ikut penceritaan (papan si
 
 ## Senarai menunggu (Johor)
 (cadangan 2026-12-31; fakta perlu disahkan dari sumber utama sebelum skrip)
-- Orang Mawas / Bigfoot Johor: laporan November 2005 dekat Endau-Rompin, tapak kaki hingga 45 cm; siasatan rasmi negeri, tiada bukti sah
+- Orang Mawas / Bigfoot Johor: November 2005, tiga pekerja kolam ikan di Kampung Mawai, Kota Tinggi mendakwa nampak tiga makhluk berbulu; tapak 45 cm; siasatan rasmi negeri diumumkan 26 Jan 2006 (Malaysiakini 46268, NZ Herald/Independent); Jabatan Perhutanan: ekspedisi sekitar 2010 di Hutan Simpan Panti tiada penemuan (Utusan 234664); tapak dekat Endau-Rompin 2014 disahkan gajah (The Star 2014-05-20, dari carian). JANGAN guna dakwaan orang utan dilepaskan Sultan (kerabat diraja).
 - Santa Catarina, 1603: kapal Portugis dirampas Belanda berhampiran muara Sungai Johor (sumber lain: timur Singapura); ada pertempuran beberapa jam
 - Batu megalit Kampung Bekoh, Tangkak: megalit atau nisan lama? (Muzium Negara tidak bersetuju dengan pengkaji tempatan)
 
