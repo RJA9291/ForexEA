@@ -361,7 +361,7 @@ def main():
     # ---- final render ----
     vf = "ass=captions.ass" if cfg.get("burn_captions", True) else "null"
     run(["ffmpeg", "-y", "-v", "error", "-i", "video.mp4", "-i", "audio.wav", "-vf", vf,
-         "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+         "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(root / out_name)], cwd=build)
     print(f"done: {out_name}  ({len(clip_list)} clips, {len(caps)} captions)")
 
