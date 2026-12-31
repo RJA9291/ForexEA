@@ -12,6 +12,8 @@ Keputusan pemilik 2026-12-27: ELAKKAN KISAH PERANG. Guna konsep Reel 21 (kapal k
 
 Keputusan pemilik 2026-12-31: gaya cerita MISTERI dan santai, jangan tegang macam dokumentari National Geographic.
 
+Keputusan pemilik 2026-12-31: gaya babak boleh campur ikut penceritaan (papan siasatan, filem lama 1920-an, kamera penyelam, lampu suluh, komik misteri, kertas timbul; contoh di Contoh-Gaya/). Wayang kulit ditolak. Tanpa kredit berbayar.
+
 ## Senarai menunggu (Johor)
 (cadangan 2026-12-31; fakta perlu disahkan dari sumber utama sebelum skrip)
 - Orang Mawas / Bigfoot Johor: laporan November 2005 dekat Endau-Rompin, tapak kaki hingga 45 cm; siasatan rasmi negeri, tiada bukti sah
