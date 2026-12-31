@@ -19,6 +19,8 @@ Optional config keys (defaults give the original 16:9 episode output):
   scene "map"           {"title": "...", "points": [{"name": "...", "xy": [fx, fy]}, ...]}: animated route
   scene "fx3d"          {"move": "push|pull|left|right", "air": "fog|bubbles|dust|none"}: depth-based 3D camera
                         move with drifting particles, together with "info" if present (tools/reel_3d.py)
+  scene "style"         {"style": "suluh|kamera|komik|kertas|papan", ...}: animated scene style, with the
+                        top-level "board" for papan scenes (tools/reel_styles.py)
 """
 import hashlib
 import json
@@ -162,6 +164,35 @@ def clip_3d_job(build, i, img, n, sc):
     return out, None if out.exists() else ["python", str(tool), str(img), f"{n / FPS:.4f}", str(out), *args]
 
 
+def style_job(build, i, image_dir, n, sc, cfg):
+    """Output path and command for an animated style scene (reel_styles.py, system python); command is None when cached."""
+    tool = Path(__file__).with_name("reel_styles.py")
+    spec = {**sc["style"], "info": sc.get("info")}
+    spec.setdefault("image", sc["image"])
+    if spec["style"] == "papan":
+        spec["board"] = cfg["board"]
+    files = [tool, tool.with_name("reel_3d.py"), tool.with_name("reel_fx.py")]
+
+    def resolve(o):
+        if isinstance(o, list):
+            return [resolve(x) for x in o]
+        if isinstance(o, dict):
+            o = {k: resolve(v) for k, v in o.items()}
+            if "image" in o:
+                f = (image_dir / o["image"]).resolve()
+                files.append(f)
+                o["image"] = str(f)
+        return o
+
+    text = json.dumps(resolve(spec), ensure_ascii=False, sort_keys=True)
+    stamps = [f.stat().st_mtime_ns for f in files]
+    key = hashlib.sha1(f"{text}|{stamps}|{n}|{W}x{H}".encode()).hexdigest()[:10]
+    out = build / "clips" / f"s{i + 1:02d}_gaya_{key}.mp4"
+    spec_file = build / f"gaya_{i + 1:02d}.json"
+    spec_file.write_text(text, encoding="utf-8")
+    return out, None if out.exists() else ["python", str(tool), str(spec_file), f"{n / FPS:.4f}", str(out)]
+
+
 def main():
     global W, H
     cfg_path = Path(sys.argv[1]).resolve()
@@ -207,6 +238,13 @@ def main():
             kinds[0] = sc["motion"]
         next_hard = i + 1 < len(scenes) and scenes[i + 1].get("cut") == "hard"
         img = image_dir / sc["image"]
+        if sc.get("style"):
+            out, cmd = style_job(build, i, image_dir, total, sc, cfg)
+            clip_list.append(out)
+            if cmd:
+                jobs_3d.append(cmd)
+            print(f"scene {i + 1:02d}: {total / FPS:6.1f}s {sc['style']['style']}")
+            continue
         if sc.get("fx3d"):
             out, cmd = clip_3d_job(build, i, img, total, sc)
             clip_list.append(out)
