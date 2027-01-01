@@ -17,8 +17,6 @@ Keputusan pemilik 2026-12-31: gaya babak boleh campur ikut penceritaan (papan si
 Keputusan pemilik 2027-01-01: JANGAN buat cerita hantu (pocong, puntianak, bunian). Guna penemuan sebenar atau kejadian pelik.
 
 ## Senarai menunggu (Johor)
-(Reel 30 dipilih pemilik 2027-01-01: Serpihan pesawat Desaru, skrip LULUS 2027-01-01)
-- Serpihan pesawat Desaru: ditemui Jumaat 28 Jan 2022, berteritip, warna merah biru; pakar anggar 10-15 tahun di laut; menteri sahkan 31 Mac 2022 serpihan pesawat kecil, belum dikaitkan dengan mana-mana insiden. Jangan kaitkan dengan MH370. Sumber: thevibes.com 53256 dan 57565 (57565 belum dibaca penuh), The Star 2022-01-31
 - Bunyi meriam sebelum banjir, Kota Tinggi: kata orang lama bermula 1969; saksi bernama 2006, 2007, 2021; tiada siapa tahu di mana meriam; tiada kajian. Sumber: Kosmo 2021-01-08, The Star 2021-01-09
 (cadangan 2026-12-31; fakta perlu disahkan dari sumber utama sebelum skrip)
 - Perahu lama Kampung Spang Loi, Segamat (Mac 2014): disangka tunggul kayu, rupanya rangka perahu; penemu kemudian bermimpi dikejar dua lelaki besar (The Star 2014-03-26, perenggan awal; Kosmo melalui blog 1bekok, belum dibaca penuh). Usia tidak disahkan: "lebih 100 tahun" lawan "ratusan tahun".
@@ -72,3 +70,4 @@ Keputusan pemilik 2027-01-01: JANGAN buat cerita hantu (pocong, puntianak, bunia
 - Reel 27: Kapal Ranee, Sedili 1923: hadiah diraja yang tidak dijelaskan (DIJADUALKAN 2027-01-01 21:00 MYT, Uplika post_7f3bf4de910c6d3b, video 3D; pautan buku sedia; buku komen: Sejarah Johor (Buyong Adil), Sub_id MSreel27)
 - Reel 28: Orang Mawas, Kota Tinggi (DIJADUALKAN 2027-01-02 21:00 MYT, Uplika post_7e0055be836c8515; video 71.8s; pautan buku sedia (MSreel28); gaya campur: suluh, komik, kertas timbul, papan siasatan, kamera hutan)
 - Reel 29: Batu Putih, Parit Sulong, Batu Pahat: batu sebesar gajah, kampung dibuka 1876; cerita api 1905 tanpa kesan terbakar, puting beliung 1924, "bandar" ghaib 1958. Semuanya cerita penduduk (RICHER UTHM item 1181, mStar 2019-11-07); tiada kajian saintifik ditemui. (dipilih pemilik, skrip LULUS 2027-01-01; DIJADUALKAN 2027-01-03 21:00 MYT, Uplika post_bb3865d6d14afe3a; video 74.4s; pautan buku sedia https://s.shopee.com.my/6VQeY9Ai5b)
+- Reel 30: Serpihan pesawat Desaru: ditemui Jumaat 28 Jan 2022, berteritip, warna merah biru; pakar anggar 10-15 tahun di laut; menteri sahkan 31 Mac 2022 serpihan pesawat kecil, belum dikaitkan dengan mana-mana insiden. Jangan kaitkan dengan MH370. Sumber: thevibes.com 53256 dan 57565, Utusan 2022-01-31, The Star 2022-01-31 (dipilih pemilik, skrip LULUS 2027-01-01; video siap 75.5s, MENUNGGU KELULUSAN terbit)
