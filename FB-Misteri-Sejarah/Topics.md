@@ -17,11 +17,14 @@ Keputusan pemilik 2026-12-31: gaya babak boleh campur ikut penceritaan (papan si
 Keputusan pemilik 2027-01-01: JANGAN buat cerita hantu (pocong, puntianak, bunian). Guna penemuan sebenar atau kejadian pelik.
 
 ## Senarai menunggu (Johor)
-- Bunyi meriam sebelum banjir, Kota Tinggi: kata orang lama bermula 1969; saksi bernama 2006, 2007, 2021; tiada siapa tahu di mana meriam; tiada kajian. Sumber: Kosmo 2021-01-08, The Star 2021-01-09
+- Bunyi meriam sebelum banjir, Kota Tinggi (DICADANGKAN untuk Reel 31, 2027-01-01): cerita lama kata pertama didengar 1969; Zainal Zaini dengar waktu Maghrib 2006, esoknya berpindah; Afzainizam Kastrai dengar dua das pagi Sabtu sebelum banjir Jan 2021, juga 2006 dan 2007; Muhammad Yazid Ayub: lain daripada petir atau mercun, tiada siapa tahu di mana meriam. Teori penduduk: air Sungai Bedil bertembung Sungai Danau Raja. Tiada pakar atau agensi dipetik. Sumber: Kosmo 2021-01-08 (dibaca penuh), The Star 2021-01-09 (satu ayat sahaja, memetik Kosmo). Belum disemak: asal nama Sungai Bedil (bedil = senjata api).
 (cadangan 2026-12-31; fakta perlu disahkan dari sumber utama sebelum skrip)
 - Perahu lama Kampung Spang Loi, Segamat (Mac 2014): disangka tunggul kayu, rupanya rangka perahu; penemu kemudian bermimpi dikejar dua lelaki besar (The Star 2014-03-26, perenggan awal; Kosmo melalui blog 1bekok, belum dibaca penuh). Usia tidak disahkan: "lebih 100 tahun" lawan "ratusan tahun".
 - Santa Catarina, 1603: kapal Portugis dirampas Belanda berhampiran muara Sungai Johor (sumber lain: timur Singapura); ada pertempuran beberapa jam
 - Batu megalit Kampung Bekoh, Tangkak: megalit atau nisan lama? (Muzium Negara tidak bersetuju dengan pengkaji tempatan)
+- "Harta karun" Bukit Jeragan (Pulau Kundur), Batu Pahat: penduduk dakwa jumpa manik, tembikar, syiling, emas; seorang mencari sejak 1990. Dakwaan sahaja, tiada pengesahan pakar; ada kaitan tentera Jepun. Sumber: blog southeastasianarchaeology.com 2014-06-23 memetik Sinar Harian 2014-06-11 (asal belum dibaca)
+- Tulang ikan paus Desaru: dijumpai pelancong Singapura 3 Mei 2026, dihantar ke FRI Rantau Abang; spesies belum dilaporkan. Sumber: Bernama 2026-05-21 (dibaca penuh). Bahan masih nipis
+- 307 batu nisan lama dekat Sungai Pemandi, Kota Tinggi (Nov 2025), ada yang dipercayai gaya Aceh: TANYA PEMILIK dahulu, kubur sedang dipindahkan dan mungkin berkait kerabat lama. Sumber: Malay Mail 2025-11-18 (dibaca penuh)
 
 ## Nusantara (DITANGGUH sejak 2026-12-20)
 - Trowulan: ibu kota Majapahit yang tertimbus
