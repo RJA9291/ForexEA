@@ -1,0 +1,234 @@
+{
+  "audio_dir": "audio",
+  "image_dir": "images",
+  "parts_file": "parts.txt",
+  "build_dir": "build",
+  "output": "MisteriSejarah-Reel-29.mp4",
+  "part_gap": 0.4,
+  "width": 1080,
+  "height": 1920,
+  "fit": "cover",
+  "shot_seconds": 5.0,
+  "caption_font_size": 72,
+  "caption_margin_v": 560,
+  "caption_words": 4,
+  "end_title": "FOLLOW",
+  "end_subtitle": "KISAH BARU SETIAP MALAM 9PM",
+  "end_card_seconds": 2.0,
+  "end_title_size": 150,
+  "end_subtitle_size": 58,
+  "hum_amplitude": 0.0,
+  "burn_captions": true,
+  "scenes": [
+    {
+      "image": "scene01.png",
+      "part": 1,
+      "offset_frac": 0.0,
+      "hum": false,
+      "focus": [],
+      "motion": "wide_in",
+      "word": 0
+    },
+    {
+      "image": "scene02.png",
+      "part": 1,
+      "offset_frac": 0.5,
+      "hum": false,
+      "focus": [],
+      "motion": "pan_lr",
+      "cut": "hard",
+      "word": 5
+    },
+    {
+      "image": "scene03.png",
+      "part": 2,
+      "offset_frac": 0.0,
+      "hum": false,
+      "focus": [],
+      "motion": "wide_out",
+      "word": 0
+    },
+    {
+      "image": "scene04.png",
+      "part": 2,
+      "offset_frac": 0.5,
+      "hum": false,
+      "focus": [],
+      "motion": "pan_rl",
+      "cut": "hard",
+      "info": {
+        "big": "1876",
+        "sub": "kampung dibuka",
+        "say": "lapan belas"
+      },
+      "word": 7
+    },
+    {
+      "image": "scene05.png",
+      "part": 3,
+      "offset_frac": 0.0,
+      "hum": false,
+      "focus": [],
+      "motion": "wide_in",
+      "word": 0
+    },
+    {
+      "image": "scene06.png",
+      "part": 3,
+      "offset_frac": 0.5,
+      "hum": false,
+      "focus": [],
+      "motion": "pan_lr",
+      "cut": "hard",
+      "word": 7
+    },
+    {
+      "image": "scene07.png",
+      "part": 4,
+      "offset_frac": 0.0,
+      "hum": false,
+      "focus": [],
+      "motion": "wide_out",
+      "info": {
+        "big": "1905",
+        "sub": "malam Wak Naim nampak api",
+        "say": "Sembilan belas"
+      },
+      "word": 0
+    },
+    {
+      "image": "scene08.png",
+      "part": 4,
+      "offset_frac": 0.5,
+      "hum": false,
+      "focus": [],
+      "motion": "pan_rl",
+      "cut": "hard",
+      "word": 8
+    },
+    {
+      "image": "scene09.png",
+      "part": 5,
+      "offset_frac": 0.0,
+      "hum": false,
+      "focus": [],
+      "motion": "wide_in",
+      "word": 0
+    },
+    {
+      "image": "scene10.png",
+      "part": 5,
+      "offset_frac": 0.5,
+      "hum": false,
+      "focus": [],
+      "motion": "pan_lr",
+      "cut": "hard",
+      "word": 4
+    },
+    {
+      "image": "scene11.png",
+      "part": 6,
+      "offset_frac": 0.0,
+      "hum": false,
+      "focus": [],
+      "motion": "wide_out",
+      "info": {
+        "big": "1958",
+        "sub": "pekebun berehat di situ",
+        "say": "Sembilan belas"
+      },
+      "word": 0
+    },
+    {
+      "image": "scene12.png",
+      "part": 6,
+      "offset_frac": 0.5,
+      "hum": false,
+      "focus": [],
+      "motion": "pan_rl",
+      "cut": "hard",
+      "word": 10
+    },
+    {
+      "image": "scene13.png",
+      "part": 7,
+      "offset_frac": 0.0,
+      "hum": false,
+      "focus": [],
+      "motion": "wide_in",
+      "word": 0
+    },
+    {
+      "image": "scene14.png",
+      "part": 7,
+      "offset_frac": 0.5,
+      "hum": false,
+      "focus": [],
+      "motion": "pan_lr",
+      "cut": "hard",
+      "word": 3
+    },
+    {
+      "image": "scene15.png",
+      "part": 8,
+      "offset_frac": 0.0,
+      "hum": false,
+      "focus": [],
+      "motion": "wide_out",
+      "word": 0
+    },
+    {
+      "image": "scene16.png",
+      "part": 8,
+      "offset_frac": 0.5,
+      "hum": false,
+      "focus": [],
+      "motion": "pan_rl",
+      "cut": "hard",
+      "word": 12
+    },
+    {
+      "image": "scene17.png",
+      "part": 9,
+      "offset_frac": 0.0,
+      "hum": false,
+      "focus": [],
+      "motion": "wide_in",
+      "word": 0
+    },
+    {
+      "image": "scene18.png",
+      "part": 9,
+      "offset_frac": 0.5,
+      "hum": false,
+      "focus": [],
+      "motion": "pan_lr",
+      "cut": "hard",
+      "word": 6
+    },
+    {
+      "image": "scene19.png",
+      "part": 10,
+      "offset_frac": 0.0,
+      "hum": false,
+      "focus": [],
+      "motion": "wide_out",
+      "word": 0
+    },
+    {
+      "image": "scene20.png",
+      "part": 10,
+      "offset_frac": 0.5,
+      "hum": false,
+      "focus": [],
+      "motion": "pan_rl",
+      "cut": "hard",
+      "info": {
+        "big": "FOLLOW",
+        "sub": "kisah baru setiap malam 9pm",
+        "say": "Follow"
+      },
+      "word": 8
+    }
+  ]
+}

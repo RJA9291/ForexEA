@@ -5,7 +5,7 @@
 
 A depth map (Depth Anything V2 Small, Apache 2.0, local CPU) makes near things move more than far
 things, and drifting fog, bubbles or dust is added in front of the picture. The depth map is saved
-next to the output's folder and reused. --big/--sub draw the same fact card as reel_fx.py.
+next to the output's folder and reused. --big/--sub draw the same fact card as reel_fx.py, --at seconds into the scene.
 Model file: ~/.cache/depth-anything-v2-small/model.onnx (huggingface.co/onnx-community/depth-anything-v2-small)
 """
 import argparse
@@ -158,6 +158,7 @@ def main():
     ap.add_argument("--strength", type=float, default=1.0)
     ap.add_argument("--big", default="")
     ap.add_argument("--sub", default="")
+    ap.add_argument("--at", type=float, default=0.0)
     a = ap.parse_args()
 
     img, _ = cover(Image.open(a.image).convert("RGB"))
@@ -175,7 +176,7 @@ def main():
             frame = air.add(frame, i / FPS)
         out = Image.fromarray(np.clip(frame, 0, 255).astype(np.uint8))
         if a.big:
-            out = fact_card(out.convert("RGBA"), i / FPS, a.seconds, a.big, a.sub)
+            out = fact_card(out.convert("RGBA"), i / FPS - a.at, a.seconds - a.at, a.big, a.sub)
         enc.add(out)
     enc.close()
     tmp.replace(a.out)

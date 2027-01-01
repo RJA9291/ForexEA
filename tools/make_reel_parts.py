@@ -10,8 +10,10 @@ Reads <reel_dir>/script.md and writes:
 Script format, per scene (narration = the other lines):
   [SCENE: shot A | shot B]          every " | "-separated shot is one image, shown for an equal share
                                     of the scene; a shot written as PETA is the scene's animated map
+  narration may hold " // " where the next shot starts; cuts then follow the spoken word
   [INFO: 1511 | Portugis tawan Melaka | 2]   optional fact card; on shot 2 of the scene, or without
-                                    the number on the scene's first non-map shot
+                                    the number on the scene's first non-map shot; an optional fourth
+                                    field is the narration word(s) at which the card appears
   [PETA: <region, English> | <title> | <place A> > <place B> > ...]   optional, needed for a PETA shot
 Map point coordinates are filled into edit.json after the map image exists (see prompts/fb_reel_gambar.md).
 """
@@ -54,6 +56,14 @@ bad_peta = [i + 1 for i, sc in enumerate(scenes)
             or (sc["peta"] and (len(sc["peta"]) != 3 or ">" not in sc["peta"][2]))]
 if bad_peta:
     sys.exit(f"Scenes {bad_peta}: a PETA shot needs [PETA: region | title | A > B], and the tag needs a PETA shot")
+for i, sc in enumerate(scenes, 1):
+    pieces = [p.split() for p in sc["body"].split("//")]
+    sc["cuts"] = [sum(map(len, pieces[:k])) for k in range(len(pieces))]
+    if len(pieces) > 1 and len(pieces) != len([d for d in sc["desc"].split("|") if d.strip()]):
+        sys.exit(f"Scene {i}: {len(pieces) - 1} '//' marks do not match its shots")
+    sc["body"] = re.sub(r"\s*//\s*", " ", sc["body"])
+    if sc["info"] and len(sc["info"]) > 3 and sc["info"][3].lower() not in sc["body"].lower():
+        sys.exit(f"Scene {i}: card words not in the narration: {sc['info'][3]}")
 digits = sorted({m for sc in scenes for m in re.findall(r"\S*\d\S*", sc["body"])})
 if digits:
     print("WARNING digits left in narration (TTS may misread):", digits)
@@ -78,6 +88,10 @@ for i, sc in enumerate(scenes, 1):
             extra["map"] = {"title": title, "points": [{"name": p.strip(), "xy": None} for p in route.split(">")]}
         elif k == info_at:
             extra["info"] = {"big": sc["info"][0], "sub": sc["info"][1] if len(sc["info"]) > 1 else ""}
+            if len(sc["info"]) > 3:
+                extra["info"]["say"] = sc["info"][3]
+        if len(sc["cuts"]) > 1:
+            extra["word"] = sc["cuts"][k]
         shots.append((i, k / len(descs), d, extra))
 
 prompts = [f"# Prompt gambar Reel ({len(shots)} gambar, menegak 9:16)\n",

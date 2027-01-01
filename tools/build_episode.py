@@ -14,12 +14,14 @@ Optional config keys (defaults give the original 16:9 episode output):
   caption_font_size, caption_margin_v, caption_words
   end_card_seconds: 0   no end card; end_title_size, end_subtitle_size
   scene "offset_frac"   start at this fraction of its part's length (added to "offset")
+  scene "word"          start at this word (index) of its part instead, from audio/partNN.json (edge_tts_parts.py);
+                        info "say" makes the fact card wait for those words. Captions follow the same word times.
   scene "motion"        camera move of its first shot: wide_in, wide_out, pan_lr, pan_rl
   scene "info"          {"big": "1511", "sub": "..."}: fact card over the image (tools/reel_fx.py)
   scene "map"           {"title": "...", "points": [{"name": "...", "xy": [fx, fy]}, ...]}: animated route
   scene "fx3d"          {"move": "push|pull|left|right", "air": "fog|bubbles|dust|none"}: depth-based 3D camera
                         move with drifting particles, together with "info" if present (tools/reel_3d.py)
-  scene "style"         {"style": "suluh|kamera|komik|kertas|papan", ...}: animated scene style, with the
+  scene "style"         {"style": "suluh|kamera|komik|kertas|filem|papan", ...}: animated scene style, with the
                         top-level "board" for papan scenes (tools/reel_styles.py)
 """
 import hashlib
@@ -37,6 +39,7 @@ W, H = 1920, 1080
 SHOT_TARGET_S = 7.5
 FADE_S = 0.35
 END_FADE_S = 1.2
+LEAD_S = 0.06  # pictures and captions appear this long before the word is heard
 FONT = "C\\:/Windows/Fonts/impact.ttf"
 
 
@@ -115,10 +118,57 @@ def chunk_words(text, max_words=6):
     return chunks
 
 
+def norm(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def word_times(audio_dir, num, text):
+    """(word, start, end) for every written word of a part, or None without TTS word times."""
+    f = audio_dir / f"part{num:02d}.json"
+    if not f.exists():
+        return None
+    spoken = [(a, b) for w, a, b in json.loads(f.read_text(encoding="utf-8")) for _ in norm(w)]
+    words = text.split()
+    if len(spoken) != sum(len(norm(w)) for w in words):
+        sys.exit(f"part{num:02d}: word times do not match the narration, run the TTS again")
+    out, k = [], 0
+    for w in words:
+        n = len(norm(w))
+        out.append((w, spoken[k][0], spoken[k + n - 1][1]) if n else (w, out[-1][2], out[-1][2]))
+        k += n
+    return out
+
+
+def say_time(words, say):
+    """Start of the spoken phrase `say`."""
+    want = [norm(w) for w in say.split()]
+    have = [norm(w[0]) for w in words]
+    for k in range(len(have) - len(want) + 1):
+        if have[k:k + len(want)] == want:
+            return words[k][1]
+    sys.exit(f"words not in the narration: {say}")
+
+
+def caption_groups(words, cuts, most):
+    """Word index ranges for captions: never across a sentence end or a picture change, otherwise evenly sized."""
+    runs, a = [], 0
+    for k in range(1, len(words) + 1):
+        if k == len(words) or k in cuts or words[k - 1][0][-1] in ".?!":
+            runs.append((a, k))
+            a = k
+    groups = []
+    for a, b in runs:
+        c = next((k for k in range(a + 2, b - 1) if words[k - 1][0][-1] in ",:;"), None)
+        for x, y in ([(a, c), (c, b)] if c else [(a, b)]):
+            n = -(-(y - x) // most)
+            groups += [(x + (y - x) * j // n, x + (y - x) * (j + 1) // n) for j in range(n)]
+    return groups
+
+
 def ts_ass(t):
     h, rem = divmod(t, 3600)
     m, s = divmod(rem, 60)
-    return f"{int(h)}:{int(m):02d}:{s:05.2f}"
+    return f"{int(h)}:{int(m):02d}:{int(s * 100 + 1e-6) / 100:05.2f}"
 
 
 def ts_srt(t):
@@ -158,6 +208,8 @@ def clip_3d_job(build, i, img, n, sc):
     args = ["--move", fx.get("move", "push"), "--air", fx.get("air", "none"), "--strength", str(fx.get("strength", 1.0))]
     if info:
         args += ["--big", info["big"], "--sub", info.get("sub", "")]
+        if info.get("at"):
+            args += ["--at", str(info["at"])]
     stamps = [f.stat().st_mtime_ns for f in (img, tool, tool.with_name("reel_fx.py"))]
     key = hashlib.sha1(f"{img}|{stamps}|{n}|{W}x{H}|{args}".encode()).hexdigest()[:10]
     out = build / "clips" / f"s{i + 1:02d}_3d_{key}.mp4"
@@ -221,6 +273,17 @@ def main():
     scenes = cfg["scenes"]
     starts = [part_start[s["part"] - 1] + s.get("offset", 0.0) + s.get("offset_frac", 0.0) * durs[s["part"] - 1]
               for s in scenes]
+    raw = (root / cfg["parts_file"]).read_text(encoding="utf-8")
+    chunks = re.split(r"^===== PART (\d+).*?=====\s*$", raw, flags=re.M)[1:]
+    bodies = {int(chunks[k]): [p.strip() for p in chunks[k + 1].strip().split("\n\n") if p.strip() and not p.strip().startswith("Gambar:")]
+              for k in range(0, len(chunks), 2)}
+    timed = {num: word_times(audio_dir, num, " ".join(paras)) for num, paras in bodies.items()}
+    for i, s in enumerate(scenes):
+        if s.get("word"):
+            starts[i] = part_start[s["part"] - 1] + timed[s["part"]][s["word"]][1] - LEAD_S
+        if (s.get("info") or {}).get("say"):
+            at = part_start[s["part"] - 1] + say_time(timed[s["part"]], s["info"]["say"]) - LEAD_S - starts[i]
+            s["info"]["at"] = round(max(at, 0), 2)
     bounds = [round(x * FPS) for x in starts] + [round(audio_end * FPS)]
 
     # ---- video clips ----
@@ -315,12 +378,18 @@ def main():
          "-map", "[a]", "-c:a", "pcm_s16le", "audio.wav"], cwd=build)
 
     # ---- captions from paragraph timing ----
-    raw = (root / cfg["parts_file"]).read_text(encoding="utf-8")
-    chunks = re.split(r"^===== PART (\d+).*?=====\s*$", raw, flags=re.M)[1:]
     caps = []
-    for k in range(0, len(chunks), 2):
-        num, body = int(chunks[k]), chunks[k + 1]
-        paras = [p.strip() for p in body.strip().split("\n\n") if p.strip() and not p.strip().startswith("Gambar:")]
+    for num, paras in bodies.items():
+        if timed[num]:
+            ws, p0 = timed[num], part_start[num - 1]
+            cuts = {s["word"]: bounds[i] / FPS for i, s in enumerate(scenes) if s["part"] == num and s.get("word")}
+            mine = [[cuts.get(x, max(p0, p0 + ws[x][1] - LEAD_S)), p0 + ws[y - 1][2] + .2, " ".join(w[0] for w in ws[x:y])]
+                    for x, y in caption_groups(ws, cuts, cfg.get("caption_words", 6))]
+            for c, after in zip(mine, mine[1:]):
+                c[1] = after[0] if after[0] - c[1] < .3 else c[1]
+            mine[-1][1] = min(mine[-1][1], p0 + durs[num - 1])
+            caps += map(tuple, mine)
+            continue
         segs = speech_segments(audio_dir / f"part{num:02d}.wav", 0.6)
         if len(segs) != len(paras):
             print(f"  part{num:02d}: {len(segs)} speech blocks vs {len(paras)} paragraphs, timing spread evenly")
@@ -340,6 +409,11 @@ def main():
                 dt = span * w / sum(weights)
                 caps.append((t0, t0 + dt, c))
                 t0 += dt
+
+    for a, b, c in caps:  # a caption may never stay on screen into the next picture
+        i = max(k for k, x in enumerate(bounds[:-1]) if x / FPS <= a + .001)
+        if all(timed.values()) and b > bounds[i + 1] / FPS + .001:
+            sys.exit(f"caption '{c}' runs from scene {i + 1} into the next picture")
 
     ass = [
         "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "",

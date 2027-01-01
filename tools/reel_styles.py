@@ -8,6 +8,7 @@ spec["style"], image paths absolute, times in seconds from the start of the scen
   komik   comic page: panels [{image, box [x0,y0,x1,y1], zoom, cx, cy, at}], boxes [{text, x, y, at, size}],
           bubbles [{text, box, tail [x, y], at}]
   kertas  stop-motion paper layers: image
+  filem   old sepia film, 16 frames a second with flicker, scratches and gate weave: image
   papan   investigation board: board {image, items {id: ...}}, show [id, ...], new {id: t}, strings [[a, b, t], ...],
           cam [[t, x, y, view width], ...]; board may have crop [x0, y0, x1, y1] (fractions); items are {image, zoom, cx, cy, cap} | {note} | {empty: caption}, with x, y, rot, w
 All styles take "info" {big, sub} for the fact card. Negative times mean "already there".
@@ -171,6 +172,40 @@ class Kertas(Scene3D):
             f = warp(self.src, self.d, (1.10 - .02 * s / dur, .02 + .06 * s / dur, 95 * np.sin(s * 1.15 - .8),
                                         (1 - up) * -150 + 12 * np.sin(s * 1.6)))
             self.last = (k, to_img(f + np.roll(self.grain, k * 37, 1)))
+        return self.last[1].copy()
+
+
+class Filem(Scene3D):
+    def setup(self):
+        self.grain = self.rng.normal(0, 15, (H + 200, W + 200, 1)).astype(np.float32)
+        yy, xx = np.ogrid[0:H, 0:W]
+        self.vig = np.clip(1.12 - ((xx - W / 2) / (W * .80)) ** 2 - ((yy - H / 2) / (H * .74)) ** 2, .12, 1).astype(np.float32)[..., None]
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).rounded_rectangle((44, 50, W - 44, H - 50), 70, fill=255)
+        self.gate = np.asarray(m.filter(ImageFilter.GaussianBlur(6)), np.float32)[..., None] / 255
+        self.last = (None, None)
+
+    def frame(self, t, dur):
+        k = int(t * 16)
+        if self.last[0] != k:
+            s, r = k / 16, np.random.default_rng(k + 501)
+            p = s / dur
+            f = warp(self.src, self.d, (1.07 + .05 * p, .10 * p, 22 * np.sin(s * .8), -8 * p))
+            g = np.clip((f @ np.array([.3, .59, .11], np.float32) - 118) * 1.15 + 122, 0, 255)[..., None]
+            f = g * np.array([1.0, .86, .64], np.float32) * (.93 + .09 * r.random()) + 12
+            ox, oy = r.integers(0, 200, 2)
+            f = f * self.vig + self.grain[oy:oy + H, ox:ox + W]
+            f = np.roll(f, (int(r.integers(-3, 4)), int(r.integers(-2, 3))), (0, 1)) * self.gate + 6
+            im = to_img(f)
+            d = ImageDraw.Draw(im)
+            held = np.random.default_rng(k // 6)  # long scratches stay a few frames, specks only one
+            for _ in range(int(held.integers(0, 3))):
+                x = int(held.integers(80, W - 80)) + int(r.integers(-3, 4))
+                d.line([(x + 2 * np.sin(j / 3), 50 + j * 70) for j in range(27)], fill=(226, 206, 166), width=2)
+            for _ in range(int(r.integers(4, 16))):
+                x, y, q = int(r.integers(60, W - 60)), int(r.integers(60, H - 60)), int(r.integers(2, 8))
+                d.ellipse((x, y, x + q, y + q * 1.6), fill=(240, 225, 190) if r.random() < .5 else (20, 14, 9))
+            self.last = (k, im)
         return self.last[1].copy()
 
 
@@ -338,7 +373,7 @@ class Papan:
         return im
 
 
-STYLES = {"suluh": Suluh, "kamera": Kamera, "kertas": Kertas, "komik": Komik, "papan": Papan}
+STYLES = {"suluh": Suluh, "kamera": Kamera, "kertas": Kertas, "komik": Komik, "papan": Papan, "filem": Filem}
 
 
 def main():
