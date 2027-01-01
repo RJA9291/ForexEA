@@ -1,20 +1,20 @@
 # Reel 30: Serpihan Desaru
 ---
 
-[SCENE: A wide empty tropical beach at golden late afternoon, a large curved metal panel lying at the waterline far away, waves around it, photorealistic cinematic lighting, natural colours | A large curved piece of aircraft fuselage skin lying on wet sand, faded red and blue paint, no letters, no numbers, photorealistic cinematic lighting, natural colours]
+[SCENE: A wide empty tropical beach at golden late afternoon, a door-sized gently curved metal panel with torn edges, upper half faded red, lower half faded blue, lying at the waterline in the middle distance, waves around it, photorealistic cinematic lighting, natural colours | A door-sized gently curved metal panel with torn edges, upper half faded red, lower half faded blue, lying on wet sand, a few grey barnacles, photorealistic cinematic lighting, natural colours]
 > Gaya: gambar 3D
 Petang di Desaru, laut hantar sesuatu ke pantai. // Rupanya macam badan kapal terbang.
 
-[SCENE: A quiet beach resort with coconut palms facing the sea at late afternoon, no signs, photorealistic cinematic lighting, natural colours | Two Malay hotel workers in plain uniforms seen from behind, standing over a large curved metal panel on the beach, photorealistic cinematic lighting, natural colours]
+[SCENE: A quiet beach resort with coconut palms facing the sea at late afternoon, no signs, photorealistic cinematic lighting, natural colours | Two Malay hotel workers in plain uniforms seen from behind, standing over a door-sized gently curved metal panel with torn edges, upper half faded red, lower half faded blue, on the beach, photorealistic cinematic lighting, natural colours]
 [INFO: 28 JAN 2022 | Pantai Desaru, Johor | 1 | Dua puluh lapan]
 > Gaya: gambar 3D
 Dua puluh lapan Januari, dua ribu dua puluh dua. // Pekerja hotel yang jumpa, sekitar jam enam.
 
-[SCENE: Close view of a curved metal panel with faded red and blue paint in torch light at dusk, no letters, no numbers, photorealistic cinematic lighting, natural colours | Extreme close-up of clusters of grey barnacles growing on faded painted metal, torch light, photorealistic cinematic lighting, natural colours]
+[SCENE: Close view of a door-sized gently curved metal panel with torn edges, upper half faded red, lower half faded blue, on sand in torch light at dusk, photorealistic cinematic lighting, natural colours | Extreme close-up of clusters of grey barnacles growing on faded red and blue painted metal, torch light, photorealistic cinematic lighting, natural colours]
 > Gaya: LAMPU SULUH
 Warnanya merah dan biru. // Tapi badannya dah bertompok teritip.
 
-[SCENE: A curved metal aircraft panel drifting underwater in deep blue sea, light rays from above, photorealistic cinematic lighting, natural colours | The same curved metal panel underwater covered with many barnacles, small fish around it, dark blue sea, photorealistic cinematic lighting, natural colours]
+[SCENE: A door-sized gently curved metal panel with torn edges, upper half faded red, lower half faded blue, clean, drifting underwater in deep blue sea, light rays from above, photorealistic cinematic lighting, natural colours | A door-sized gently curved metal panel with torn edges, upper half faded red, lower half faded blue, underwater, covered with many grey barnacles, small fish around it, dark blue sea, photorealistic cinematic lighting, natural colours]
 [INFO: 10-15 TAHUN | anggaran seorang pakar | 2 | sepuluh hingga]
 > Gaya: KAMERA PENYELAM
 Teritip itu petunjuk. // Kata seorang pakar, mungkin dah sepuluh hingga lima belas tahun di laut.
@@ -27,7 +27,7 @@ Polis mula menyiasat. Kapal terbang? // Atau bot yang karam? Masa tu, belum past
 > Gaya: KERTAS TIMBUL
 Ada binaan macam sarang lebah padanya. // Masalahnya, bot pun ada yang macam itu.
 
-[SCENE: A puzzled investigator seen from behind comparing a small curved metal panel with the silhouette of a huge passenger jet, hand-inked mystery comic panel, bold black outlines, flat muted colours, halftone shading, no writing | A small plain propeller plane flying above dark sea clouds, hand-inked mystery comic panel, bold black outlines, flat muted colours, halftone shading, no writing]
+[SCENE: A puzzled investigator seen from behind comparing a small curved red and blue metal panel with the silhouette of a huge passenger jet, hand-inked mystery comic panel, bold black outlines, flat muted colours, halftone shading, no writing | A small plain propeller plane flying above dark sea clouds, hand-inked mystery comic panel, bold black outlines, flat muted colours, halftone shading, no writing]
 > Gaya: KOMIK MISTERI
 Pakar tengok saiznya. Terlalu kecil untuk pesawat besar. // Mungkin pesawat kecil berkipas.
 

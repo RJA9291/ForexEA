@@ -17,7 +17,7 @@ Keputusan pemilik 2026-12-31: gaya babak boleh campur ikut penceritaan (papan si
 Keputusan pemilik 2027-01-01: JANGAN buat cerita hantu (pocong, puntianak, bunian). Guna penemuan sebenar atau kejadian pelik.
 
 ## Senarai menunggu (Johor)
-(Reel 30 dipilih pemilik 2027-01-01: Serpihan pesawat Desaru, skrip MENUNGGU KELULUSAN)
+(Reel 30 dipilih pemilik 2027-01-01: Serpihan pesawat Desaru, skrip LULUS 2027-01-01)
 - Serpihan pesawat Desaru: ditemui Jumaat 28 Jan 2022, berteritip, warna merah biru; pakar anggar 10-15 tahun di laut; menteri sahkan 31 Mac 2022 serpihan pesawat kecil, belum dikaitkan dengan mana-mana insiden. Jangan kaitkan dengan MH370. Sumber: thevibes.com 53256 dan 57565 (57565 belum dibaca penuh), The Star 2022-01-31
 - Bunyi meriam sebelum banjir, Kota Tinggi: kata orang lama bermula 1969; saksi bernama 2006, 2007, 2021; tiada siapa tahu di mana meriam; tiada kajian. Sumber: Kosmo 2021-01-08, The Star 2021-01-09
 (cadangan 2026-12-31; fakta perlu disahkan dari sumber utama sebelum skrip)
