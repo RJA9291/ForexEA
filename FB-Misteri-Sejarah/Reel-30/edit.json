@@ -27,7 +27,11 @@
       "hum": false,
       "focus": [],
       "motion": "wide_in",
-      "word": 0
+      "word": 0,
+      "fx3d": {
+        "move": "push",
+        "air": "dust"
+      }
     },
     {
       "image": "scene02.png",
@@ -37,7 +41,11 @@
       "focus": [],
       "motion": "pan_lr",
       "cut": "hard",
-      "word": 8
+      "word": 8,
+      "fx3d": {
+        "move": "push",
+        "air": "dust"
+      }
     },
     {
       "image": "scene03.png",
@@ -51,7 +59,11 @@
         "sub": "Pantai Desaru, Johor",
         "say": "Dua puluh lapan"
       },
-      "word": 0
+      "word": 0,
+      "fx3d": {
+        "move": "right",
+        "air": "dust"
+      }
     },
     {
       "image": "scene04.png",
@@ -61,7 +73,11 @@
       "focus": [],
       "motion": "pan_rl",
       "cut": "hard",
-      "word": 9
+      "word": 9,
+      "fx3d": {
+        "move": "push",
+        "air": "dust"
+      }
     },
     {
       "image": "scene05.png",
@@ -70,7 +86,38 @@
       "hum": false,
       "focus": [],
       "motion": "wide_in",
-      "word": 0
+      "word": 0,
+      "style": {
+        "style": "suluh",
+        "radius": 430,
+        "path": [
+          [
+            0,
+            260,
+            420
+          ],
+          [
+            0.53,
+            540,
+            740
+          ],
+          [
+            0.78,
+            540,
+            740
+          ],
+          [
+            1.09,
+            540,
+            1200
+          ],
+          [
+            9,
+            560,
+            1220
+          ]
+        ]
+      }
     },
     {
       "image": "scene06.png",
@@ -80,7 +127,28 @@
       "focus": [],
       "motion": "pan_lr",
       "cut": "hard",
-      "word": 4
+      "word": 4,
+      "style": {
+        "style": "suluh",
+        "radius": 560,
+        "path": [
+          [
+            0,
+            700,
+            380
+          ],
+          [
+            1.35,
+            400,
+            1050
+          ],
+          [
+            9,
+            430,
+            1090
+          ]
+        ]
+      }
     },
     {
       "image": "scene07.png",
@@ -89,7 +157,13 @@
       "hum": false,
       "focus": [],
       "motion": "wide_out",
-      "word": 0
+      "word": 0,
+      "style": {
+        "style": "kamera",
+        "laut": true,
+        "name": "KAMERA PENYELAM",
+        "clock": 0
+      }
     },
     {
       "image": "scene08.png",
@@ -104,7 +178,16 @@
         "sub": "anggaran seorang pakar",
         "say": "sepuluh hingga"
       },
-      "word": 3
+      "word": 3,
+      "style": {
+        "style": "kamera",
+        "laut": true,
+        "name": "KAMERA PENYELAM",
+        "clock": 754,
+        "glitch": [
+          0
+        ]
+      }
     },
     {
       "image": "scene09.png",
@@ -113,7 +196,43 @@
       "hum": false,
       "focus": [],
       "motion": "wide_in",
-      "word": 0
+      "word": 0,
+      "style": {
+        "style": "papan",
+        "show": [
+          "serpihan"
+        ],
+        "new": {
+          "terbang": 1.94
+        },
+        "strings": [
+          [
+            "serpihan",
+            "terbang",
+            2.2399999999999998
+          ]
+        ],
+        "cam": [
+          [
+            0,
+            1350,
+            1000,
+            1250
+          ],
+          [
+            1.44,
+            1350,
+            1000,
+            1290
+          ],
+          [
+            2.14,
+            1350,
+            1700,
+            1980
+          ]
+        ]
+      }
     },
     {
       "image": "scene10.png",
@@ -123,7 +242,44 @@
       "focus": [],
       "motion": "pan_lr",
       "cut": "hard",
-      "word": 5
+      "word": 5,
+      "style": {
+        "style": "papan",
+        "show": [
+          "serpihan",
+          "terbang"
+        ],
+        "new": {
+          "bot": 0.33,
+          "pasti": 2.61
+        },
+        "strings": [
+          [
+            "serpihan",
+            "terbang",
+            -1
+          ],
+          [
+            "serpihan",
+            "bot",
+            0.63
+          ]
+        ],
+        "cam": [
+          [
+            0,
+            1350,
+            1700,
+            1980
+          ],
+          [
+            4,
+            1350,
+            1700,
+            1960
+          ]
+        ]
+      }
     },
     {
       "image": "scene11.png",
@@ -132,7 +288,10 @@
       "hum": false,
       "focus": [],
       "motion": "wide_out",
-      "word": 0
+      "word": 0,
+      "style": {
+        "style": "kertas"
+      }
     },
     {
       "image": "scene12.png",
@@ -142,7 +301,10 @@
       "focus": [],
       "motion": "pan_rl",
       "cut": "hard",
-      "word": 6
+      "word": 6,
+      "style": {
+        "style": "kertas"
+      }
     },
     {
       "image": "scene13.png",
@@ -151,7 +313,47 @@
       "hum": false,
       "focus": [],
       "motion": "wide_in",
-      "word": 0
+      "word": 0,
+      "style": {
+        "style": "komik",
+        "panels": [
+          {
+            "image": "scene13.png",
+            "box": [
+              40,
+              50,
+              1040,
+              1870
+            ],
+            "zoom_from": 0,
+            "until": 2.2
+          },
+          {
+            "image": "scene13.png",
+            "box": [
+              40,
+              50,
+              1040,
+              850
+            ],
+            "at": 2.0,
+            "cy": 0.14,
+            "zoom": 1.0
+          },
+          {
+            "image": "scene13.png",
+            "box": [
+              40,
+              880,
+              1040,
+              1870
+            ],
+            "at": 2.0,
+            "cy": 0.6,
+            "zoom": 1.0
+          }
+        ]
+      }
     },
     {
       "image": "scene14.png",
@@ -161,7 +363,22 @@
       "focus": [],
       "motion": "pan_lr",
       "cut": "hard",
-      "word": 8
+      "word": 8,
+      "style": {
+        "style": "komik",
+        "panels": [
+          {
+            "image": "scene14.png",
+            "box": [
+              40,
+              50,
+              1040,
+              1870
+            ],
+            "zoom_from": 0
+          }
+        ]
+      }
     },
     {
       "image": "scene15.png",
@@ -170,7 +387,11 @@
       "hum": false,
       "focus": [],
       "motion": "wide_out",
-      "word": 0
+      "word": 0,
+      "fx3d": {
+        "move": "push",
+        "air": "dust"
+      }
     },
     {
       "image": "scene16.png",
@@ -185,7 +406,11 @@
         "sub": "disahkan 31 Mac 2022",
         "say": "memang pesawat"
       },
-      "word": 7
+      "word": 7,
+      "fx3d": {
+        "move": "right",
+        "air": "dust"
+      }
     },
     {
       "image": "scene17.png",
@@ -194,7 +419,11 @@
       "hum": false,
       "focus": [],
       "motion": "wide_in",
-      "word": 0
+      "word": 0,
+      "fx3d": {
+        "move": "push",
+        "air": "dust"
+      }
     },
     {
       "image": "scene18.png",
@@ -204,7 +433,44 @@
       "focus": [],
       "motion": "pan_lr",
       "cut": "hard",
-      "word": 7
+      "word": 7,
+      "style": {
+        "style": "papan",
+        "show": [
+          "serpihan",
+          "kecil",
+          "laut"
+        ],
+        "new": {
+          "jumpa": 2.82
+        },
+        "strings": [
+          [
+            "serpihan",
+            "kecil",
+            -1
+          ],
+          [
+            "serpihan",
+            "laut",
+            -1
+          ]
+        ],
+        "cam": [
+          [
+            0,
+            1350,
+            1700,
+            1980
+          ],
+          [
+            5,
+            1350,
+            1700,
+            1950
+          ]
+        ]
+      }
     },
     {
       "image": "scene19.png",
@@ -213,7 +479,11 @@
       "hum": false,
       "focus": [],
       "motion": "wide_out",
-      "word": 0
+      "word": 0,
+      "fx3d": {
+        "move": "push",
+        "air": "fog"
+      }
     },
     {
       "image": "scene20.png",
@@ -228,7 +498,77 @@
         "sub": "kisah baru setiap malam 9pm",
         "say": "Follow"
       },
-      "word": 5
+      "word": 5,
+      "fx3d": {
+        "move": "push",
+        "air": "dust"
+      }
     }
-  ]
+  ],
+  "board": {
+    "image": "papan.png",
+    "crop": [
+      0.07,
+      0.25,
+      0.93,
+      0.62
+    ],
+    "bright": 1.05,
+    "items": {
+      "serpihan": {
+        "image": "scene05.png",
+        "cy": 0.55,
+        "x": 1350,
+        "y": 760,
+        "rot": -3,
+        "cap": "apa ini?"
+      },
+      "terbang": {
+        "image": "scene09.png",
+        "cy": 0.52,
+        "x": 860,
+        "y": 1650,
+        "rot": 4,
+        "cap": "kapal terbang?"
+      },
+      "bot": {
+        "image": "scene10.png",
+        "cy": 0.5,
+        "x": 1840,
+        "y": 1640,
+        "rot": -4,
+        "cap": "bot karam?"
+      },
+      "pasti": {
+        "note": "BELUM PASTI",
+        "size": 150,
+        "x": 1350,
+        "y": 2760,
+        "rot": -6
+      },
+      "kecil": {
+        "image": "scene16.png",
+        "cy": 0.46,
+        "x": 860,
+        "y": 1650,
+        "rot": 3,
+        "cap": "pesawat kecil"
+      },
+      "laut": {
+        "image": "scene18.png",
+        "cy": 0.45,
+        "x": 1840,
+        "y": 1640,
+        "rot": -4,
+        "cap": "dari mana?"
+      },
+      "jumpa": {
+        "note": "BELUM JUMPA",
+        "size": 150,
+        "x": 1350,
+        "y": 2760,
+        "rot": -6
+      }
+    }
+  }
 }

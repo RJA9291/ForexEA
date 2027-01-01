@@ -4,7 +4,8 @@
 
 spec["style"], image paths absolute, times in seconds from the start of the scene:
   suluh   torch beam searching a dark picture: image, path [[t, x, y], ...], radius
-  kamera  trail-camera footage: image, name, tag, glitch [t, ...], figure {x0, x1, y, h, t0, t1, depth} (shape behind trees)
+  kamera  trail-camera footage: image, name, tag, glitch [t, ...], figure {x0, x1, y, h, t0, t1, depth} (shape behind trees);
+          laut: true is a diver's camera (keeps the colours, no scan lines)
   komik   comic page: panels [{image, box [x0,y0,x1,y1], zoom, cx, cy, at, until}], boxes [{text, x, y, at, size}],
           bubbles [{text, box, tail [x, y], at}]
   kertas  stop-motion paper layers: image
@@ -135,8 +136,11 @@ class Kamera(Scene3D):
         p = t / dur
         f = warp(f, self.d, (1.06 + .02 * p, .04 * p, 12 * np.sin(t * .8), 5 * np.sin(t * 1.1)))
         f = self.fog.add(f, t)
-        lum = f @ np.array([.3, .55, .15], np.float32)
-        f = lum[..., None] * np.array([.62, 1.08, .70], np.float32) * self.vig * self.lines
+        if self.spec.get("laut"):
+            f = f * 1.18 * self.vig
+        else:
+            lum = f @ np.array([.3, .55, .15], np.float32)
+            f = lum[..., None] * np.array([.62, 1.08, .70], np.float32) * self.vig * self.lines
         k = int(t * FPS)
         ox, oy = (k * 73) % 200, (k * 137) % 200
         f = f + self.grain[oy:oy + H, ox:ox + W]
@@ -149,6 +153,8 @@ class Kamera(Scene3D):
         im = to_img(f).convert("RGBA")
         im.alpha_composite(self.hud)
         d = ImageDraw.Draw(im)
+        if self.spec.get("info"):  # the fact card covers the top line
+            return im
         if int(t * 2) % 2 == 0:
             d.ellipse((100, 232, 136, 268), fill=(235, 30, 30))
         d.text((155, 251), "REC", font=font("consolab", 54), fill=(232, 245, 232), anchor="lm")
