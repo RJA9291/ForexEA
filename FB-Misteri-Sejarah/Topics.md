@@ -14,9 +14,13 @@ Keputusan pemilik 2026-12-31: gaya cerita MISTERI dan santai, jangan tegang maca
 
 Keputusan pemilik 2026-12-31: gaya babak boleh campur ikut penceritaan (papan siasatan, filem lama 1920-an, kamera penyelam, lampu suluh, komik misteri, kertas timbul; contoh di Contoh-Gaya/). Wayang kulit ditolak. Tanpa kredit berbayar.
 
+Keputusan pemilik 2027-01-01: JANGAN buat cerita hantu (pocong, puntianak, bunian). Guna penemuan sebenar atau kejadian pelik.
+
 ## Senarai menunggu (Johor)
+(cadangan Reel 30, 2027-01-01: tiga topik pertama di bawah; menunggu pilihan pemilik)
+- Serpihan pesawat Desaru: ditemui Jumaat 28 Jan 2022, berteritip, warna merah biru; pakar anggar 10-15 tahun di laut; menteri sahkan 31 Mac 2022 serpihan pesawat kecil, belum dikaitkan dengan mana-mana insiden. Jangan kaitkan dengan MH370. Sumber: thevibes.com 53256 dan 57565 (57565 belum dibaca penuh), The Star 2022-01-31
+- Bunyi meriam sebelum banjir, Kota Tinggi: kata orang lama bermula 1969; saksi bernama 2006, 2007, 2021; tiada siapa tahu di mana meriam; tiada kajian. Sumber: Kosmo 2021-01-08, The Star 2021-01-09
 (cadangan 2026-12-31; fakta perlu disahkan dari sumber utama sebelum skrip)
-- Lima "pocong" Sungai Johor, Kampung Tembioh, Kota Tinggi: ditemui Jumaat 30 Jan 2009 oleh dua remaja yang menjala ikan; dua saiz dewasa, tiga saiz kanak-kanak; dalamnya batu macam nisan (Utusan: satu batu + beg plastik hitam tidak dibuka; Kosmo: tiga batu); dibakar kakitangan Pejabat Agama Daerah (Utusan: 4 Feb; Kosmo: 6 Feb). Siapa dan kenapa: tiada dalam laporan yang dibaca. Dakwaan sihir hanya kata penduduk. Sumber: The Star 2009-02-02 (perenggan awal), salinan Utusan/Kosmo di forum Cari tid=399233 (halaman 2 belum dibaca). JANGAN namakan saksi remaja.
 - Perahu lama Kampung Spang Loi, Segamat (Mac 2014): disangka tunggul kayu, rupanya rangka perahu; penemu kemudian bermimpi dikejar dua lelaki besar (The Star 2014-03-26, perenggan awal; Kosmo melalui blog 1bekok, belum dibaca penuh). Usia tidak disahkan: "lebih 100 tahun" lawan "ratusan tahun".
 - Santa Catarina, 1603: kapal Portugis dirampas Belanda berhampiran muara Sungai Johor (sumber lain: timur Singapura); ada pertempuran beberapa jam
 - Batu megalit Kampung Bekoh, Tangkak: megalit atau nisan lama? (Muzium Negara tidak bersetuju dengan pengkaji tempatan)
@@ -26,6 +30,8 @@ Keputusan pemilik 2026-12-31: gaya babak boleh campur ikut penceritaan (papan si
 - Borobudur: candi gergasi yang tertimbus abu gunung berapi
 
 ## Digugurkan
+- 300 objek tanah liat Tanjung Balau (Julai 2015): digugurkan 2027-01-01, berkait upacara agama
+- Lima "pocong" Sungai Johor (Kota Tinggi 2009) dan Sungai Pinggan (Benut, bunian/puntianak): digugurkan 2027-01-01, cerita hantu (arahan pemilik)
 - Kapal karam Turiang dan Nanyang: digugurkan 2026-12-29, bukan perairan Johor (Turiang lebih 100 batu nautika dari Semenanjung; Nanyang 10 batu nautika dari Tioman, menurut maritimeasia.ws)
 - Sultan Alauddin Riayat Shah (Pagoh): digugurkan 2026-12-01, berkait kerabat diraja (arahan pemilik: jangan usik kerabat diraja Johor)
 
