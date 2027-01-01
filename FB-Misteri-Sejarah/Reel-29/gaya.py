@@ -25,7 +25,7 @@ cfg["board"] = {"image": "papan.png", "crop": [.07, .25, .93, .62], "bright": 1.
     "dulu": {"image": P(17), "x": 900, "y": 1900, "rot": -3, "cap": "dulu"},
     "kini": {"image": P(18), "x": 1800, "y": 1920, "rot": 3, "cap": "sekarang?"},
     "kajian": {"empty": "KAJIAN?", "x": 1350, "y": 2970, "rot": -2},
-    "belum": {"note": "BELUM JUMPA", "size": 120, "x": 1390, "y": 2900, "rot": -11}}}
+    "tiada": {"note": "BELUM JUMPA", "size": 120, "x": 1390, "y": 2900, "rot": -11}}}
 fx = lambda move, air: {"fx3d": {"move": move, "air": air}}
 st = lambda **k: {"style": k}
 FULL = [40, 50, 1040, 1870]
@@ -54,10 +54,10 @@ S = {
            path=[[0, 900, 1050], [w(15, "anak"), 513, 1540], [w(15, "malamnya") - .2, 513, 1540], [w(15, "badan"), 580, 440], [9, 580, 470]]),
     16: st(style="suluh", radius=560, path=[[0, 820, 700], [.6, 505, 1120], [4, 520, 1140]]),
     17: st(style="papan", show=["api", "bandar", "dulu"], new={"kini": w(17, "beranak")}, strings=[["api", "dulu", -1], ["dulu", "kini", w(17, "beranak") + .3]],
-           cam=[[0, 950, 1850, 1250], [w(17, "itu"), 980, 1850, 1250], [w(17, "beranak") + .5, 1350, 1850, 1950]]),
-    18: st(style="papan", show=["api", "bandar", "dulu", "kini"], new={"kajian": w(18, "kajian"), "belum": w(18, "belum")},
+           cam=[[0, 950, 2060, 1250], [w(17, "itu"), 980, 2060, 1250], [w(17, "beranak") + .5, 1350, 1930, 1950]]),
+    18: st(style="papan", show=["api", "bandar", "dulu", "kini"], new={"kajian": w(18, "kajian"), "tiada": w(18, "belum")},
            strings=[["api", "dulu", -1], ["dulu", "kini", -1], ["dulu", "kajian", .5], ["kini", "kajian", .7]],
-           cam=[[0, 1350, 2600, 1700], [.8, 1350, 2960, 1450], [4, 1350, 2960, 1350]]),
+           cam=[[0, 1350, 3010, 1700], [.8, 1350, 3090, 1450], [4, 1350, 3110, 1350]]),
     19: fx("push", "fog"),
     20: st(style="suluh", radius=640, path=[[0, 330, 1150], [w(20, "berani"), 640, 930], [9, 660, 950]]),
 }
