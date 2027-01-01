@@ -5,7 +5,7 @@
 spec["style"], image paths absolute, times in seconds from the start of the scene:
   suluh   torch beam searching a dark picture: image, path [[t, x, y], ...], radius
   kamera  trail-camera footage: image, name, tag, glitch [t, ...], figure {x0, x1, y, h, t0, t1, depth} (shape behind trees)
-  komik   comic page: panels [{image, box [x0,y0,x1,y1], zoom, cx, cy, at}], boxes [{text, x, y, at, size}],
+  komik   comic page: panels [{image, box [x0,y0,x1,y1], zoom, cx, cy, at, until}], boxes [{text, x, y, at, size}],
           bubbles [{text, box, tail [x, y], at}]
   kertas  stop-motion paper layers: image
   filem   old sepia film, 16 frames a second with flicker, scratches and gate weave: image
@@ -228,7 +228,7 @@ class Komik:
         shake = 0.0
         for p, w, h, big in self.panels:
             at = p.get("at", -9)
-            if t < at:
+            if t < at or t >= p.get("until", 1e9):
                 continue
             k = smooth((t - p.get("zoom_from", max(at, 0))) / max(dur, 3))
             cw, ch = w * (1.15 - .15 * k), h * (1.15 - .15 * k)  # slow push in

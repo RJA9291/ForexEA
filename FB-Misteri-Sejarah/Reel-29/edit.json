@@ -27,7 +27,11 @@
       "hum": false,
       "focus": [],
       "motion": "wide_in",
-      "word": 0
+      "word": 0,
+      "fx3d": {
+        "move": "push",
+        "air": "dust"
+      }
     },
     {
       "image": "scene02.png",
@@ -37,7 +41,11 @@
       "focus": [],
       "motion": "pan_lr",
       "cut": "hard",
-      "word": 5
+      "word": 5,
+      "fx3d": {
+        "move": "push",
+        "air": "dust"
+      }
     },
     {
       "image": "scene03.png",
@@ -46,7 +54,11 @@
       "hum": false,
       "focus": [],
       "motion": "wide_out",
-      "word": 0
+      "word": 0,
+      "style": {
+        "style": "filem",
+        "zoom": 1.1
+      }
     },
     {
       "image": "scene04.png",
@@ -61,7 +73,11 @@
         "sub": "kampung dibuka",
         "say": "lapan belas"
       },
-      "word": 7
+      "word": 7,
+      "style": {
+        "style": "filem",
+        "zoom": 1.1
+      }
     },
     {
       "image": "scene05.png",
@@ -70,7 +86,10 @@
       "hum": false,
       "focus": [],
       "motion": "wide_in",
-      "word": 0
+      "word": 0,
+      "style": {
+        "style": "kertas"
+      }
     },
     {
       "image": "scene06.png",
@@ -80,7 +99,10 @@
       "focus": [],
       "motion": "pan_lr",
       "cut": "hard",
-      "word": 7
+      "word": 7,
+      "style": {
+        "style": "kertas"
+      }
     },
     {
       "image": "scene07.png",
@@ -94,7 +116,22 @@
         "sub": "malam Wak Naim nampak api",
         "say": "Sembilan belas"
       },
-      "word": 0
+      "word": 0,
+      "style": {
+        "style": "komik",
+        "panels": [
+          {
+            "image": "scene07.png",
+            "box": [
+              40,
+              50,
+              1040,
+              1870
+            ],
+            "zoom_from": 0
+          }
+        ]
+      }
     },
     {
       "image": "scene08.png",
@@ -104,7 +141,65 @@
       "focus": [],
       "motion": "pan_rl",
       "cut": "hard",
-      "word": 8
+      "word": 8,
+      "style": {
+        "style": "komik",
+        "panels": [
+          {
+            "image": "scene08.png",
+            "box": [
+              40,
+              50,
+              1040,
+              1870
+            ],
+            "zoom_from": 0,
+            "until": 1.02
+          },
+          {
+            "image": "scene08.png",
+            "box": [
+              40,
+              50,
+              1040,
+              1080
+            ],
+            "at": 0.82,
+            "cy": 0.3,
+            "zoom": 1.0
+          },
+          {
+            "image": "scene08.png",
+            "box": [
+              40,
+              1110,
+              1040,
+              1870
+            ],
+            "at": 0.82,
+            "cx": 0.93,
+            "cy": 0.6,
+            "zoom": 2.3
+          }
+        ],
+        "bubbles": [
+          {
+            "text": "Api!",
+            "box": [
+              690,
+              110,
+              980,
+              320
+            ],
+            "tail": [
+              650,
+              690
+            ],
+            "at": 0.82,
+            "size": 84
+          }
+        ]
+      }
     },
     {
       "image": "scene09.png",
@@ -113,7 +208,11 @@
       "hum": false,
       "focus": [],
       "motion": "wide_in",
-      "word": 0
+      "word": 0,
+      "fx3d": {
+        "move": "push",
+        "air": "fog"
+      }
     },
     {
       "image": "scene10.png",
@@ -123,7 +222,11 @@
       "focus": [],
       "motion": "pan_lr",
       "cut": "hard",
-      "word": 4
+      "word": 4,
+      "fx3d": {
+        "move": "right",
+        "air": "dust"
+      }
     },
     {
       "image": "scene11.png",
@@ -137,7 +240,11 @@
         "sub": "pekebun berehat di situ",
         "say": "Sembilan belas"
       },
-      "word": 0
+      "word": 0,
+      "fx3d": {
+        "move": "push",
+        "air": "dust"
+      }
     },
     {
       "image": "scene12.png",
@@ -147,7 +254,11 @@
       "focus": [],
       "motion": "pan_rl",
       "cut": "hard",
-      "word": 10
+      "word": 10,
+      "fx3d": {
+        "move": "push",
+        "air": "fog"
+      }
     },
     {
       "image": "scene13.png",
@@ -156,7 +267,38 @@
       "hum": false,
       "focus": [],
       "motion": "wide_in",
-      "word": 0
+      "word": 0,
+      "style": {
+        "style": "komik",
+        "panels": [
+          {
+            "image": "scene13.png",
+            "box": [
+              40,
+              50,
+              1040,
+              1870
+            ],
+            "zoom_from": 0
+          }
+        ],
+        "bubbles": [
+          {
+            "text": "Wak! Wak!",
+            "box": [
+              560,
+              560,
+              980,
+              780
+            ],
+            "tail": [
+              560,
+              900
+            ],
+            "at": 0.65
+          }
+        ]
+      }
     },
     {
       "image": "scene14.png",
@@ -166,7 +308,48 @@
       "focus": [],
       "motion": "pan_lr",
       "cut": "hard",
-      "word": 3
+      "word": 3,
+      "style": {
+        "style": "komik",
+        "panels": [
+          {
+            "image": "scene14.png",
+            "box": [
+              40,
+              50,
+              1040,
+              1870
+            ],
+            "zoom_from": 0,
+            "until": 2.45
+          },
+          {
+            "image": "scene14.png",
+            "box": [
+              40,
+              50,
+              1040,
+              1080
+            ],
+            "at": 2.25,
+            "cy": 0.34,
+            "zoom": 1.0
+          },
+          {
+            "image": "scene14.png",
+            "box": [
+              40,
+              1110,
+              1040,
+              1870
+            ],
+            "at": 2.25,
+            "cx": 0.5,
+            "cy": 0.78,
+            "zoom": 1.25
+          }
+        ]
+      }
     },
     {
       "image": "scene15.png",
@@ -175,7 +358,39 @@
       "hum": false,
       "focus": [],
       "motion": "wide_out",
-      "word": 0
+      "word": 0,
+      "style": {
+        "style": "suluh",
+        "zoom": 1.25,
+        "radius": 430,
+        "path": [
+          [
+            0,
+            900,
+            1050
+          ],
+          [
+            1.01,
+            513,
+            1540
+          ],
+          [
+            2.19,
+            513,
+            1540
+          ],
+          [
+            2.8,
+            580,
+            440
+          ],
+          [
+            9,
+            580,
+            470
+          ]
+        ]
+      }
     },
     {
       "image": "scene16.png",
@@ -185,7 +400,28 @@
       "focus": [],
       "motion": "pan_rl",
       "cut": "hard",
-      "word": 12
+      "word": 12,
+      "style": {
+        "style": "suluh",
+        "radius": 560,
+        "path": [
+          [
+            0,
+            820,
+            700
+          ],
+          [
+            0.6,
+            505,
+            1120
+          ],
+          [
+            4,
+            520,
+            1140
+          ]
+        ]
+      }
     },
     {
       "image": "scene17.png",
@@ -194,7 +430,50 @@
       "hum": false,
       "focus": [],
       "motion": "wide_in",
-      "word": 0
+      "word": 0,
+      "style": {
+        "style": "papan",
+        "show": [
+          "api",
+          "bandar",
+          "dulu"
+        ],
+        "new": {
+          "kini": 1.25
+        },
+        "strings": [
+          [
+            "api",
+            "dulu",
+            -1
+          ],
+          [
+            "dulu",
+            "kini",
+            1.55
+          ]
+        ],
+        "cam": [
+          [
+            0,
+            950,
+            1850,
+            1250
+          ],
+          [
+            1.04,
+            980,
+            1850,
+            1250
+          ],
+          [
+            1.75,
+            1350,
+            1850,
+            1950
+          ]
+        ]
+      }
     },
     {
       "image": "scene18.png",
@@ -204,7 +483,62 @@
       "focus": [],
       "motion": "pan_lr",
       "cut": "hard",
-      "word": 6
+      "word": 6,
+      "style": {
+        "style": "papan",
+        "show": [
+          "api",
+          "bandar",
+          "dulu",
+          "kini"
+        ],
+        "new": {
+          "kajian": 0.06,
+          "belum": 2.05
+        },
+        "strings": [
+          [
+            "api",
+            "dulu",
+            -1
+          ],
+          [
+            "dulu",
+            "kini",
+            -1
+          ],
+          [
+            "dulu",
+            "kajian",
+            0.5
+          ],
+          [
+            "kini",
+            "kajian",
+            0.7
+          ]
+        ],
+        "cam": [
+          [
+            0,
+            1350,
+            2600,
+            1700
+          ],
+          [
+            0.8,
+            1350,
+            2960,
+            1450
+          ],
+          [
+            4,
+            1350,
+            2960,
+            1350
+          ]
+        ]
+      }
     },
     {
       "image": "scene19.png",
@@ -213,7 +547,11 @@
       "hum": false,
       "focus": [],
       "motion": "wide_out",
-      "word": 0
+      "word": 0,
+      "fx3d": {
+        "move": "push",
+        "air": "fog"
+      }
     },
     {
       "image": "scene20.png",
@@ -228,7 +566,84 @@
         "sub": "kisah baru setiap malam 9pm",
         "say": "Follow"
       },
-      "word": 8
+      "word": 8,
+      "style": {
+        "style": "suluh",
+        "radius": 640,
+        "path": [
+          [
+            0,
+            330,
+            1150
+          ],
+          [
+            1.05,
+            640,
+            930
+          ],
+          [
+            9,
+            660,
+            950
+          ]
+        ]
+      }
     }
-  ]
+  ],
+  "board": {
+    "image": "papan.png",
+    "crop": [
+      0.07,
+      0.25,
+      0.93,
+      0.62
+    ],
+    "bright": 1.05,
+    "items": {
+      "api": {
+        "image": "scene01.png",
+        "cy": 0.38,
+        "zoom": 1.5,
+        "x": 640,
+        "y": 830,
+        "rot": -4,
+        "cap": "api 1905"
+      },
+      "bandar": {
+        "image": "scene12.png",
+        "cy": 0.48,
+        "x": 2060,
+        "y": 850,
+        "rot": 4,
+        "cap": "bandar 1958"
+      },
+      "dulu": {
+        "image": "scene17.png",
+        "x": 900,
+        "y": 1900,
+        "rot": -3,
+        "cap": "dulu"
+      },
+      "kini": {
+        "image": "scene18.png",
+        "x": 1800,
+        "y": 1920,
+        "rot": 3,
+        "cap": "sekarang?"
+      },
+      "kajian": {
+        "empty": "KAJIAN?",
+        "x": 1350,
+        "y": 2970,
+        "rot": -2
+      },
+      "belum": {
+        "note": "BELUM JUMPA",
+        "size": 120,
+        "x": 1390,
+        "y": 2900,
+        "rot": -11
+      }
+    }
+  }
 }
