@@ -16,7 +16,9 @@ Keputusan pemilik 2026-12-31: gaya babak boleh campur ikut penceritaan (papan si
 
 ## Senarai menunggu (Johor)
 (cadangan 2026-12-31; fakta perlu disahkan dari sumber utama sebelum skrip)
-- Orang Mawas / Bigfoot Johor: November 2005, tiga pekerja kolam ikan di Kampung Mawai, Kota Tinggi mendakwa nampak tiga makhluk berbulu; tapak 45 cm; siasatan rasmi negeri diumumkan 26 Jan 2006 (Malaysiakini 46268, NZ Herald/Independent); Jabatan Perhutanan: ekspedisi sekitar 2010 di Hutan Simpan Panti tiada penemuan (Utusan 234664); tapak dekat Endau-Rompin 2014 disahkan gajah (The Star 2014-05-20, dari carian). JANGAN guna dakwaan orang utan dilepaskan Sultan (kerabat diraja).
+- (cadangan utama Reel 29, 2027-01-01, belum dipilih) Lima "pocong" Sungai Johor, Kampung Tembioh, Kota Tinggi: ditemui Jumaat 30 Jan 2009 oleh dua remaja yang menjala ikan; dua saiz dewasa, tiga saiz kanak-kanak; dalamnya batu macam nisan (Utusan: satu batu + beg plastik hitam tidak dibuka; Kosmo: tiga batu); dibakar kakitangan Pejabat Agama Daerah (Utusan: 4 Feb; Kosmo: 6 Feb). Siapa dan kenapa: tiada dalam laporan yang dibaca. Dakwaan sihir hanya kata penduduk. Sumber: The Star 2009-02-02 (perenggan awal), salinan Utusan/Kosmo di forum Cari tid=399233 (halaman 2 belum dibaca). JANGAN namakan saksi remaja.
+- Batu Putih, Parit Sulong, Batu Pahat: batu sebesar gajah, kampung dibuka 1876; cerita api 1905 tanpa kesan terbakar, puting beliung 1924, "bandar" ghaib 1958. Semuanya cerita penduduk (RICHER UTHM item 1181, mStar 2019-11-07); tiada kajian saintifik ditemui.
+- Perahu lama Kampung Spang Loi, Segamat (Mac 2014): disangka tunggul kayu, rupanya rangka perahu; penemu kemudian bermimpi dikejar dua lelaki besar (The Star 2014-03-26, perenggan awal; Kosmo melalui blog 1bekok, belum dibaca penuh). Usia tidak disahkan: "lebih 100 tahun" lawan "ratusan tahun".
 - Santa Catarina, 1603: kapal Portugis dirampas Belanda berhampiran muara Sungai Johor (sumber lain: timur Singapura); ada pertempuran beberapa jam
 - Batu megalit Kampung Bekoh, Tangkak: megalit atau nisan lama? (Muzium Negara tidak bersetuju dengan pengkaji tempatan)
 
